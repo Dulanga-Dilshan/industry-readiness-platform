@@ -221,3 +221,7 @@ config.bat
 node_modules
 
 # vs code
+.vscode
+
+#secrets
+secrets.txt

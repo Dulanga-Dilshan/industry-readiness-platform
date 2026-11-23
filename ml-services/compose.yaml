@@ -4,15 +4,18 @@ services:
       context: ./Scraper
       dockerfile: Dockerfile
     container_name: irp-scraper-service
+    env_file:
+      - secrets.txt
     ports:
-      - "50051:50051"                           # gRPC
-      - "127.0.0.1:${REST_PORT:-8000}:8000"     # REST test API (localhost only)
+      # Exposed to localhost so your host backend can connect at localhost:50051
+      - "127.0.0.1:50051:50051"                  # gRPC (scraper_url = "localhost:50051")
+      - "127.0.0.1:${REST_PORT:-8000}:8000"      # REST test API (localhost only)
     environment:
       GRPC_PORT: "50051"
-      # REST on/off switch: ENABLE_REST=0 docker compose up -d
-      # (or put ENABLE_REST=0 in a .env file next to this file)
+      # REST on/off switch: ENABLE_REST=0 docker compose --env-file secrets.txt up -d
+      # (or put ENABLE_REST=0 in secrets.txt)
       ENABLE_REST: "${ENABLE_REST:-1}"
-      REST_HOST: "0.0.0.0"   # inside the container; host exposure is limited above
+      REST_HOST: "0.0.0.0"
       REST_PORT: "8000"
     restart: unless-stopped
 
@@ -21,30 +24,34 @@ services:
       context: ./AdvisorService
       dockerfile: Dockerfile
     container_name: irp-advisor-service
+    env_file:
+      - secrets.txt
     depends_on:
       - qdrant
     ports:
-      - "50052:50052"                                   # gRPC (the backend connects here)
-      - "127.0.0.1:${ADVISOR_REST_PORT:-8001}:8001"     # REST + SSE test and admin API (localhost only)
+      # Exposed to localhost so your host backend can connect at localhost:50052
+      - "127.0.0.1:50052:50052"                  # gRPC (advisor_url = "localhost:50052")
+      - "127.0.0.1:${ADVISOR_REST_PORT:-8001}:8001" # REST + SSE test and admin API (localhost only)
     environment:
       GRPC_PORT: "50052"
       ENABLE_REST: "${ENABLE_REST:-1}"
       REST_HOST: "0.0.0.0"
       REST_PORT: "8001"
-      # required: the service refuses to start without them
-      SERVICE_SECRET: "${SERVICE_SECRET:?set SERVICE_SECRET in .env}"
-      ADMIN_KEY: "${ADMIN_KEY:?set ADMIN_KEY in .env}"
-      # model providers (empty = that provider is skipped)
+      # Required: the service refuses to start without them
+      SERVICE_SECRET: "${SERVICE_SECRET:?set SERVICE_SECRET in secrets.txt}"
+      ADMIN_KEY: "${ADMIN_KEY:?set ADMIN_KEY in secrets.txt}"
+      # Model providers (empty = that provider is skipped)
       GROQ_API_KEY: "${GROQ_API_KEY:-}"
       GEMINI_API_KEY: "${GEMINI_API_KEY:-}"
       OPENROUTER_API_KEY: "${OPENROUTER_API_KEY:-}"
       TAVILY_API_KEY: "${TAVILY_API_KEY:-}"
-      # data, embeddings, backend
+      # Data, embeddings, backend
       QDRANT_URL: "http://qdrant:6333"
-      OLLAMA_BASE_URL: "http://ollama:11434"
+      # Defaults to the dockerized ollama service if OLLAMA_BASE_URL is omitted from secrets.txt
+      OLLAMA_BASE_URL: "${OLLAMA_BASE_URL:-http://ollama:11434}"
       EMBEDDING_PROVIDER: "${EMBEDDING_PROVIDER:-ollama}"
       EMBEDDING_MODEL: "${EMBEDDING_MODEL:-nomic-embed-text}"
-      BACKEND_BASE_URL: "${BACKEND_BASE_URL:-http://host.docker.internal:8000}"
+      BACKEND_BASE_URL: "${BACKEND_BASE_URL:-http://docker.internal}"
     extra_hosts:
       - "host.docker.internal:host-gateway"
     volumes:
@@ -59,18 +66,28 @@ services:
     restart: unless-stopped
     # no ports: only the advisor talks to it. Add "127.0.0.1:6333:6333" here to open the Qdrant dashboard.
 
-  # Optional local models and embeddings:  docker compose --profile local up -d
+  # Optional local models and embeddings: docker compose --env-file secrets.txt --profile local up -d
+  # (Also set OLLAMA_BASE_URL=http://ollama:11434 in secrets.txt when using this container)
   ollama:
     image: ollama/ollama:latest
     container_name: irp-ollama
     profiles: ["local"]
+    env_file:
+      - secrets.txt
     volumes:
       - ollama_data:/root/.ollama
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        ollama serve &
+        pid=$$!
+        sleep 3
+        ollama pull ${EMBEDDING_MODEL:-nomic-embed-text}
+        wait $$pid
     restart: unless-stopped
-    # first time: docker exec irp-ollama ollama pull nomic-embed-text
     # GPU: add a "deploy.resources.reservations.devices" block (see Docker docs) if you have an NVIDIA GPU.
 
-  # Optional fake backend for testing the advisor alone:  docker compose --profile mock up -d
+  # Optional fake backend for testing the advisor alone: docker compose --env-file secrets.txt --profile mock up -d
   # Then set BACKEND_BASE_URL=http://mock-backend:9000 and MOCK_SECRET to the same value as SERVICE_SECRET.
   mock-backend:
     build:
@@ -78,6 +95,8 @@ services:
       dockerfile: Dockerfile
     container_name: irp-mock-backend
     profiles: ["mock"]
+    env_file:
+      - secrets.txt
     command: ["uvicorn", "mock_backend.app:app", "--host", "0.0.0.0", "--port", "9000"]
     environment:
       MOCK_SECRET: "${SERVICE_SECRET:-}"

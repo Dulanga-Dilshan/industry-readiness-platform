@@ -42,35 +42,35 @@ services:
       timeout: 3s
       retries: 10
 
-  backend:
-    build: .
-    environment: *backend-env
-    ports:
-      - "8000:8000"
-    depends_on:
-      postgres: {condition: service_healthy}
-      redis: {condition: service_healthy}
-    healthcheck:
-      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8000/api/v1/health')"]
-      interval: 10s
-      timeout: 3s
-      retries: 6
+  # backend:
+  #   build: .
+  #   environment: *backend-env
+  #   ports:
+  #     - "8000:8000"
+  #   depends_on:
+  #     postgres: {condition: service_healthy}
+  #     redis: {condition: service_healthy}
+  #   healthcheck:
+  #     test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8000/api/v1/health')"]
+  #     interval: 10s
+  #     timeout: 3s
+  #     retries: 6
 
-  worker:
-    build: .
-    command: ["celery", "-A", "workers.celery_app", "worker", "--loglevel=INFO"]
-    environment: *backend-env
-    depends_on:
-      postgres: {condition: service_healthy}
-      redis: {condition: service_healthy}
+  # worker:
+  #   build: .
+  #   command: ["celery", "-A", "workers.celery_app", "worker", "--loglevel=INFO"]
+  #   environment: *backend-env
+  #   depends_on:
+  #     postgres: {condition: service_healthy}
+  #     redis: {condition: service_healthy}
 
-  # Exactly one beat.
-  beat:
-    build: .
-    command: ["celery", "-A", "workers.celery_app", "beat", "--loglevel=INFO"]
-    environment: *backend-env
-    depends_on:
-      redis: {condition: service_healthy}
+  # # Exactly one beat.
+  # beat:
+  #   build: .
+  #   command: ["celery", "-A", "workers.celery_app", "beat", "--loglevel=INFO"]
+  #   environment: *backend-env
+  #   depends_on:
+  #     redis: {condition: service_healthy}
 
 volumes:
   pg_data:
