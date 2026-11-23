@@ -1,6 +1,87 @@
-import os
+"""Typed settings. All values come from environment variables (or a local .env)."""
+
+from functools import lru_cache
+from typing import Annotated
+
+from pydantic import Field, model_validator
+from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
+
+_DEV_SECRETS = {"dev-service-secret", "dev-admin-key", "dev-jwt-secret-change-me-0123456789", "change-me"}
 
 
-SCRAPER_URL = os.getenv('SCRAPPER_URL','http://localhost:9000/scraper')
-ADVISOR_URL = os.getenv('ADVISOR_URL','http://localhost:8001/advisor')
-REDIS_URL = os.getenv('REDIS_URL','redis://127.0.0.1:6379/0')
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(env_file=".env", extra="ignore")
+
+    env: str = "dev"  # dev | test | production
+
+    # Storage
+    database_url: str = "postgresql+asyncpg://postgres:postgres@localhost:5432/readiness"
+    redis_url: str = "redis://localhost:6379/0"  # DB 0: cache + settings + rate limits
+    celery_broker_url: str = "redis://localhost:6379/1"  # DB 1: Celery broker
+
+    # ML services (gRPC, host:port)
+    scraper_url: str = "localhost:50051"
+    advisor_url: str = "localhost:50052"
+    advisor_service_secret: str = "dev-service-secret"  # also checked on incoming tool calls
+    advisor_admin_key: str = "dev-admin-key"  # admin proxy only, never sent to browsers
+
+    # Auth (used from milestone 4)
+    jwt_secret: str = "dev-jwt-secret-change-me-0123456789"
+    jwt_algorithm: str = "HS256"
+    access_token_minutes: int = 15
+    refresh_token_days: int = 14
+    admin_email: str = "admin@example.com"
+    admin_password: str = "change-me"
+
+    # HTTP
+    cors_origins: Annotated[list[str], NoDecode] = Field(
+        default_factory=lambda: ["http://localhost:3000", "http://localhost:5173"]
+    )
+
+    # Program (one for now; must match program.id in the advisor's curriculum.yaml)
+    program_id: str = "EXAMPLE-PROGRAM"
+
+    # Rate limits (per minute, Redis fixed window)
+    advisor_asks_per_minute: int = 10
+    login_per_minute_ip: int = 20
+    login_per_minute_email: int = 10
+    register_per_hour_ip: int = 10
+
+    # Scraper
+    scrape_timeout_seconds: float = 900.0
+
+    # Health
+    health_cache_seconds: int = 10
+    health_timeout_seconds: float = 2.0
+
+    @model_validator(mode="before")
+    @classmethod
+    def _split_origins(cls, data: dict) -> dict:
+        value = data.get("cors_origins") if isinstance(data, dict) else None
+        if isinstance(value, str):
+            data["cors_origins"] = [o.strip() for o in value.split(",") if o.strip()]
+        return data
+
+    @model_validator(mode="after")
+    def _no_dev_secrets_in_production(self) -> "Settings":
+        if self.env == "production":
+            bad = [
+                name
+                for name in (
+                    "advisor_service_secret",
+                    "advisor_admin_key",
+                    "jwt_secret",
+                    "admin_password",
+                )
+                if getattr(self, name) in _DEV_SECRETS
+            ]
+            if bad:
+                raise ValueError(f"default secrets not allowed in production: {', '.join(bad)}")
+            if len(self.jwt_secret) < 32:
+                raise ValueError("jwt_secret must be at least 32 characters in production")
+        return self
+
+
+@lru_cache
+def get_settings() -> Settings:
+    return Settings()

@@ -1,6 +1,6 @@
 # Backend Plan (Industry Readiness Platform)
 
-Status: DRAFT v5. All open questions answered; ready for milestone 1 when you say go. Structure matches your existing code; decisions from your answers (Q1-Q15) are applied. Remaining open items are in section 12. Section 12 lists the questions I need answered. Defaults in this document are proposals, not decisions.
+Status: v6. Milestones 1 to 6 built (see README.md and the build notes at the end of this file). Milestone 7 (hardening) is partly done. Structure matches your existing code; decisions from your answers (Q1-Q15) are applied. Remaining open items are in section 12. Section 12 lists the questions I need answered. Defaults in this document are proposals, not decisions.
 
 What I already know from the project:
 - The backend is FastAPI (the Scraper README says so). It is the only client of the ML services.
@@ -350,3 +350,15 @@ Decided (last round)
 
 Still open
 - None. Waiting for your go to start milestone 1.
+
+
+## 13. Build notes (where the build differs from or adds to the plan)
+
+- Added `POST /auth/register` (students need a way to sign up) and `POST /auth/token` (form login for Swagger's Authorize button). Registration always creates a `student`; only the seeded admin is an admin.
+- Analytics and the board return **503 `no_data`** until the first scrape has finished (the advisor shows "not available yet"). Non-IT postings (`other`) are stored but hidden from the board and never counted.
+- `ingest_runs.status` has a fourth value, `partial` (some sources failed, others worked). An abandoned `running` row is closed on the next run.
+- Posting dates in the future are clamped to the collected day before counting.
+- Rate limits (Redis, per minute unless noted): advisor 10 per user, login 20 per IP and 10 per email, register 10 per hour per IP. Redis down means the limiter lets requests through.
+- Refresh tokens rotate; a used or logged-out refresh token is denied through a Redis denylist. Access tokens are checked against the database on every request, so deactivating or deleting an account takes effect at once.
+- Account deletion: database first, then `DeleteUser` on the advisor; a failed advisor call is retried by a Celery task (up to 8 times, backoff).
+- Advisor health uses `GetStatus` (with `x-service-secret`). The scraper needs the `grpc.health.v1` patch in `ml-services-patches/`.

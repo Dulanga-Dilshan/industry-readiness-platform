@@ -1,18 +1,76 @@
+# Backend stack for local use. Run on its own, or via the root compose.yaml together with
+# ml-services:   docker compose --env-file secrets.txt up --build
+name: readiness-backend
+
+x-backend-env: &backend-env
+  ENV: dev
+  DATABASE_URL: postgresql+asyncpg://postgres:${POSTGRES_PASSWORD:-postgres}@postgres:5432/readiness
+  REDIS_URL: redis://redis:6379/0
+  CELERY_BROKER_URL: redis://redis:6379/1
+  SCRAPER_URL: scraper:50051
+  ADVISOR_URL: advisor:50052
+  ADVISOR_SERVICE_SECRET: ${SERVICE_SECRET:-dev-service-secret}
+  ADVISOR_ADMIN_KEY: ${ADMIN_KEY:-dev-admin-key}
+  JWT_SECRET: ${JWT_SECRET:-dev-jwt-secret-change-me-0123456789}
+  ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@example.com}
+  ADMIN_PASSWORD: ${ADMIN_PASSWORD:-change-me}
+  PROGRAM_ID: ${PROGRAM_ID:-EXAMPLE-PROGRAM}
+
 services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: readiness
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    ports:
+      - "127.0.0.1:5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d readiness"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
   redis:
     image: redis:7-alpine
-    container_name: redis_cache
-    restart: unless-stopped
     ports:
-      - "6379:6379"
-    volumes:
-      - redis_data:/data
-    command: redis-server --appendonly yes
+      - "127.0.0.1:6379:6379"
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  backend:
+    build: .
+    environment: *backend-env
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres: {condition: service_healthy}
+      redis: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8000/api/v1/health')"]
       interval: 10s
-      timeout: 5s
-      retries: 5
+      timeout: 3s
+      retries: 6
+
+  worker:
+    build: .
+    command: ["celery", "-A", "workers.celery_app", "worker", "--loglevel=INFO"]
+    environment: *backend-env
+    depends_on:
+      postgres: {condition: service_healthy}
+      redis: {condition: service_healthy}
+
+  # Exactly one beat.
+  beat:
+    build: .
+    command: ["celery", "-A", "workers.celery_app", "beat", "--loglevel=INFO"]
+    environment: *backend-env
+    depends_on:
+      redis: {condition: service_healthy}
 
 volumes:
-  redis_data:
+  pg_data:

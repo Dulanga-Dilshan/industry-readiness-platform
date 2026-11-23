@@ -1,16 +1,7 @@
-from typing import AsyncGenerator
-from redis.asyncio import ConnectionPool, Redis
-from core.config import REDIS_URL
+from redis.asyncio import Redis
 
-pool = ConnectionPool.from_url(
-    REDIS_URL,
-    decode_responses=True,
-    max_connections=10,
-)
+from core.config import get_settings
 
-async def get_redis() -> AsyncGenerator[Redis, None]:
-    client = Redis(connection_pool=pool)
-    try:
-        yield client
-    finally:
-        await client.aclose()
+
+def create_redis() -> Redis:
+    return Redis.from_url(get_settings().redis_url, decode_responses=True)
