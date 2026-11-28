@@ -46,7 +46,7 @@
 		deleting = true;
 		try {
 			await api('/me', { method: 'DELETE' });
-			chat.reset(); profileStore.reset();
+			chat.purge(); profileStore.reset();
 			auth.clear();
 			await fetch('/session/logout', { method: 'POST' });
 			await goto('/login');

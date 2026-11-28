@@ -1,64 +1,56 @@
 <script lang="ts">
+	import { onMount } from 'svelte';
 	import { page } from '$app/state';
-	import { auth } from '$lib/auth.svelte';
-	import { chat } from '$lib/chat.svelte';
-	import { profileStore } from '$lib/profile.svelte';
-	import { Compass, LayoutDashboard, Briefcase, Sparkles, UserRound, LogOut, Shield } from '@lucide/svelte';
+	import Sidebar from '$lib/components/Sidebar.svelte';
+	import { PanelLeftOpen } from '@lucide/svelte';
 
 	let { children } = $props();
 
-	const tabs = [
-		{ href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
-		{ href: '/jobs', label: 'Jobs', icon: Briefcase },
-		{ href: '/advisor', label: 'Advisor', icon: Sparkles }
-	];
-	const isActive = (h: string) => page.url.pathname === h || page.url.pathname.startsWith(h + '/');
+	const small = () => matchMedia('(max-width: 900px)').matches;
+	let open = $state(true);
 
-	async function signOut() {
-		chat.reset();
-		profileStore.reset();
-		await auth.logout();
+	onMount(() => {
+		let saved: string | null = null;
+		try { saved = localStorage.getItem('sidebar'); } catch { /* ignore */ }
+		open = small() ? false : saved !== 'closed';
+	});
+
+	function set(v: boolean) {
+		open = v;
+		try { if (!small()) localStorage.setItem('sidebar', v ? 'open' : 'closed'); } catch { /* ignore */ }
 	}
+
+	// on narrow screens the sidebar is an overlay: close it after navigating
+	$effect(() => {
+		void page.url.pathname;
+		void page.url.search;
+		if (small()) open = false;
+	});
 </script>
 
-<header class="topbar">
-	<div class="topbar-inner">
-		<a href="/dashboard" class="brand"><Compass size={22} aria-hidden="true" /> Readiness</a>
-
-		<nav aria-label="Main" class="tabs">
-			{#each tabs as t (t.href)}
-				<a href={t.href} class="tab" aria-current={isActive(t.href) ? 'page' : undefined}>
-					<t.icon size={18} aria-hidden="true" /> {t.label}
-				</a>
-			{/each}
-		</nav>
-
-		<div class="row" style="gap:4px">
-			{#if auth.user?.role === 'admin'}
-				<a href="/admin/data" class="btn btn-ghost btn-sm" aria-current={isActive('/admin') ? 'page' : undefined}>
-					<Shield size={16} aria-hidden="true" /> Admin
-				</a>
-			{/if}
-			<a href="/profile" class="btn btn-ghost btn-sm" aria-current={isActive('/profile') ? 'page' : undefined}>
-				<UserRound size={16} aria-hidden="true" /> <span class="email">{auth.user?.email}</span>
-			</a>
-			<button class="btn btn-ghost btn-sm btn-icon" onclick={signOut} aria-label="Sign out" title="Sign out">
-				<LogOut size={16} aria-hidden="true" />
-			</button>
-		</div>
-	</div>
-</header>
-
-<main>{@render children()}</main>
+<div class="shell" class:collapsed={!open}>
+	{#if open}
+		<Sidebar onclose={() => set(false)} />
+		<button class="scrim" aria-label="Close sidebar" onclick={() => set(false)}></button>
+	{/if}
+	<main>
+		{#if !open}
+			<button class="reopen" onclick={() => set(true)} aria-label="Open sidebar" title="Open sidebar"><PanelLeftOpen size={18} aria-hidden="true" /></button>
+		{/if}
+		{@render children()}
+	</main>
+</div>
 
 <style>
-	.topbar { position: sticky; top: 0; z-index: 10; background: var(--color-card); border-bottom: 1px solid var(--color-border); }
-	.topbar-inner { max-width: 1200px; margin: 0 auto; padding: 0 var(--space-5); height: 56px; display: flex; align-items: center; gap: var(--space-5); }
-	.brand { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 1.0625rem; color: var(--color-foreground); text-decoration: none; }
-	.tabs { display: flex; gap: 4px; flex: 1; height: 100%; }
-	.tab { display: inline-flex; align-items: center; gap: 8px; padding: 0 14px; height: 100%; color: var(--color-muted-foreground); text-decoration: none; font-weight: 500; border-bottom: 2px solid transparent; transition: color 0.15s ease, border-color 0.15s ease; }
-	.tab:hover { color: var(--color-foreground); }
-	.tab[aria-current='page'] { color: var(--color-primary); border-bottom-color: var(--color-primary); }
-	.email { max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-	a[aria-current='page'].btn { background: var(--color-muted); }
+	.shell { display: flex; height: 100dvh; background: var(--color-background); }
+	main { flex: 1; min-width: 0; height: 100dvh; overflow-y: auto; position: relative; }
+	.scrim { display: none; }
+	.reopen { position: fixed; top: 12px; left: 12px; z-index: 20; width: 36px; height: 36px; display: grid; place-items: center; border: 1px solid var(--color-border); border-radius: 8px; background: var(--color-card); color: var(--color-muted-foreground); cursor: pointer; }
+	.reopen:hover { color: var(--color-foreground); background: var(--color-muted); }
+	:global(.shell.collapsed .page) { padding-top: 64px; }
+
+	@media (max-width: 900px) {
+		.shell > :global(.sidebar) { position: fixed; inset: 0 auto 0 0; z-index: 30; box-shadow: 0 0 40px rgb(0 0 0 / 0.2); }
+		.scrim { display: block; position: fixed; inset: 0; z-index: 25; border: 0; background: rgb(0 0 0 / 0.35); }
+	}
 </style>

@@ -1,5 +1,5 @@
-# Backend stack for local use. Run on its own, or via the root compose.yaml together with
-# ml-services:   docker compose --env-file secrets.txt up --build
+# Backend stack. Normally run through the root compose.yaml (one project, one network):
+#   docker compose --env-file secrets.txt up --build
 name: readiness-backend
 
 x-backend-env: &backend-env
@@ -9,12 +9,14 @@ x-backend-env: &backend-env
   CELERY_BROKER_URL: redis://redis:6379/1
   SCRAPER_URL: scraper:50051
   ADVISOR_URL: advisor:50052
-  ADVISOR_SERVICE_SECRET: ${SERVICE_SECRET:-dev-service-secret}
-  ADVISOR_ADMIN_KEY: ${ADMIN_KEY:-dev-admin-key}
+  # Same two values the advisor receives. Required, so they can never silently differ.
+  ADVISOR_SERVICE_SECRET: ${SERVICE_SECRET:?set SERVICE_SECRET in secrets.txt}
+  ADVISOR_ADMIN_KEY: ${ADMIN_KEY:?set ADMIN_KEY in secrets.txt}
   JWT_SECRET: ${JWT_SECRET:-dev-jwt-secret-change-me-0123456789}
   ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@example.com}
   ADMIN_PASSWORD: ${ADMIN_PASSWORD:-change-me}
   PROGRAM_ID: ${PROGRAM_ID:-EXAMPLE-PROGRAM}
+  CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000,http://localhost:5173}
 
 services:
   postgres:
@@ -42,35 +44,43 @@ services:
       timeout: 3s
       retries: 10
 
-  # backend:
-  #   build: .
-  #   environment: *backend-env
-  #   ports:
-  #     - "8000:8000"
-  #   depends_on:
-  #     postgres: {condition: service_healthy}
-  #     redis: {condition: service_healthy}
-  #   healthcheck:
-  #     test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8000/api/v1/health')"]
-  #     interval: 10s
-  #     timeout: 3s
-  #     retries: 6
+  # Runs the database migrations, then the API. Does not wait for the ML services: they are optional.
+  backend:
+    build: .
+    image: readiness-backend:local
+    environment: *backend-env
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      postgres: {condition: service_healthy}
+      redis: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8000/api/v1/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 30s
+    restart: unless-stopped
 
-  # worker:
-  #   build: .
-  #   command: ["celery", "-A", "workers.celery_app", "worker", "--loglevel=INFO"]
-  #   environment: *backend-env
-  #   depends_on:
-  #     postgres: {condition: service_healthy}
-  #     redis: {condition: service_healthy}
+  # Same image as backend. Waits for it to be healthy, which means the tables exist.
+  worker:
+    image: readiness-backend:local
+    pull_policy: never
+    command: ["celery", "-A", "workers.celery_app", "worker", "--loglevel=INFO"]
+    environment: *backend-env
+    depends_on:
+      backend: {condition: service_healthy}
+    restart: unless-stopped
 
-  # # Exactly one beat.
-  # beat:
-  #   build: .
-  #   command: ["celery", "-A", "workers.celery_app", "beat", "--loglevel=INFO"]
-  #   environment: *backend-env
-  #   depends_on:
-  #     redis: {condition: service_healthy}
+  # Exactly one beat.
+  beat:
+    image: readiness-backend:local
+    pull_policy: never
+    command: ["celery", "-A", "workers.celery_app", "beat", "--loglevel=INFO"]
+    environment: *backend-env
+    depends_on:
+      backend: {condition: service_healthy}
+    restart: unless-stopped
 
 volumes:
   pg_data:

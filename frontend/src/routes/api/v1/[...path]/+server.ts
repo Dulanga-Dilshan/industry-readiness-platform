@@ -34,6 +34,7 @@ const handler: RequestHandler = async ({ request, params, url, getClientAddress 
 		});
 	} catch (e) {
 		if (request.signal.aborted) return new Response(null, { status: 499 });
+		console.error(`[proxy] cannot reach ${backendUrl()}:`, (e as Error).message);
 		return fail(502, 'backend_unreachable', 'Cannot reach the server. Please try again.');
 	}
 

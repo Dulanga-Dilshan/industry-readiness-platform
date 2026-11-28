@@ -21,18 +21,18 @@ Cluster names: the database stores the scraper slug (`devops_cloud`); the API sp
 
 ```
 uv sync
-uv run pytest        # 138 tests, in-memory SQLite + fake gRPC scraper/advisor, no Docker needed
+uv run pytest        # 138 tests, in-memory SQLite + fake gRPC scraper/advisor, ignores your .env
 ```
 
 Set `TEST_DATABASE_URL=postgresql+asyncpg://...` to run them on PostgreSQL.
 
 ## Run it
 
-Whole stack (from the repo root, next to `ml-services/`):
+Whole stack, from the repo root (the folder holding `compose.yaml`, `backend/` and `ml-services/`):
 
-```
-cp secrets.txt.example secrets.txt     # fill in the values
-docker compose --env-file secrets.txt up --build
+```powershell
+copy secrets.txt.example secrets.txt     # fill in the values
+docker compose --env-file secrets.txt up --build -d
 ```
 
 Open `http://localhost:8000/docs`, log in with `ADMIN_EMAIL` / `ADMIN_PASSWORD` (seeded on first start) via the Authorize button.
@@ -48,13 +48,13 @@ uv run celery -A workers.celery_app worker --loglevel=INFO     # and, in another
 uv run celery -A workers.celery_app beat --loglevel=INFO       # exactly one beat
 ```
 
-## Things to do once
+## Setup notes
 
-1. **Scraper health check.** Apply `ml-services-patches/scraper-grpc-health.patch` to your `ml-services` (adds `grpc.health.v1` to the scraper), then run `uv lock` in `Scraper/`. Without it the scraper shows as down in `/health/ready`.
-2. **Advisor to backend URL.** In `secrets.txt` set `BACKEND_BASE_URL=http://backend:8000` (the advisor's default points at the host).
-3. **Port clash.** Keep `REST_PORT=8002` in `secrets.txt` (scraper test API vs backend on 8000).
-4. **Program id.** `PROGRAM_ID` must equal `program.id` in the advisor's `curriculum.yaml` (still the template value `EXAMPLE-PROGRAM`).
-5. The scraper's gRPC port 50051 is published to the host in `ml-services/compose.yaml` and has no auth. Remove that mapping unless you need it.
+- One `secrets.txt` at the repo root. `SERVICE_SECRET` and `ADMIN_KEY` are required and are shared by the backend and the advisor.
+- Leave `BACKEND_BASE_URL` unset in Docker (default `http://backend:8000`).
+- Scraper test API is on host port 8002; the backend is on 8000.
+- `PROGRAM_ID` must equal `program.id` in the advisor's `curriculum.yaml`.
+- The scraper's gRPC port 50051 has no auth. It is published on 127.0.0.1 only; remove the mapping if you do not run the backend on the host.
 
 ## Before you deploy
 

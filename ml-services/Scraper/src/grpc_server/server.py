@@ -2,6 +2,11 @@ import asyncio
 import logging
 
 import grpc
+from grpc_health.v1 import (
+    health,
+    health_pb2,
+    health_pb2_grpc
+)
 
 from . import config
 from .proto import jobs_pb2_grpc as pb_grpc
@@ -20,8 +25,11 @@ def build_server():
     )
     pb_grpc.add_ScraperServiceServicer_to_server(ScraperServicer(), server)
     pb_grpc.add_ClassifierServiceServicer_to_server(ClassifierServicer(), server)
+    health_servicer = health.HealthServicer()
+    health_pb2_grpc.add_HealthServicer_to_server(health_servicer, server)
+    for name in ("", "scraper.v1.ScraperService", "scraper.v1.ClassifierService"):
+        health_servicer.set(name, health_pb2.HealthCheckResponse.SERVING)
     return server
-
 
 async def serve():
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")

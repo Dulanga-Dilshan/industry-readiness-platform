@@ -10,6 +10,7 @@ dependencies = [
     "protobuf",
     "fastapi",
     "uvicorn",
+    "grpcio-health-checking",
 ]
 
 [dependency-groups]

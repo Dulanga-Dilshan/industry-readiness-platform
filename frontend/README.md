@@ -24,3 +24,19 @@ npm run types:gen         # with the backend running: writes src/lib/api-types.t
 - **Chat**: `lib/chat.svelte.ts` + `lib/sse.ts`; conversation + session id kept in `sessionStorage` per user.
   Answers are rendered as markdown through DOMPurify. Job descriptions are rendered as plain text, never HTML.
 - `ssr = false` (root layout): the in-memory token means pages render client-side after the session is restored.
+
+## Docker
+```bash
+cp .env.example .env      # set BACKEND_URL (as seen from inside the container) and ORIGIN
+docker compose up --build # http://localhost:3000
+```
+`BACKEND_URL` defaults to `http://host.docker.internal:8000` (a backend running on your host). For a backend in another
+compose project, see the commented network block in `docker-compose.yml`. In production set `ORIGIN` to your public https URL.
+
+## Which URL does the browser call?
+- **Default** (`PUBLIC_API_URL` empty): the browser calls this app's own `/api/v1/*`, which proxies to `BACKEND_URL`.
+  Network tab shows `localhost:5173/api/...` (dev) or `localhost:3000/api/...` (Docker). This is intended.
+- **Direct**: set `PUBLIC_API_URL=http://localhost:8000` and the browser calls the backend itself
+  (your backend's `CORS_ORIGINS` must include the app's origin; login/refresh still go through this app's cookie routes).
+- In Docker, `BACKEND_URL` must be reachable *from the container* (`host.docker.internal`, not `localhost`), while `PUBLIC_API_URL` is what the *browser* uses.
+- Changed an env value? Restart `npm run dev` / recreate the container. The server logs `[backend] server-side requests go to ...` on start.
