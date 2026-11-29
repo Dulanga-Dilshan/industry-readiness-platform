@@ -1,16 +1,17 @@
 <script lang="ts">
-	import { Compass } from '@lucide/svelte';
+	import Logo from '$lib/components/Logo.svelte';
 	let { children } = $props();
 </script>
 
-<main style="min-height:100vh;display:grid;place-items:center;padding:var(--space-5)">
-	<div style="width:100%;max-width:400px" class="stack">
-		<div class="row" style="justify-content:center;gap:10px">
-			<Compass size={28} color="var(--color-primary)" aria-hidden="true" />
-			<h1>Industry Readiness</h1>
-		</div>
-		<div class="card" style="padding:var(--space-5)">
-			{@render children()}
-		</div>
+<main class="auth">
+	<div class="wrap">
+		<div class="mark"><Logo size={52} /></div>
+		<div class="card panel">{@render children()}</div>
 	</div>
 </main>
+
+<style>
+	.auth { min-height: calc(100dvh - var(--nav-h)); display: grid; place-items: center; padding: var(--space-6) var(--space-5); background: var(--color-background); }
+	.wrap { width: 100%; max-width: 420px; display: flex; flex-direction: column; align-items: center; gap: var(--space-5); }
+	.panel { width: 100%; padding: var(--space-6); box-shadow: var(--shadow-card); }
+</style>

@@ -19,9 +19,11 @@ npm run types:gen         # with the backend running: writes src/lib/api-types.t
   SameSite=Strict cookie scoped to `/session`. JS never sees it. The access token lives in memory
   (`src/lib/auth.svelte.ts`), refreshed ~1 min before expiry; concurrent 401s share one single-flight refresh
   (refresh tokens are single-use).
-- **Routes**: `(auth)/login|register`; `(app)/dashboard|jobs|advisor` are the three main tabs, plus `profile`
-  and `admin/{data,advisor,audit}` (admin role only).
-- **Chat**: `lib/chat.svelte.ts` + `lib/sse.ts`; conversation + session id kept in `sessionStorage` per user.
+- **Routes**:
+  - Public: `/` (landing), `/jobs`, `/community`, `/community/[id]`, `/login`, `/register`.
+  - Need login (`(protected)` group): `/advisor`, `/profile`, `/dashboard` (personal analytics), `/admin/*` (admin role only).
+  - Global top navbar on every page: Jobs, Advisor, Community, Log in / Create account (or the account menu).
+- **Chat**: `lib/chat.svelte.ts` + `lib/sse.ts`; conversations (titles only in the history panel) and session ids kept in `localStorage` per user.
   Answers are rendered as markdown through DOMPurify. Job descriptions are rendered as plain text, never HTML.
 - `ssr = false` (root layout): the in-memory token means pages render client-side after the session is restored.
 
@@ -40,3 +42,13 @@ compose project, see the commented network block in `docker-compose.yml`. In pro
   (your backend's `CORS_ORIGINS` must include the app's origin; login/refresh still go through this app's cookie routes).
 - In Docker, `BACKEND_URL` must be reachable *from the container* (`host.docker.internal`, not `localhost`), while `PUBLIC_API_URL` is what the *browser* uses.
 - Changed an env value? Restart `npm run dev` / recreate the container. The server logs `[backend] server-side requests go to ...` on start.
+
+## Waiting on the backend (work-arounds in place)
+| Feature | Today | Where to plug the real API |
+|---|---|---|
+| Public jobs / analytics | The UI calls them without a token. If the backend answers 401/403, pages show a "Log in" state | backend permissions only (no frontend change) |
+| Community | Browser-storage preview (`src/lib/community/local.ts`), clearly labelled "Preview mode"; optional sample discussions | `src/lib/community/http.ts` (paths are assumptions), then `PUBLIC_COMMUNITY_API=http` |
+| CV comparison | "Compare my skill" compares the profile's skills with the posting through the Advisor chat. CV upload is shown as "Coming soon" | `src/lib/components/CompareModal.svelte` and `src/lib/compare.ts` |
+
+## Brand
+`static/logo.svg` (mark), `static/favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`. The `Logo` component puts the mark on a light tile in dark mode (its navy corner is invisible on dark backgrounds).

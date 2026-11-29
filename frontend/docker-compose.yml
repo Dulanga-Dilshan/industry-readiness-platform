@@ -13,6 +13,8 @@ services:
       # Browser-side: leave empty to send API calls to this app's own /api proxy (no CORS needed).
       # Set e.g. http://localhost:8000 to make the BROWSER call the backend directly (needs CORS on the backend).
       PUBLIC_API_URL: ${PUBLIC_API_URL:-}
+      # Community: `local` (browser-storage preview) until the Community API exists, then `http`.
+      PUBLIC_COMMUNITY_API: ${PUBLIC_COMMUNITY_API:-local}
       # Public URL users type in the browser. https://... makes the refresh cookie `Secure`.
       ORIGIN: ${ORIGIN:-http://localhost:3000}
     extra_hosts:

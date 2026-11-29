@@ -4,35 +4,41 @@
 @import '@fontsource/fira-sans/700.css';
 @import '@fontsource/fira-code/400.css';
 
-/* Design tokens. Neutral palette (white sidebar, soft grey canvas); blue is only used as the action accent. */
+/* Design tokens. Blue + neutral palette taken from the logo mark (#406AD8 blue, #00006A navy, #20C600 green, #CDD2F4 periwinkle). */
 :root {
 	color-scheme: light dark;
-	--color-primary: #0369a1;
-	--color-primary-hover: #075985;
+	--color-primary: #406ad8;
+	--color-primary-hover: #3359c4;
 	--color-on-primary: #ffffff;
+	--color-navy: #00006a;
+	--color-brand-green: #20c600;
+	--color-brand-soft: #cdd2f4;
+	--color-brand-tint: #eef1fc;
 	--color-accent: #16a34a;
 	--color-on-accent: #000000;
-	--color-background: #f8f8f7;
+	--color-background: #f7f7f8;
 	--color-sidebar: #ffffff;
-	--color-foreground: #1f1e1d;
+	--color-foreground: #16161d;
 	--color-card: #ffffff;
-	--color-muted: #f0efed;
-	--color-muted-foreground: #6b6a66;
-	--color-border: #e6e4df;
-	--color-bubble: #efede8;
+	--color-muted: #f1f1f4;
+	--color-muted-foreground: #62626e;
+	--color-border: #e4e4e9;
+	--color-bubble: #eeeef3;
 	--color-destructive: #dc2626;
 	--color-on-destructive: #ffffff;
 	--color-warning-bg: #fef3c7;
 	--color-warning-fg: #78350f;
-	--color-ring: #0369a1;
+	--color-ring: #406ad8;
 	--color-highlight: #dcfce7;
 	--color-highlight-fg: #14532d;
 	--shadow-composer: 0 1px 2px rgb(0 0 0 / 0.04), 0 4px 20px rgb(0 0 0 / 0.05);
+	--shadow-card: 0 1px 2px rgb(16 16 40 / 0.04);
+	--nav-h: 64px;
 
 	/* categorical (colour-blind safe), one per cluster */
 	--c1: #0072b2; --c2: #e69f00; --c3: #009e73; --c4: #d55e00; --c5: #cc79a7;
 
-	--radius: 10px;
+	--radius: 12px;
 	--font-sans: 'Fira Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
 	--font-mono: 'Fira Code', ui-monospace, monospace;
 	--space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 24px; --space-6: 32px;
@@ -40,26 +46,29 @@
 
 @media (prefers-color-scheme: dark) {
 	:root {
-		--color-primary: #38bdf8;
-		--color-primary-hover: #7dd3fc;
-		--color-on-primary: #04263a;
+		--color-primary: #8aa4f5;
+		--color-primary-hover: #a8bcf8;
+		--color-on-primary: #0b1330;
+		--color-navy: #cdd2f4;
+		--color-brand-tint: #232844;
 		--color-accent: #4ade80;
-		--color-background: #1b1a19;
-		--color-sidebar: #232221;
-		--color-foreground: #ecebe8;
-		--color-card: #262523;
-		--color-muted: #302e2c;
-		--color-muted-foreground: #a5a39e;
-		--color-border: #3a3836;
-		--color-bubble: #302e2c;
+		--color-background: #141418;
+		--color-sidebar: #1c1c22;
+		--color-foreground: #ececf1;
+		--color-card: #1c1c22;
+		--color-muted: #26262e;
+		--color-muted-foreground: #a3a3b0;
+		--color-border: #32323c;
+		--color-bubble: #26262e;
 		--color-destructive: #f87171;
 		--color-on-destructive: #1f0707;
 		--color-warning-bg: #3b2f0b;
 		--color-warning-fg: #fde68a;
-		--color-ring: #38bdf8;
+		--color-ring: #8aa4f5;
 		--color-highlight: #12351f;
 		--color-highlight-fg: #86efac;
 		--shadow-composer: 0 1px 2px rgb(0 0 0 / 0.3), 0 4px 20px rgb(0 0 0 / 0.25);
+		--shadow-card: none;
 		--c1: #56b4e9; --c2: #f0b429; --c3: #2dd4a0; --c4: #ff8a3d; --c5: #e59bc4;
 	}
 }
@@ -103,6 +112,8 @@ code, pre { font-family: var(--font-mono); font-size: 0.8125rem; }
 .btn:disabled { opacity: 0.55; cursor: not-allowed; }
 .btn-primary { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-on-primary); }
 .btn-primary:hover:not(:disabled) { background: var(--color-primary-hover); border-color: var(--color-primary-hover); }
+.btn-outline { background: transparent; border-color: var(--color-primary); color: var(--color-primary); }
+.btn-outline:hover:not(:disabled) { background: var(--color-brand-tint); }
 .btn-danger { background: var(--color-destructive); border-color: var(--color-destructive); color: var(--color-on-destructive); }
 .btn-danger:hover:not(:disabled) { opacity: 0.9; background: var(--color-destructive); }
 .btn-ghost { background: transparent; border-color: transparent; }
@@ -131,6 +142,7 @@ textarea.input { resize: vertical; }
 .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 @media (max-width: 900px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
 
+.container { max-width: 1200px; margin: 0 auto; padding: 0 var(--space-5); }
 .page { max-width: 1200px; margin: 0 auto; padding: var(--space-5) var(--space-5) var(--space-6); }
 .page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-4); margin-bottom: var(--space-5); flex-wrap: wrap; }
 .page-head p { color: var(--color-muted-foreground); margin-top: 2px; }
