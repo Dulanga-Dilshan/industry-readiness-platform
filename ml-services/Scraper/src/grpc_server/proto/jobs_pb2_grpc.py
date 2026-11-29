@@ -5,7 +5,7 @@ import warnings
 
 from grpc_server.proto import jobs_pb2 as grpc__server_dot_proto_dot_jobs__pb2
 
-GRPC_GENERATED_VERSION = '1.84.1'
+GRPC_GENERATED_VERSION = '1.85.0'
 GRPC_VERSION = grpc.__version__
 _version_not_supported = False
 

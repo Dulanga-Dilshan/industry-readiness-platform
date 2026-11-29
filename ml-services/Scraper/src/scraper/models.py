@@ -57,6 +57,7 @@ class Job:
     link: str | None = None
     description: str | None = None
     posted_at: datetime | None = None    # UTC, None if the source gives no date
+    company_logo_url: str | None = None  # filled by scraper.logos, new jobs only
     scraped_at: datetime = field(default_factory=utcnow)
 
     @property
@@ -82,6 +83,7 @@ class Job:
         """The JSON shape used so far (fields A-Z) plus 'source'."""
         return {
             "company": self.company,
+            "company_logo_url": self.company_logo_url,
             "datetime": self.posted_at.date().isoformat() if self.posted_at else None,
             "description": self.description,
             "id": self.source_id,

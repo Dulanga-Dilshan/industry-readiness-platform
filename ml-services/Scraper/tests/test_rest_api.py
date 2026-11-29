@@ -15,12 +15,12 @@ client = TestClient(app)
 
 
 def test_health():
-    assert client.get("/health").json() == {"status": "ok"}
+    assert client.get("/scraper/health").json() == {"status": "ok"}
 
 
 def test_scrape_latest_endpoint():
     with patch.dict(scraper_service.SCRAPERS, {"a": source_a}, clear=True):
-        data = client.post("/scrape-latest", json={"sources": ["a"]}).json()
+        data = client.post("/scraper/scrape-latest", json={"sources": ["a"]}).json()
     assert data["summary"] == {"total": 1, "new_jobs": 1, "counts": {"a": 1}, "errors": {}}
     job = data["jobs"][0]
     assert job["key"] == "a:1" and job["cluster"] == "cybersecurity" and job["is_new"] is True
@@ -28,9 +28,9 @@ def test_scrape_latest_endpoint():
 
 def test_unknown_source_is_400():
     with patch.dict(scraper_service.SCRAPERS, {"a": source_a}, clear=True):
-        assert client.post("/scrape-latest", json={"sources": ["zzz"]}).status_code == 400
+        assert client.post("/scraper/scrape-latest", json={"sources": ["zzz"]}).status_code == 400
 
 
 def test_classify_endpoint():
-    r = client.post("/classify", json={"items": [{"key": "k", "title": "Data Analyst", "description": "Power BI, SQL"}]})
+    r = client.post("/scraper/classify", json={"items": [{"key": "k", "title": "Data Analyst", "description": "Power BI, SQL"}]})
     assert r.json()[0]["cluster"] == "data_ai"

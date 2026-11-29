@@ -24,6 +24,7 @@ def job_to_proto(cj):
         link=job.link or "",
         description=job.description or "",
         scraped_at=_timestamp(job.scraped_at),
+        company_logo_url=job.company_logo_url or "",
         is_new=cj.is_new,
         cluster=c.cluster if c else "",
         confidence=c.confidence if c else 0.0,

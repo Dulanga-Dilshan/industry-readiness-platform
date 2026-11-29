@@ -75,7 +75,7 @@ def create_app() -> FastAPI:
         allow_credentials=True,
         allow_methods=["*"],
         allow_headers=["*"],
-        expose_headers=["X-Session-Id"],
+        expose_headers=["X-Session-Id", "Retry-After"],
     )
     register_exception_handlers(app)
 

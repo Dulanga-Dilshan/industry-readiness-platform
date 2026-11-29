@@ -1,0 +1,13 @@
+node_modules
+.svelte-kit
+build
+.env
+
+# The root lib/ rule also matches Svelte source directories.
+!/src/lib/
+/src/lib/*
+!/src/lib/community/
+!/src/lib/components/
+/src/lib/components/*
+!/src/lib/components/Navbar.svelte
+!/src/lib/components/NewTopicModal.svelte

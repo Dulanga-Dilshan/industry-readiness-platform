@@ -22,7 +22,7 @@ do not know about each other or about gRPC.
 ## Setup
 
 ```
-uv add aiohttp beautifulsoup4 requests grpcio protobuf fastapi uvicorn
+uv add aiohttp beautifulsoup4 requests grpcio protobuf fastapi uvicorn ddgs
 uv add --dev pytest grpcio-tools httpx
 uv run python scripts/generate_proto.py     # only after editing jobs.proto
 ```
@@ -53,6 +53,10 @@ async with grpc.aio.insecure_channel("ml-services:50051") as channel:
         else:
             print(event.summary)   # last event: totals and per-source errors
 ```
+
+`job.company_logo_url` is filled for new jobs when a logo is found; otherwise it is
+empty (do not overwrite a stored logo with an empty value). Set `ENABLE_LOGOS=0` to
+turn the lookup off. A favicon URL is used when no proper logo exists.
 
 For every job with `is_new=False` only update `last_seen_at`; its description is empty
 because it was not fetched again.
