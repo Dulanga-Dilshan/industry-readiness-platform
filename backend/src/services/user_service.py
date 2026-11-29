@@ -1,10 +1,11 @@
 import logging
 
 from redis.asyncio import Redis
-from sqlalchemy import delete
+from sqlalchemy import delete, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from core.config import get_settings
+from models.community import CommunityReply, CommunityTopic
 from models.user import User, UserProfile
 from schemas.user import ProfileIn
 from services.grpc.advisor_client import AdvisorClient, AdvisorUnavailable
@@ -72,6 +73,10 @@ async def delete_account(session: AsyncSession, redis: Redis, advisor: AdvisorCl
     by a Celery task so the student's data does not linger there."""
     user_id = user.id
     await session.execute(delete(UserProfile).where(UserProfile.user_id == user_id))
+    # Community posts stay so other people's discussions remain readable; they show "Deleted user".
+    # (PostgreSQL would also do this through ON DELETE SET NULL.)
+    for model in (CommunityTopic, CommunityReply):
+        await session.execute(update(model).where(model.author_id == user_id).values(author_id=None))
     await session.delete(user)
     await session.commit()
 

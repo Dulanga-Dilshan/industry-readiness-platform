@@ -20,8 +20,8 @@ npm run types:gen         # with the backend running: writes src/lib/api-types.t
   (`src/lib/auth.svelte.ts`), refreshed ~1 min before expiry; concurrent 401s share one single-flight refresh
   (refresh tokens are single-use).
 - **Routes**:
-  - Public: `/` (landing), `/jobs`, `/community`, `/community/[id]`, `/login`, `/register`.
-  - Need login (`(protected)` group): `/advisor`, `/profile`, `/dashboard` (personal analytics), `/admin/*` (admin role only).
+  - Public: `/` (landing), `/jobs`, `/community`, `/community/[id]`, `/market-performance`, `/login`, `/register`. Market data may require login, depending on backend permissions. `/dashboard` redirects to `/market-performance`.
+  - Need login (`(protected)` group): `/advisor`, `/profile`, `/admin` (dashboard) and `/admin/*` (admin role only).
   - Global top navbar on every page: Jobs, Advisor, Community, Log in / Create account (or the account menu).
 - **Chat**: `lib/chat.svelte.ts` + `lib/sse.ts`; conversations (titles only in the history panel) and session ids kept in `localStorage` per user.
   Answers are rendered as markdown through DOMPurify. Job descriptions are rendered as plain text, never HTML.
@@ -47,7 +47,6 @@ compose project, see the commented network block in `docker-compose.yml`. In pro
 | Feature | Today | Where to plug the real API |
 |---|---|---|
 | Public jobs / analytics | The UI calls them without a token. If the backend answers 401/403, pages show a "Log in" state | backend permissions only (no frontend change) |
-| Community | Browser-storage preview (`src/lib/community/local.ts`), clearly labelled "Preview mode"; optional sample discussions | `src/lib/community/http.ts` (paths are assumptions), then `PUBLIC_COMMUNITY_API=http` |
 | CV comparison | "Compare my skill" compares the profile's skills with the posting through the Advisor chat. CV upload is shown as "Coming soon" | `src/lib/components/CompareModal.svelte` and `src/lib/compare.ts` |
 
 ## Brand

@@ -13,6 +13,7 @@ Milestones 1 to 6 are built; milestone 7 (hardening) is partly done (see "Before
 | Analytics and jobs | `/analytics/cluster-demand`, `/top-skills`, `/demand-trend`, `/jobs`, `/jobs/{key}`. One route for students (Bearer token) and the advisor (`X-Service-Secret`). Responses are checked against `AdvisorService/contracts/backend_tools.openapi.yaml` in the tests |
 | Auth and profile | register, login, `/auth/token` (Swagger Authorize), refresh rotation, logout, `/me`, `/me/profile`, `DELETE /me` (also deletes in the advisor, with a Celery retry) |
 | Advisor chat | `POST /advisor/ask` (SSE relay, last 6 turns in Redis for 2 h, cancels the gRPC call when the browser leaves, per-user rate limit) |
+| Community | `GET /community/topics` and `/community/topics/{id}` are public; creating a topic or reply needs a login. JSON is camelCase with millisecond timestamps (unlike the rest of the API). Authors show as `users.display_name` (random `member-xxxxxxxx`), or "Deleted user": posts stay when an account is deleted. Its six categories are separate from the job clusters (`src/core/community.py`). Admins remove posts with `DELETE /admin/community/topics/{id}` and `/admin/community/replies/{id}` (audited) |
 | Admin | settings (scrape interval, job cap, ...), ingest runs and "run now", advisor model/provider/usage/probe/reindex proxy, audit log |
 
 Cluster names: the database stores the scraper slug (`devops_cloud`); the API speaks the advisor names (`DevOps/Cloud`, `Data & AI`) and accepts all three spellings. One mapping in `src/core/clusters.py`.
@@ -21,7 +22,7 @@ Cluster names: the database stores the scraper slug (`devops_cloud`); the API sp
 
 ```
 uv sync
-uv run pytest        # 138 tests, in-memory SQLite + fake gRPC scraper/advisor, ignores your .env
+uv run pytest        # 184 tests (1 needs PostgreSQL and is skipped on SQLite), in-memory SQLite + fake gRPC scraper/advisor, ignores your .env
 ```
 
 Set `TEST_DATABASE_URL=postgresql+asyncpg://...` to run them on PostgreSQL.
@@ -58,6 +59,8 @@ uv run celery -A workers.celery_app beat --loglevel=INFO       # exactly one bea
 
 ## Before you deploy
 
+- Turn Community on in the frontend with `PUBLIC_COMMUNITY_API=http`, after the backend has migrated (revision 0004).
+- If the frontend server proxies API calls, put its address (IP or CIDR) in `TRUSTED_PROXIES`, and check that it sets or appends `X-Forwarded-For`. Otherwise all visitors behind it share one Community read limit (300/min) and search limit (120/min). Trust only that proxy, not a range that direct callers can come from. Uvicorn itself already believes the header from `127.0.0.1`.
 - Set `ENV=production`: the app then refuses default secrets and a JWT secret under 32 characters.
 - Real secrets (not `secrets.txt` in the repo), HTTPS in front, TLS or a private network for gRPC.
 - Not built (by decision, plan section 1): chat history in the database, memory facts, consent storage, export endpoint. Profiles are sent with `consent.store_memory = false` until consent exists.

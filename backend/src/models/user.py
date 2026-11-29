@@ -1,3 +1,4 @@
+import secrets
 import uuid
 from datetime import datetime
 
@@ -13,12 +14,18 @@ def _uuid() -> str:
     return str(uuid.uuid4())
 
 
+def _display_name() -> str:
+    """Random, so it says nothing about the person (not derived from the email or the id)."""
+    return f"member-{secrets.token_hex(4)}"
+
+
 class User(Base):
     __tablename__ = "users"
 
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=_uuid)
     email: Mapped[str] = mapped_column(String(254), unique=True, index=True)
     password_hash: Mapped[str] = mapped_column(String(255))
+    display_name: Mapped[str] = mapped_column(String(40), default=_display_name)  # public, in Community
     role: Mapped[str] = mapped_column(String(20), default="student")  # student|admin
     is_active: Mapped[bool] = mapped_column(Boolean, default=True)
     created_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utcnow)

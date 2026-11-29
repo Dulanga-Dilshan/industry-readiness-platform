@@ -33,7 +33,7 @@
 	--color-highlight-fg: #14532d;
 	--shadow-composer: 0 1px 2px rgb(0 0 0 / 0.04), 0 4px 20px rgb(0 0 0 / 0.05);
 	--shadow-card: 0 1px 2px rgb(16 16 40 / 0.04);
-	--nav-h: 64px;
+	--nav-h: 78px;
 
 	/* categorical (colour-blind safe), one per cluster */
 	--c1: #0072b2; --c2: #e69f00; --c3: #009e73; --c4: #d55e00; --c5: #cc79a7;
@@ -43,6 +43,8 @@
 	--font-mono: 'Fira Code', ui-monospace, monospace;
 	--space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 24px; --space-6: 32px;
 }
+
+@media (max-width: 900px) { :root { --nav-h: 90px; } }
 
 @media (prefers-color-scheme: dark) {
 	:root {

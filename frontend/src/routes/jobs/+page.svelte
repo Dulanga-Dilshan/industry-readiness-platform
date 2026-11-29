@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { untrack } from 'svelte';
+	import { page } from '$app/state';
 	import { api } from '$lib/api';
 	import { auth } from '$lib/auth.svelte';
 	import { needsLogin } from '$lib/errors';
@@ -29,6 +30,11 @@
 		timer = setTimeout(() => { q = qInput.trim(); offset = 0; }, 300);
 	}
 	const resetPage = () => (offset = 0);
+	const requestedCluster = $derived(page.url.searchParams.get('cluster'));
+	$effect(() => {
+		cluster = CLUSTERS.find((name) => name === requestedCluster) ?? '';
+		resetPage();
+	});
 
 	// Public browsing: works without a token if the backend allows it; otherwise a "log in" state is shown.
 	const jobs = resource((signal) => {
@@ -51,6 +57,7 @@
 	const fullDetail = $derived(detail.data?.job.key === selectedKey ? detail.data.job : undefined);
 	const job = $derived<Job | undefined>(fullDetail ?? fromList);
 	const loadingDetail = $derived(!!selectedKey && !fullDetail && detail.loading);
+	const comparableJob = $derived(fullDetail?.description?.trim() ? fullDetail : null);
 
 	const mine = $derived(new Set((profileStore.data?.self_assessed_skills ?? []).map((s) => s.toLowerCase())));
 	const matched = $derived(job?.skills?.filter((s) => mine.has(s.toLowerCase())).length ?? 0);
@@ -192,14 +199,15 @@
 						<!-- untrusted scraped text: always plain text, never HTML -->
 						<div class="desc">{job.description}</div>
 					{:else}
-						<p class="muted">Description not provided</p>
+						<p class="muted">Description not provided. Comparison requires a job description.</p>
 					{/if}
 				</section>
 			</div>
 
 			<footer class="d-foot">
 				<a class="btn btn-primary apply" href={job.link} target="_blank" rel="noopener noreferrer">Apply <ExternalLink size={16} aria-hidden="true" /></a>
-				<button class="btn btn-icon tip" data-tip="Compare my skill" aria-label="Compare my skill" onclick={() => (compareJob = job ?? null)}>
+				<button class="btn btn-icon tip" data-tip={comparableJob ? 'Compare my skill' : loadingDetail ? 'Loading job description' : 'Comparison requires a job description'}
+					aria-label="Compare my skill" disabled={!comparableJob} onclick={() => (compareJob = comparableJob)}>
 					<GitCompareArrows size={18} aria-hidden="true" />
 				</button>
 			</footer>
@@ -259,7 +267,6 @@
 	.d-empty { margin: auto; text-align: center; color: var(--color-muted-foreground); display: flex; flex-direction: column; align-items: center; gap: 6px; padding: var(--space-5); }
 	.d-empty h3 { color: var(--color-foreground); }
 
-	/* exact tooltip text required by the design: "Compare my skill" */
 	.tip { position: relative; }
 	.tip::after { content: attr(data-tip); position: absolute; bottom: calc(100% + 10px); right: 0; padding: 6px 10px; border-radius: 8px; background: var(--color-foreground); color: var(--color-background); font-size: 0.8125rem; font-weight: 500; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity 0.12s ease; }
 	.tip:hover::after, .tip:focus-visible::after { opacity: 1; }

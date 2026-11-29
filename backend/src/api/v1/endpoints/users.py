@@ -31,6 +31,7 @@ async def put_profile(
 
 @router.delete("", status_code=204)
 async def delete_me(user: CurrentUser, db: DbDep, redis: RedisDep, advisor: AdvisorDep) -> Response:
-    """Deletes the account and everything stored about the student, here and in the advisor."""
+    """Deletes the account and the private data stored about the student, here and in the advisor.
+    Community posts are kept without an author and shown as "Deleted user"."""
     await user_service.delete_account(db, redis, advisor, user)
     return Response(status_code=204)

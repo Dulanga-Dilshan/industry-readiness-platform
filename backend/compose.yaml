@@ -17,6 +17,7 @@ x-backend-env: &backend-env
   ADMIN_PASSWORD: ${ADMIN_PASSWORD:-change-me}
   PROGRAM_ID: ${PROGRAM_ID:-EXAMPLE-PROGRAM}
   CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000,http://localhost:5173}
+  TRUSTED_PROXIES: ${TRUSTED_PROXIES:-}
 
 services:
   postgres:

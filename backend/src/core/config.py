@@ -1,9 +1,10 @@
 """Typed settings. All values come from environment variables (or a local .env)."""
 
 from functools import lru_cache
+from ipaddress import ip_network
 from typing import Annotated
 
-from pydantic import Field, model_validator
+from pydantic import Field, field_validator, model_validator
 from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 
 _DEV_SECRETS = {"dev-service-secret", "dev-admin-key", "dev-jwt-secret-change-me-0123456789", "change-me"}
@@ -38,6 +39,15 @@ class Settings(BaseSettings):
         default_factory=lambda: ["http://localhost:3000", "http://localhost:5173"]
     )
 
+    # Community rate limits
+    community_topics_per_hour: int = 5  # per user
+    community_replies_per_5_minutes: int = 10  # per user
+    community_reads_per_minute_ip: int = 300
+    community_searches_per_minute_ip: int = 120
+
+    # Proxies (IP or CIDR, comma separated) whose X-Forwarded-For is believed. Empty = none.
+    trusted_proxies: Annotated[list[str], NoDecode] = Field(default_factory=list)
+
     # Program (one for now; must match program.id in the advisor's curriculum.yaml)
     program_id: str = "EXAMPLE-PROGRAM"
 
@@ -57,10 +67,20 @@ class Settings(BaseSettings):
     @model_validator(mode="before")
     @classmethod
     def _split_origins(cls, data: dict) -> dict:
-        value = data.get("cors_origins") if isinstance(data, dict) else None
-        if isinstance(value, str):
-            data["cors_origins"] = [o.strip() for o in value.split(",") if o.strip()]
+        if not isinstance(data, dict):
+            return data
+        for name in ("cors_origins", "trusted_proxies"):
+            value = data.get(name)
+            if isinstance(value, str):
+                data[name] = [o.strip() for o in value.split(",") if o.strip()]
         return data
+
+    @field_validator("trusted_proxies")
+    @classmethod
+    def _valid_proxies(cls, value: list[str]) -> list[str]:
+        for item in value:
+            ip_network(item, strict=False)  # fail at startup, not on the first request
+        return value
 
     @model_validator(mode="after")
     def _no_dev_secrets_in_production(self) -> "Settings":

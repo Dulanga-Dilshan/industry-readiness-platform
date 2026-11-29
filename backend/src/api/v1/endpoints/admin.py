@@ -1,7 +1,7 @@
 import logging
 from typing import Annotated
 
-from fastapi import APIRouter, Query
+from fastapi import APIRouter, Query, Response
 from sqlalchemy import select
 
 from api.deps import AdminUser, AdvisorDep, DbDep, RedisDep, SettingsServiceDep
@@ -9,7 +9,7 @@ from core.exceptions import AppError
 from models.audit import AuditLog
 from models.ingest import IngestRun
 from schemas.admin import AuditOut, IngestRunOut, ModelUpdate, ProbeIn, SettingsUpdate
-from services import audit_service, ingest_service
+from services import audit_service, community_service, ingest_service
 from services.settings_service import SPECS
 
 log = logging.getLogger(__name__)
@@ -115,6 +115,20 @@ async def advisor_reindex(admin: AdminUser, db: DbDep, advisor: AdvisorDep) -> d
     audit_service.record(db, user_id=admin.id, action="advisor.reindex", target="knowledge_base")
     await db.commit()
     return result
+
+
+# --- community moderation -------------------------------------------------------------------
+@router.delete("/community/topics/{topic_id}", status_code=204)
+async def delete_community_topic(topic_id: str, admin: AdminUser, db: DbDep) -> Response:
+    """Removes the topic and all its replies."""
+    await community_service.remove_topic(db, admin.id, topic_id)
+    return Response(status_code=204)
+
+
+@router.delete("/community/replies/{reply_id}", status_code=204)
+async def delete_community_reply(reply_id: str, admin: AdminUser, db: DbDep) -> Response:
+    await community_service.remove_reply(db, admin.id, reply_id)
+    return Response(status_code=204)
 
 
 # --- audit ----------------------------------------------------------------------------------
