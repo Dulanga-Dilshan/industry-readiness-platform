@@ -48,6 +48,7 @@ def test_scrape_latest_streams_jobs_then_summary():
     new, known = jobs["a:1"], jobs["a:2"]
     assert new.is_new and new.cluster == "devops_cloud" and list(new.skills) == ["Docker", "Kubernetes"]
     assert new.HasField("posted_at") and new.posted_at.ToDatetime().year == 2026
+    assert new.company_logo_url == "https://logo.test/Acme.png" and known.company_logo_url == ""
     assert not known.is_new and known.cluster == "" and not known.HasField("posted_at")
 
 

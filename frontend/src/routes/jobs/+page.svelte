@@ -8,7 +8,8 @@
 	import { resource } from '$lib/resource.svelte';
 	import { CLUSTERS, type Job, type JobDetail, type JobList, type TopSkills } from '$lib/types';
 	import CompareModal from '$lib/components/CompareModal.svelte';
-	import { Search, ChevronLeft, ChevronRight, X, Building2, MapPin, Clock, ExternalLink, GitCompareArrows, Lock, MousePointerClick } from '@lucide/svelte';
+	import CompanyLogo from '$lib/components/CompanyLogo.svelte';
+	import { Search, ChevronLeft, ChevronRight, X, MapPin, Clock, ExternalLink, GitCompareArrows, Lock, MousePointerClick } from '@lucide/svelte';
 
 	const LIMIT = 12; // 2 columns x 6 rows
 	let qInput = $state('');
@@ -127,7 +128,7 @@
 						{@const on = j.key === selectedKey}
 						<button class="job-card" class:on aria-pressed={on} onclick={() => (selectedKey = j.key)}>
 							<span class="top">
-								<span class="logo" aria-hidden="true"><Building2 size={20} /></span>
+								<CompanyLogo src={j.company_logo_url} />
 								<span class="titles">
 									<span class="title">{j.title}</span>
 									<span class="company">{j.company}</span>
@@ -159,7 +160,7 @@
 	<aside class="detail" aria-label="Selected job">
 		{#if job}
 			<header class="d-head">
-				<span class="logo lg" aria-hidden="true"><Building2 size={28} /></span>
+				<CompanyLogo src={job.company_logo_url} large />
 				<div class="d-titles">
 					<h2>{job.title}</h2>
 					<p class="company">{job.company}</p>
@@ -230,8 +231,6 @@
 	.job-card:hover { border-color: var(--color-brand-soft); }
 	.job-card.on { border-color: var(--color-primary); box-shadow: 0 0 0 1px var(--color-primary); }
 	.top { display: flex; gap: 12px; align-items: flex-start; }
-	.logo { flex: none; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 10px; background: var(--color-muted); color: var(--color-muted-foreground); border: 1px solid var(--color-border); }
-	.logo.lg { width: 56px; height: 56px; border-radius: 14px; }
 	.titles { display: flex; flex-direction: column; min-width: 0; }
 	.title { font-weight: 600; font-size: 1.0625rem; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 	.company { color: var(--color-muted-foreground); font-size: 0.9375rem; }

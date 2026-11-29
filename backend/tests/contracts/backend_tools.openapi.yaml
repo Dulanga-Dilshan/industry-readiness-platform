@@ -28,6 +28,7 @@ components:
         key: {type: string}
         title: {type: string}
         company: {type: string}
+        company_logo_url: {type: string, description: "absent when no logo was found"}
         cluster: {type: string}
         skills: {type: array, items: {type: string}}
         location: {type: string}

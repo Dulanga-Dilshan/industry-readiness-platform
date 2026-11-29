@@ -6,6 +6,7 @@ from dataclasses import dataclass, field
 
 from classifier import Classification, classify_many
 from scraper import Job, scrape_all
+from scraper.logos import find_logos
 
 from .. import config
 
@@ -51,7 +52,8 @@ async def scrape_latest(
 
     Jobs the backend already has come back with is_new=False and no
     classification (their description is not fetched again, so the backend only
-    needs to update last_seen). New jobs are classified.
+    needs to update last_seen). New jobs are classified and get a company logo
+    URL when one is found.
     """
     keys = set(known_keys or ())
     if saved_keys_provider is not None:
@@ -66,6 +68,11 @@ async def scrape_latest(
     result = await scrape_all(sources=sources, options=merged, limit=limit, known_keys=keys)
 
     new_jobs = [j for j in result.jobs if j.key not in keys]
+    if config.ENABLE_LOGOS:
+        logos = await find_logos([j.company for j in new_jobs])
+        for j in new_jobs:
+            j.company_logo_url = logos.get(j.company)
+
     classifications = await asyncio.to_thread(
         classify_many, [(j.title, j.description) for j in new_jobs]
     )

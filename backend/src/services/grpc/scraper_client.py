@@ -35,6 +35,7 @@ class ScrapedJob:
     cluster: str
     confidence: float
     skills: list[str] = field(default_factory=list)
+    company_logo_url: str = ""
 
 
 @dataclass
@@ -57,6 +58,7 @@ def _job(msg: jobs_pb2.ClassifiedJob) -> ScrapedJob:
         company=msg.company, location=msg.location, link=msg.link, description=msg.description,
         posted_at=_ts(msg, "posted_at"), scraped_at=_ts(msg, "scraped_at"), is_new=msg.is_new,
         cluster=msg.cluster, confidence=msg.confidence, skills=list(msg.skills),
+        company_logo_url=msg.company_logo_url,
     )
 
 

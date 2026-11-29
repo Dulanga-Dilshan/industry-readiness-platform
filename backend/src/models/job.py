@@ -16,6 +16,7 @@ class Job(Base):
     source_id: Mapped[str] = mapped_column(String(150))
     title: Mapped[str] = mapped_column(String(500), default="")
     company: Mapped[str] = mapped_column(String(300), default="")
+    company_logo_url: Mapped[str] = mapped_column(Text, default="")  # "" = no logo found
     location: Mapped[str] = mapped_column(String(300), default="")
     link: Mapped[str] = mapped_column(String(1000), default="")
     description: Mapped[str] = mapped_column(Text, default="")

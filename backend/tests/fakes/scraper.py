@@ -12,10 +12,11 @@ from proto import jobs_pb2_grpc as pb_grpc
 
 
 def make_job(i: int, *, cluster="software_engineering", skills=("Python", "SQL"), source="linkedin",
-             posted: datetime | None = None, scraped: datetime | None = None, title=None) -> dict:
+             posted: datetime | None = None, scraped: datetime | None = None, title=None,
+             logo="") -> dict:
     return {
         "key": f"{source}:{i}", "source": source, "source_id": str(i), "title": title or f"Job {i}",
-        "company": f"Company {i}", "location": "Colombo, Sri Lanka", "link": f"https://example.com/{i}",
+        "company": f"Company {i}", "company_logo_url": logo, "location": "Colombo, Sri Lanka", "link": f"https://example.com/{i}",
         "description": f"Description for job {i}", "posted_at": posted, "scraped_at": scraped,
         "cluster": cluster, "confidence": 0.9, "skills": list(skills),
     }
@@ -55,6 +56,7 @@ class FakeScraper(pb_grpc.ScraperServiceServicer):
             )
             if is_new:
                 msg.description = j["description"]
+                msg.company_logo_url = j["company_logo_url"]
                 msg.cluster, msg.confidence = j["cluster"], j["confidence"]
                 msg.skills.extend(j["skills"])
             if j["posted_at"]:

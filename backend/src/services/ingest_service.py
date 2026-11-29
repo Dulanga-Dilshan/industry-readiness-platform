@@ -155,7 +155,7 @@ async def _store(session: AsyncSession, new_jobs: list[tuple[ScrapedJob, datetim
         skills = sorted({s for s in job.skills if s})
         session.add(Job(
             key=job.key, source=job.source, source_id=job.source_id, title=job.title[:500],
-            company=job.company[:300], location=job.location[:300], link=job.link[:1000],
+            company=job.company[:300], company_logo_url=job.company_logo_url, location=job.location[:300], link=job.link[:1000],
             description=job.description, posted_at=job.posted_at, collected_at=collected_at,
             cluster=slug, confidence=job.confidence,
         ))

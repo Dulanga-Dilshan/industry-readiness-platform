@@ -45,6 +45,7 @@ message ClassifiedJob {
   string cluster = 12;              // empty for known jobs
   float confidence = 13;
   repeated string skills = 14;
+  string company_logo_url = 15;     // empty if not found, and for known jobs
 }
 
 message ScrapeSummary {

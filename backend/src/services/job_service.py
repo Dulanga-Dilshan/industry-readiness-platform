@@ -15,6 +15,7 @@ def _when():
 def _to_out(job: Job, skills: list[str], *, with_description: bool) -> JobOut:
     return JobOut(
         key=job.key, title=job.title, company=job.company, cluster=clusters.to_name(job.cluster),
+        company_logo_url=job.company_logo_url or None,
         skills=sorted(skills), location=job.location or None, posted_at=job.posted_at,
         collected_at=job.collected_at, link=job.link,
         description=job.description if with_description else None,

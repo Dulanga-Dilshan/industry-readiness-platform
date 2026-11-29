@@ -7,6 +7,7 @@ class JobOut(BaseModel):
     key: str
     title: str
     company: str
+    company_logo_url: str | None = None
     cluster: str | None = None
     skills: list[str] = []
     location: str | None = None

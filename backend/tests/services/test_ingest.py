@@ -9,6 +9,7 @@ from models.ingest import FAILED, PARTIAL, RUNNING, SUCCESS, IngestRun
 from models.job import Job, JobSkill, SeenJobKey
 from models.settings import AppSetting
 from services import ingest_service as svc
+from services import job_service
 from services.grpc.scraper_client import ScraperClient
 from tests.fakes.scraper import make_job
 
@@ -234,3 +235,13 @@ def test_is_due_respects_short_interval_after_failure():
 async def test_scraper_client_sends_known_keys_over_16mb_limit_is_configured():
     client = ScraperClient("127.0.0.1:1", retries=1, backoff_seconds=0)
     await client.close()  # constructing and closing must work without a server
+
+
+async def test_company_logo_url_is_stored_and_returned(session_factory, scraper, settings_service):
+    url = "https://logos.hunter.io/example.com"
+    scraper.fake.catalog = [make_job(1, logo=url, scraped=NOW), make_job(2, scraped=NOW)]
+    await run(session_factory, scraper, settings_service)
+    await run(session_factory, scraper, settings_service, now=NOW + timedelta(days=1))  # must not wipe it
+    async with session_factory() as s:
+        assert (await job_service.get(s, "linkedin:1")).company_logo_url == url
+        assert (await job_service.get(s, "linkedin:2")).company_logo_url is None
