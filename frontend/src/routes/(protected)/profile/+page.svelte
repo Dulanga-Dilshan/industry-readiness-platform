@@ -9,6 +9,7 @@
 	import { CLUSTERS, type Profile } from '$lib/types';
 	import TagInput from '$lib/components/TagInput.svelte';
 	import { Check } from '@lucide/svelte';
+	import CvSection from './CvSection.svelte';
 
 	const initial = profileStore.data;
 	let semester = $state(initial?.current_semester ?? '');
@@ -90,6 +91,10 @@
 			{#if saved}<span class="row small" style="color:var(--color-accent);gap:4px" role="status"><Check size={16} aria-hidden="true" /> Saved</span>{/if}
 		</div>
 	</form>
+
+	{#if auth.user?.role === 'student'}
+		<CvSection />
+	{/if}
 
 	<section class="card stack" style="margin-top:var(--space-5);border-color:var(--color-destructive)">
 		<h2>Delete account</h2>

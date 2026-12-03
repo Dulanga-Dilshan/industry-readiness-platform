@@ -7,6 +7,9 @@ x-backend-env: &backend-env
   DATABASE_URL: postgresql+asyncpg://postgres:${POSTGRES_PASSWORD:-postgres}@postgres:5432/readiness
   REDIS_URL: redis://redis:6379/0
   CELERY_BROKER_URL: redis://redis:6379/1
+  MINIO_ENDPOINT: minio:9000
+  MINIO_ACCESS_KEY: ${MINIO_ROOT_USER:-readiness}
+  MINIO_SECRET_KEY: ${MINIO_ROOT_PASSWORD:-readiness-minio-dev-password}
   SCRAPER_URL: scraper:50051
   ADVISOR_URL: advisor:50052
   # Same two values the advisor receives. Required, so they can never silently differ.
@@ -45,6 +48,21 @@ services:
       timeout: 3s
       retries: 10
 
+  minio:
+    image: cgr.dev/chainguard/minio:latest
+    # The previous image wrote this named volume as root.
+    user: "0:0"
+    command: ["server", "/data"]
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-readiness}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-readiness-minio-dev-password}
+      MINIO_BROWSER: "off"
+    volumes:
+      - minio_data:/data
+    ports:
+      - "127.0.0.1:9000:9000"
+    restart: unless-stopped
+
   # Runs the database migrations, then the API. Does not wait for the ML services: they are optional.
   backend:
     build: .
@@ -55,6 +73,7 @@ services:
     depends_on:
       postgres: {condition: service_healthy}
       redis: {condition: service_healthy}
+      minio: {condition: service_started}
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8000/api/v1/health', timeout=3)"]
       interval: 10s
@@ -85,3 +104,4 @@ services:
 
 volumes:
   pg_data:
+  minio_data:
