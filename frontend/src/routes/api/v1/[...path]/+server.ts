@@ -5,8 +5,11 @@ import type { RequestHandler } from '@sveltejs/kit';
  * Same-origin proxy to the FastAPI backend. Means: no CORS, one URL scheme in dev and prod,
  * and SSE streams straight through (the body is passed on without buffering).
  */
-const PASS_REQUEST = ['authorization', 'content-type', 'accept'];
-const PASS_RESPONSE = ['content-type', 'retry-after', 'x-session-id', 'cache-control', 'x-accel-buffering'];
+const PASS_REQUEST = ['authorization', 'content-type', 'accept', 'x-cv-filename'];
+const PASS_RESPONSE = [
+	'content-type', 'content-disposition', 'x-content-type-options', 'retry-after',
+	'x-session-id', 'cache-control', 'x-accel-buffering'
+];
 
 const handler: RequestHandler = async ({ request, params, url, getClientAddress }) => {
 	const path = params.path ?? '';
@@ -24,14 +27,17 @@ const handler: RequestHandler = async ({ request, params, url, getClientAddress 
 	headers.set('x-forwarded-for', getClientAddress());
 
 	const hasBody = request.method !== 'GET' && request.method !== 'HEAD';
+	const streamUpload = path === 'me/cvs' && request.method === 'POST';
 	let upstream: Response;
 	try {
-		upstream = await fetch(`${backendUrl()}/api/v1/${path}${url.search}`, {
+		const options: RequestInit & { duplex?: 'half' } = {
 			method: request.method,
 			headers,
-			body: hasBody ? await request.arrayBuffer() : undefined,
+			body: streamUpload ? request.body : hasBody ? await request.arrayBuffer() : undefined,
 			signal: request.signal // client aborts (Stop button) cancel the upstream call too
-		});
+		};
+		if (streamUpload) options.duplex = 'half';
+		upstream = await fetch(`${backendUrl()}/api/v1/${path}${url.search}`, options);
 	} catch (e) {
 		if (request.signal.aborted) return new Response(null, { status: 499 });
 		console.error(`[proxy] cannot reach ${backendUrl()}:`, (e as Error).message);

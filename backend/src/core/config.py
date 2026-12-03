@@ -7,7 +7,10 @@ from typing import Annotated
 from pydantic import Field, field_validator, model_validator
 from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 
-_DEV_SECRETS = {"dev-service-secret", "dev-admin-key", "dev-jwt-secret-change-me-0123456789", "change-me"}
+_DEV_SECRETS = {
+    "dev-service-secret", "dev-admin-key", "dev-jwt-secret-change-me-0123456789",
+    "change-me", "readiness-minio-dev-password",
+}
 
 
 class Settings(BaseSettings):
@@ -19,6 +22,11 @@ class Settings(BaseSettings):
     database_url: str = "postgresql+asyncpg://postgres:postgres@localhost:5432/readiness"
     redis_url: str = "redis://localhost:6379/0"  # DB 0: cache + settings + rate limits
     celery_broker_url: str = "redis://localhost:6379/1"  # DB 1: Celery broker
+    minio_endpoint: str = "localhost:9000"
+    minio_access_key: str = "readiness"
+    minio_secret_key: str = "readiness-minio-dev-password"
+    minio_bucket: str = "readiness-cvs"
+    minio_secure: bool = False
 
     # ML services (gRPC, host:port)
     scraper_url: str = "localhost:50051"
@@ -92,6 +100,7 @@ class Settings(BaseSettings):
                     "advisor_admin_key",
                     "jwt_secret",
                     "admin_password",
+                    "minio_secret_key",
                 )
                 if getattr(self, name) in _DEV_SECRETS
             ]

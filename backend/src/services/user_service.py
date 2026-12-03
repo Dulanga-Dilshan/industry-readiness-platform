@@ -8,6 +8,7 @@ from core.config import get_settings
 from models.community import CommunityReply, CommunityTopic
 from models.user import User, UserProfile
 from schemas.user import ProfileIn
+from services.cv_service import remove_account_cvs
 from services.grpc.advisor_client import AdvisorClient, AdvisorUnavailable
 
 log = logging.getLogger(__name__)
@@ -72,6 +73,7 @@ async def delete_account(session: AsyncSession, redis: Redis, advisor: AdvisorCl
     """Database first (the source of truth), then the advisor; a failed advisor call is retried
     by a Celery task so the student's data does not linger there."""
     user_id = user.id
+    await remove_account_cvs(session, user_id)
     await session.execute(delete(UserProfile).where(UserProfile.user_id == user_id))
     # Community posts stay so other people's discussions remain readable; they show "Deleted user".
     # (PostgreSQL would also do this through ON DELETE SET NULL.)

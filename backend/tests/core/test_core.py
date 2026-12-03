@@ -26,7 +26,7 @@ def test_production_rejects_default_secrets():
 
 def test_production_accepts_real_secrets():
     s = Settings(env="production", advisor_service_secret="x" * 32, advisor_admin_key="y" * 32,
-                 jwt_secret="z" * 32, admin_password="p" * 16)
+                 jwt_secret="z" * 32, admin_password="p" * 16, minio_secret_key="m" * 32)
     assert s.env == "production"
 
 
@@ -70,4 +70,4 @@ def test_canonical_skill_is_case_insensitive():
 def test_production_rejects_short_jwt_secret():
     with pytest.raises(ValidationError, match="32 characters"):
         Settings(env="production", advisor_service_secret="x" * 32, advisor_admin_key="y" * 32,
-                 jwt_secret="short-but-not-default", admin_password="p" * 16)
+                 jwt_secret="short-but-not-default", admin_password="p" * 16, minio_secret_key="m" * 32)
