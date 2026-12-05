@@ -7,9 +7,10 @@ import os
 import threading
 from typing import Any
 
-from advisor.config.settings import DEFAULT_RUNTIME
+from advisor.config.settings import DEFAULT_FALLBACK, DEFAULT_RUNTIME
 
 SECRET_HINTS = ("key", "secret", "token", "password")
+_LEGACY_FALLBACK = {"small": ["large"], "large": ["small"], "local-fast": [], "local-reason": ["local-fast"]}
 
 
 class ConfigError(ValueError):
@@ -42,7 +43,10 @@ class RuntimeConfig:
         if path and os.path.exists(path):
             try:
                 with open(path, "r", encoding="utf-8") as f:
-                    _merge(self.data, json.load(f))
+                    saved = json.load(f)
+                    if saved.get("fallback") == _LEGACY_FALLBACK:
+                        saved["fallback"] = copy.deepcopy(DEFAULT_FALLBACK)
+                    _merge(self.data, saved)
             except (OSError, json.JSONDecodeError):
                 pass   # a broken file never stops the service; defaults apply
 

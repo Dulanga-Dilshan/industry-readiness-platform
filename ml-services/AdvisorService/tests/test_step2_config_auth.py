@@ -28,6 +28,19 @@ def test_broken_config_file_falls_back_to_defaults(tmp_path):
     assert RuntimeConfig(str(p)).get("history_turns") == 6
 
 
+def test_legacy_default_fallback_reaches_local_models_without_overwriting_custom_routes(tmp_path):
+    path = tmp_path / "rc.json"
+    legacy = {"small": ["large"], "large": ["small"], "local-fast": [], "local-reason": ["local-fast"]}
+    path.write_text(json.dumps({"fallback": legacy, "providers": {"groq-gpt-oss-20b": {"enabled": False}}}))
+    config = RuntimeConfig(str(path))
+    assert config.get("fallback", "small") == ["large", "local-fast", "local-reason"]
+    assert config.get("fallback", "large") == ["small", "local-fast", "local-reason"]
+    assert config.get("providers", "groq-gpt-oss-20b", "enabled") is False
+    legacy["small"] = []
+    path.write_text(json.dumps({"fallback": legacy}))
+    assert RuntimeConfig(str(path)).get("fallback") == legacy
+
+
 def test_secrets_are_refused_in_config(tmp_path):
     c = RuntimeConfig(str(tmp_path / "rc.json"))
     with pytest.raises(ConfigError):

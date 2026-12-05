@@ -1,3 +1,6 @@
+x-ollama-model-config: &ollama-model-config
+  - ../ollama-models.env
+
 services:
   scraper:
     build:
@@ -22,6 +25,7 @@ services:
       context: ./AdvisorService
       dockerfile: Dockerfile
     container_name: irp-advisor-service
+    env_file: *ollama-model-config
     depends_on:
       qdrant: {condition: service_healthy}
     ports:
@@ -45,6 +49,7 @@ services:
       QDRANT_URL: "http://qdrant:6333"
       # Defaults to the dockerized ollama service if OLLAMA_BASE_URL is omitted from secrets.txt
       OLLAMA_BASE_URL: "${OLLAMA_BASE_URL:-http://ollama:11434}"
+      OLLAMA_PULL_STATE_DIR: /run/ollama-pulls
       EMBEDDING_PROVIDER: "${EMBEDDING_PROVIDER:-ollama}"
       EMBEDDING_MODEL: "${EMBEDDING_MODEL:-nomic-embed-text}"
       # Internal gRPC listener for Advisor's read-only market tools.
@@ -55,6 +60,7 @@ services:
       - "host.docker.internal:host-gateway"
     volumes:
       - advisor_data:/data
+      - ollama_pull_state:/run/ollama-pulls:ro
     restart: unless-stopped
 
   qdrant:
@@ -71,24 +77,88 @@ services:
       timeout: 3s
       retries: 20
 
-  # Local embeddings (and optional local models). Pulls the embedding model on first start.
+  # Local embeddings and chat models selected in the root model config.
   ollama:
     image: ollama/ollama:latest
     container_name: irp-ollama
+    env_file: *ollama-model-config
+    environment:
+      EMBEDDING_PROVIDER: "${EMBEDDING_PROVIDER:-ollama}"
+      EMBEDDING_MODEL: "${EMBEDDING_MODEL:-nomic-embed-text}"
     volumes:
       - ollama_data:/root/.ollama
+      - ollama_pull_state:/run/ollama-pulls
     entrypoint: ["/bin/sh", "-c"]
     command:
       - |
         ollama serve &
         pid=$$!
-        sleep 3
-        ollama pull ${EMBEDDING_MODEL:-nomic-embed-text}
-        wait $$pid
+        pull_pid=
+        stop() {
+          if [ -n "$$pull_pid" ]; then kill "$$pull_pid" 2>/dev/null || true; fi
+          kill "$$pid" 2>/dev/null || true
+        }
+        trap 'stop; exit 0' TERM INT
+        trap stop EXIT
+        umask 022
+        attempts=0
+        until ollama list >/dev/null 2>&1; do
+          attempts=$$((attempts + 1))
+          if [ "$$attempts" -ge 30 ] || ! kill -0 "$$pid" 2>/dev/null; then
+            echo "Ollama did not start" >&2
+            exit 1
+          fi
+          sleep 1
+        done
+
+        ensure_model() {
+          model=$$1
+          marker=$${2:-}
+          if ollama show "$$model" >/dev/null 2>&1; then return; fi
+          if [ -n "$$marker" ]; then printf '%s\n' pulling > "$$marker"; fi
+          ollama pull "$$model" &
+          pull_pid=$$!
+          while kill -0 "$$pull_pid" 2>/dev/null; do
+            if [ -n "$$marker" ]; then touch "$$marker"; fi
+            sleep 5
+          done
+          if wait "$$pull_pid"; then
+            if [ -n "$$marker" ]; then rm -f "$$marker"; fi
+          else
+            if [ -n "$$marker" ]; then printf '%s\n' failed > "$$marker"; fi
+            echo "Could not pull $$model; check the Ollama logs and restart to retry" >&2
+          fi
+          pull_pid=
+        }
+        selected_model() {
+          marker="/run/ollama-pulls/$$3"
+          rm -f "$$marker"
+          case "$$1" in
+            0) ;;
+            1) ensure_model "$$2" "$$marker" ;;
+            *) echo "Expected 0 or 1 for the $$2 model flag" >&2 ;;
+          esac
+        }
+
+        if [ "$$EMBEDDING_PROVIDER" = "ollama" ]; then
+          ensure_model "$$EMBEDDING_MODEL"
+        fi
+        selected_model "$$OLLAMA_MISTRAL_7B" mistral:7b ollama-mistral-7b
+        selected_model "$$OLLAMA_QWEN3_8B" qwen3:8b ollama-qwen3-8b
+        selected_model "$$OLLAMA_DEEPSEEK_R1_8B" deepseek-r1:8b ollama-deepseek-r1-8b
+        wait "$$pid"
     restart: unless-stopped
-    # GPU: add a "deploy.resources.reservations.devices" block (see Docker docs) if you have an NVIDIA GPU.
+    # NVIDIA GPU: uncomment this block on a host with NVIDIA GPU support in Docker.
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: 1
+    #           capabilities: [gpu]
 
 volumes:
   advisor_data:
   qdrant_data:
   ollama_data:
+  ollama_pull_state:

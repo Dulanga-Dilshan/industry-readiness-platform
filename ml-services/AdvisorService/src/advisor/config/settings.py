@@ -11,6 +11,11 @@ VERSION = "0.1.0"
 
 CLUSTERS = ["Software Engineering", "DevOps/Cloud", "Cybersecurity", "Networking & Infrastructure", "Data & AI"]
 WINDOWS = ["24h", "30d", "6m", "1y"]
+OLLAMA_MODEL_FLAGS = {
+    "ollama-mistral-7b": "OLLAMA_MISTRAL_7B",
+    "ollama-qwen3-8b": "OLLAMA_QWEN3_8B",
+    "ollama-deepseek-r1-8b": "OLLAMA_DEEPSEEK_R1_8B",
+}
 
 DEFAULT_TOOL_FAILURE_MESSAGE = ("I'm having trouble using my tools with the current model, so I can't answer this "
                                 "reliably. Please try again or switch the model.")
@@ -60,7 +65,12 @@ DEFAULT_TIERS = {
     "local-fast": ["ollama-mistral-7b", "ollama-qwen3-8b"],
     "local-reason": ["ollama-deepseek-r1-8b"],
 }
-DEFAULT_FALLBACK = {"small": ["large"], "large": ["small"], "local-fast": [], "local-reason": ["local-fast"]}
+DEFAULT_FALLBACK = {
+    "small": ["large", "local-fast", "local-reason"],
+    "large": ["small", "local-fast", "local-reason"],
+    "local-fast": [],
+    "local-reason": ["local-fast"],
+}
 
 DEFAULT_RUNTIME = {
     "tiers": DEFAULT_TIERS,
@@ -93,6 +103,17 @@ def _bool(name: str, default: bool) -> bool:
     return default if v is None else v.strip().lower() in ("1", "true", "yes", "on")
 
 
+def _ollama_enabled() -> dict[str, bool]:
+    selected = {}
+    for provider, flag in OLLAMA_MODEL_FLAGS.items():
+        value = os.environ.get(flag)
+        if value is not None:
+            if value not in {"0", "1"}:
+                raise ValueError(f"{flag} must be 0 or 1")
+            selected[provider] = value == "1"
+    return selected
+
+
 @dataclass
 class Settings:
     service_secret: str = ""
@@ -111,6 +132,8 @@ class Settings:
     backend_grpc_target: str = "backend:50053"
     qdrant_url: str = ""
     ollama_base_url: str = "http://ollama:11434"
+    ollama_enabled: dict[str, bool] = field(default_factory=dict)
+    ollama_pull_state_dir: str = ""
     tavily_api_key_env: str = "TAVILY_API_KEY"
     embedding_provider: str = ""   # optional env override: ollama | gemini | fake
     embedding_model: str = ""
@@ -130,6 +153,8 @@ class Settings:
             glossary_path=e("GLOSSARY_PATH", "data/skills_glossary.txt"),
             backend_grpc_target=e("BACKEND_GRPC_TARGET", "backend:50053"), qdrant_url=e("QDRANT_URL", ""),
             ollama_base_url=e("OLLAMA_BASE_URL", "http://ollama:11434"),
+            ollama_enabled=_ollama_enabled(),
+            ollama_pull_state_dir=e("OLLAMA_PULL_STATE_DIR", ""),
             embedding_provider=e("EMBEDDING_PROVIDER", ""), embedding_model=e("EMBEDDING_MODEL", ""),
             use_fakes=_bool("ADVISOR_USE_FAKES", False), log_level=e("LOG_LEVEL", "INFO"))
 

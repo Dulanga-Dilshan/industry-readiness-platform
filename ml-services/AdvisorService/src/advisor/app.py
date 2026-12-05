@@ -7,6 +7,7 @@ import logging
 import os
 import time
 from dataclasses import replace
+from pathlib import Path
 
 import httpx
 
@@ -17,6 +18,7 @@ from ml_common.providers.base import LLMProvider, ProviderSpec
 from ml_common.providers.budget import Prompt
 from ml_common.providers.fake import FakeProvider, Ok
 from ml_common.providers.health import HealthTracker
+from ml_common.providers.ollama import OllamaProvider
 from ml_common.providers.probe import probe_provider
 from ml_common.providers.registry import build_registry
 from ml_common.providers.router import ChatRequest, Router
@@ -27,8 +29,8 @@ from ml_common.vectorstore.memory_store import MemoryVectorStore
 from ml_common.vectorstore.qdrant_store import QdrantVectorStore
 
 from advisor.cache.semantic_cache import SemanticCache
-from advisor.config.runtime_config import RuntimeConfig
-from advisor.config.settings import Settings, default_providers
+from advisor.config.runtime_config import ConfigError, RuntimeConfig
+from advisor.config.settings import OLLAMA_MODEL_FLAGS, Settings, default_providers
 from advisor.curriculum.tools import CurriculumTools
 from advisor.curriculum.validator import load_curriculum, load_glossary
 from advisor.knowledge.bootstrap import KnowledgeIndex
@@ -127,6 +129,10 @@ class AdvisorApp:
             if p:
                 for k, v in ov.items():
                     setattr(p.spec, k, v)
+        for name, enabled in self.settings.ollama_enabled.items():
+            provider = self.providers.get(name)
+            if provider is not None:
+                provider.spec.enabled = enabled
 
     def _add_spell_terms(self) -> None:
         terms = list(CLUSTERS) + [m.name for m in (self.curriculum_state.curriculum.semesters[i].modules[j]
@@ -244,8 +250,57 @@ class AdvisorApp:
         for n, p in self.providers.items():
             d = p.spec.public_dict()
             d.update(self.health.state(n))
+            d["enabled_managed"] = n in self.settings.ollama_enabled
             out.append(d)
         return out
+
+    async def provider_inventory(self) -> list[dict]:
+        info = self.provider_infos()
+        installed_by_url: dict[str, set[str] | None] = {}
+        for entry in info:
+            provider = self.providers[entry["name"]]
+            if not isinstance(provider, OllamaProvider):
+                continue
+            url = provider.spec.base_url.rstrip("/")
+            if url not in installed_by_url:
+                installed_by_url[url] = await provider.installed_models()
+            models = installed_by_url[url]
+            if models is not None:
+                model = provider.spec.model
+                tagged = model if ":" in model.rsplit("/", 1)[-1] else f"{model}:latest"
+                entry["model_installed"] = model in models or tagged in models
+            if entry["enabled"] and not entry.get("model_installed") and url == "http://ollama:11434":
+                entry["pull_state"] = self._ollama_pull_state(entry["name"])
+        web_order = self.rc.get("web", "order", default=["wikipedia", "tavily"])
+        for name, provider in self.web.providers.items():
+            configured = provider.available()
+            cooldown = max(0, self.web.cooldown_until.get(name, 0) - self.web.clock())
+            reason = ""
+            if not configured:
+                reason = "Missing API key" if name == "tavily" else "Provider unavailable"
+            elif name not in web_order:
+                reason = "Excluded from search routing"
+            info.append({
+                "name": name, "kind": "web_search", "model": "",
+                "enabled": configured and name in web_order, "supports_tools": False,
+                "supports_streaming": False, "personal_data_ok": False,
+                "cooling_down": cooldown > 0, "cooldown_seconds": round(cooldown, 1),
+                "disabled_reason": reason, "context_window": 0,
+            })
+        return info
+
+    def _ollama_pull_state(self, name: str) -> str:
+        state_dir = self.settings.ollama_pull_state_dir
+        if not state_dir or name not in OLLAMA_MODEL_FLAGS:
+            return ""
+        marker = Path(state_dir) / name
+        try:
+            state = marker.read_text(encoding="utf-8").strip()
+            if state == "failed" or (state == "pulling" and time.time() - marker.stat().st_mtime < 30):
+                return state
+        except OSError:
+            pass
+        return ""
 
     async def probe(self, names: list[str] | None = None) -> list[dict]:
         names = names or [n for n, p in self.providers.items() if p.spec.enabled]
@@ -259,6 +314,8 @@ class AdvisorApp:
 
     def set_model(self, tier: str | None, order: list[str] | None, provider: str | None, enabled: bool | None,
                   personal_data_ok: bool | None) -> dict:
+        if enabled is not None and provider in self.settings.ollama_enabled:
+            raise ConfigError("Change this provider's enabled flag in ollama-models.env.")
         if tier and order is not None:
             tiers = copy.deepcopy(self.rc.get("tiers"))
             tiers[tier] = order

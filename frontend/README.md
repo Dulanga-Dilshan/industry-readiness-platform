@@ -29,19 +29,24 @@ npm run types:gen         # with the backend running: writes src/lib/api-types.t
 - `ssr = false` (root layout): the in-memory token means pages render client-side after the session is restored.
 
 ## Docker
-```bash
-cp .env.example .env      # set BACKEND_URL (as seen from inside the container) and ORIGIN
-docker compose up --build # http://localhost:3000
-```
-`BACKEND_URL` defaults to `http://host.docker.internal:8000` (a backend running on your host). For a backend in another
-compose project, see the commented network block in `docker-compose.yml`. In production set `ORIGIN` to your public https URL.
+
+Run from the project root:
+
+~~~powershell
+docker compose --env-file secrets.txt up --build -d
+~~~
+
+The root Compose file includes the frontend service. Open http://localhost:3000 by default.
+The frontend proxies HTTP and Advisor WebSocket traffic to http://backend:8000 on the Compose network.
+Set WEB_PORT to choose another host port or ORIGIN to the public HTTPS URL in production.
+Set FRONTEND_BACKEND_URL only when the Docker frontend should use a different backend address.
 
 ## Which URL does the browser call?
 - **Default** (`PUBLIC_API_URL` empty): the browser calls this app's own `/api/v1/*`, which proxies to `BACKEND_URL`.
   Network tab shows `localhost:5173/api/...` (dev) or `localhost:3000/api/...` (Docker). This is intended.
 - **Direct**: set `PUBLIC_API_URL=http://localhost:8000` and the browser calls the backend itself
   (your backend's `CORS_ORIGINS` must include the app's origin; login/refresh still go through this app's cookie routes).
-- In Docker, `BACKEND_URL` must be reachable *from the container* (`host.docker.internal`, not `localhost`), while `PUBLIC_API_URL` is what the *browser* uses.
+- In Docker, `BACKEND_URL` must be reachable *from the container* (`http://backend:8000` by default in the root stack), while `PUBLIC_API_URL` is what the *browser* uses.
 - Changed an env value? Restart `npm run dev` / recreate the container. The server logs `[backend] server-side requests go to ...` on start.
 
 ## CV comparison

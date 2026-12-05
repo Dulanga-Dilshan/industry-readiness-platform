@@ -177,6 +177,9 @@ message ProviderInfo {
   double cooldown_seconds = 10;
   string disabled_reason = 11;
   int32 context_window = 12;
+  optional bool model_installed = 13; // reported for reachable Ollama hosts
+  bool enabled_managed = 14; // enabled is controlled by deployment config
+  string pull_state = 15; // empty, pulling, failed
 }
 
 message ProviderList {

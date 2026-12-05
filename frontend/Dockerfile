@@ -6,7 +6,7 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
 COPY . .
-RUN npm run build
+RUN npm exec -- svelte-kit sync && npm run build
 
 # ---- runtime ----
 FROM node:22-alpine AS runtime

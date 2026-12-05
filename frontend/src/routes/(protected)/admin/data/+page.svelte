@@ -3,12 +3,13 @@
 	import { ApiError } from '$lib/errors';
 	import { formatDateTime } from '$lib/format';
 	import { resource } from '$lib/resource.svelte';
-	import type { IngestRun, SettingsResponse } from '$lib/types';
+	import type { AdminOverview, IngestRun, SettingsResponse } from '$lib/types';
 	import DataState from '$lib/components/DataState.svelte';
 	import { Play } from '@lucide/svelte';
 
 	const settings = resource((signal) => api<SettingsResponse>('/admin/settings', { signal }));
 	const runs = resource((signal) => api<IngestRun[]>('/admin/ingest/runs', { query: { limit: 20 }, signal }));
+	const overview = resource((signal) => api<AdminOverview>('/admin/overview', { signal }));
 
 	let form = $state<Record<string, number | boolean>>({});
 	let loadedFrom: SettingsResponse | undefined;
@@ -63,6 +64,12 @@
 {#if msg}<div class="alert" class:alert-error={msg.kind === 'error'} role="status" style="margin-bottom:var(--space-4)">{msg.text}</div>{/if}
 
 <div class="stack" style="gap:var(--space-5)">
+	<section class="card">
+		<h2>Current job inventory</h2>
+		<DataState res={overview} height={30}>
+			{#snippet children(data)}<p>{data.jobs.toLocaleString()} stored job postings</p>{/snippet}
+		</DataState>
+	</section>
 	<section class="card">
 		<div class="card-head"><h2>Settings</h2></div>
 		<DataState res={settings}>

@@ -40,6 +40,105 @@ async def test_grpc_ask_streams_public_events_only(stack):
     assert json.loads(events[-1].data_json)["llm_calls"] == 1
 
 
+@pytest.mark.parametrize("tier_override", ["", "large"])
+async def test_grpc_ask_uses_mistral_when_hosted_models_are_disabled(stack, tier_override):
+    app, _, stub = stack
+    for name, provider in app.providers.items():
+        provider.spec.enabled = name == "ollama-mistral-7b"
+    events = [e async for e in stub.Ask(pb.AskRequest(
+        question="What is Docker?", user_id="local-only", tier_override=tier_override,
+    ), metadata=MD)]
+    assert any(event.type == "token" for event in events)
+    assert events[-1].type == "done"
+    assert app.providers["ollama-mistral-7b"].calls
+    assert all(not provider.calls for name, provider in app.providers.items() if name != "ollama-mistral-7b")
+
+
+async def test_grpc_provider_inventory_does_not_treat_configured_models_as_installed(stack):
+    from dataclasses import replace
+
+    from ml_common.providers.ollama import OllamaProvider
+
+    app, _, stub = stack
+    requests = []
+
+    def inventory(request):
+        requests.append(request.url.path)
+        return httpx.Response(200, json={"models": [{"name": "mistral:7b"}, {"name": "nomic-embed-text:latest"}]})
+
+    for name, provider in list(app.providers.items()):
+        if name.startswith("ollama-"):
+            spec = replace(provider.spec, kind="ollama", enabled=False, base_url="http://ollama")
+            app.providers[name] = OllamaProvider(spec, httpx.MockTransport(inventory))
+
+    result = {provider.name: provider for provider in (await stub.ListProviders(pb.Empty(), metadata=ADMIN)).providers}
+    assert requests == ["/api/tags"]
+    assert not result["ollama-mistral-7b"].enabled and result["ollama-mistral-7b"].model_installed
+    assert result["ollama-qwen3-8b"].HasField("model_installed") and not result["ollama-qwen3-8b"].model_installed
+    assert not result["groq-gpt-oss-20b"].HasField("model_installed")
+
+
+async def test_grpc_provider_inventory_reports_active_and_failed_ollama_pulls(stack, tmp_path):
+    import os
+    from dataclasses import replace
+
+    from ml_common.providers.ollama import OllamaProvider
+
+    app, _, stub = stack
+    name = "ollama-mistral-7b"
+    spec = replace(app.providers[name].spec, kind="ollama", enabled=True, base_url="http://ollama:11434")
+    transport = httpx.MockTransport(lambda _: httpx.Response(200, json={"models": []}))
+    app.providers[name] = OllamaProvider(spec, transport)
+    app.settings.ollama_pull_state_dir = str(tmp_path)
+    marker = tmp_path / name
+
+    async def state():
+        response = await stub.ListProviders(pb.Empty(), metadata=ADMIN)
+        return next(provider.pull_state for provider in response.providers if provider.name == name)
+
+    marker.write_text("pulling\n", encoding="utf-8")
+    assert await state() == "pulling"
+    os.utime(marker, (0, 0))
+    assert await state() == ""
+    marker.write_text("failed\n", encoding="utf-8")
+    assert await state() == "failed"
+
+
+async def test_grpc_provider_inventory_reports_web_search_configuration(stack, monkeypatch):
+    from advisor.tools.tavily import TavilyProvider
+
+    app, _, stub = stack
+    app.web.providers["tavily"] = TavilyProvider("TEST_TAVILY_KEY")
+    monkeypatch.delenv("TEST_TAVILY_KEY", raising=False)
+    result = await stub.ListProviders(pb.Empty(), metadata=ADMIN)
+    tavily = next(provider for provider in result.providers if provider.name == "tavily")
+    assert tavily.kind == "web_search" and not tavily.enabled and tavily.disabled_reason == "Missing API key"
+    monkeypatch.setenv("TEST_TAVILY_KEY", "synthetic-tavily-key")
+    result = await stub.ListProviders(pb.Empty(), metadata=ADMIN)
+    tavily = next(provider for provider in result.providers if provider.name == "tavily")
+    assert tavily.enabled and not tavily.disabled_reason
+    assert "synthetic-tavily-key" not in str(result)
+
+
+async def test_ollama_enable_flags_override_persisted_provider_settings(stack, monkeypatch):
+    from advisor.config.settings import Settings
+
+    app, _, stub = stack
+    monkeypatch.setenv("OLLAMA_QWEN3_8B", "1")
+    monkeypatch.setenv("OLLAMA_MISTRAL_7B", "0")
+    app.settings.ollama_enabled = Settings.from_env().ollama_enabled
+    app.rc.set_provider("ollama-qwen3-8b", enabled=False)
+    app.rc.set_provider("ollama-mistral-7b", enabled=True)
+    app.apply_runtime()
+
+    providers = {item.name: item for item in (await stub.ListProviders(pb.Empty(), metadata=ADMIN)).providers}
+    assert providers["ollama-qwen3-8b"].enabled and providers["ollama-qwen3-8b"].enabled_managed
+    assert not providers["ollama-mistral-7b"].enabled and providers["ollama-mistral-7b"].enabled_managed
+    with pytest.raises(grpc.aio.AioRpcError) as exc:
+        await stub.SetModel(pb.SetModelRequest(provider="ollama-qwen3-8b", enabled=False), metadata=ADMIN)
+    assert exc.value.code() == grpc.StatusCode.INVALID_ARGUMENT
+
+
 async def test_grpc_cv_comparison_validates_structured_result(stack):
     from ml_common.providers.fake import Ok
 

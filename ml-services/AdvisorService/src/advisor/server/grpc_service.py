@@ -44,9 +44,12 @@ def provider_info(d: dict) -> pb.ProviderInfo:
                            supports_tools=d["supports_tools"], supports_streaming=d["supports_streaming"],
                            personal_data_ok=d["personal_data_ok"], cooling_down=d["cooling_down"],
                            cooldown_seconds=d["cooldown_seconds"], disabled_reason=d["disabled_reason"],
-                           context_window=d["context_window"])
+                           context_window=d["context_window"], enabled_managed=d.get("enabled_managed", False),
+                           pull_state=d.get("pull_state", ""))
     if d.get("tools_ok") is not None:
         info.tools_ok = d["tools_ok"]
+    if d.get("model_installed") is not None:
+        info.model_installed = d["model_installed"]
     return info
 
 
@@ -145,7 +148,7 @@ class AdvisorServicer(pbg.AdvisorServiceServicer):
         return model_config(self.app)
 
     async def ListProviders(self, request, context):
-        return pb.ProviderList(providers=[provider_info(d) for d in self.app.provider_infos()])
+        return pb.ProviderList(providers=[provider_info(d) for d in await self.app.provider_inventory()])
 
     async def ProbeProviders(self, request, context):
         res = await self.app.probe(list(request.providers) or None)

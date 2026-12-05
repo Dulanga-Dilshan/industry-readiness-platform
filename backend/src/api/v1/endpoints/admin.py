@@ -2,18 +2,34 @@ import logging
 from typing import Annotated
 
 from fastapi import APIRouter, Query, Response
-from sqlalchemy import select
+from sqlalchemy import func, or_, select
 
 from api.deps import AdminUser, AdvisorDep, DbDep, RedisDep, SettingsServiceDep
 from core.exceptions import AppError
 from models.audit import AuditLog
+from models.community import CommunityTopic
 from models.ingest import IngestRun
+from models.job import Job
 from schemas.admin import AuditOut, IngestRunOut, ModelUpdate, ProbeIn, SettingsUpdate
 from services import audit_service, community_service, ingest_service
 from services.settings_service import SPECS
 
 log = logging.getLogger(__name__)
 router = APIRouter(prefix="/admin", tags=["admin"])
+
+
+@router.get("/overview")
+async def overview(_: AdminUser, db: DbDep) -> dict:
+    jobs = await db.scalar(select(func.count()).select_from(Job))
+    categories = (await db.execute(
+        select(CommunityTopic.category, func.count(), func.sum(CommunityTopic.reply_count))
+        .group_by(CommunityTopic.category).order_by(CommunityTopic.category)
+    )).all()
+    return {
+        "jobs": jobs,
+        "community": [{"category": category, "topics": topics, "replies": replies}
+                      for category, topics, replies in categories],
+    }
 
 
 # --- system settings ------------------------------------------------------------------------
@@ -138,6 +154,15 @@ async def audit(
     db: DbDep,
     limit: Annotated[int, Query(ge=1, le=200)] = 50,
     offset: Annotated[int, Query(ge=0)] = 0,
+    q: Annotated[str | None, Query(max_length=120)] = None,
+    action_prefix: Annotated[str | None, Query(max_length=80)] = None,
 ):
-    q = select(AuditLog).order_by(AuditLog.created_at.desc(), AuditLog.id.desc()).limit(limit).offset(offset)
-    return (await db.execute(q)).scalars().all()
+    query = select(AuditLog)
+    if q and (search := q.strip()):
+        query = query.where(or_(AuditLog.action.icontains(search, autoescape=True),
+                                AuditLog.target.icontains(search, autoescape=True),
+                                AuditLog.user_id.icontains(search, autoescape=True)))
+    if action_prefix:
+        query = query.where(AuditLog.action.startswith(action_prefix, autoescape=True))
+    query = query.order_by(AuditLog.created_at.desc(), AuditLog.id.desc()).limit(limit).offset(offset)
+    return (await db.execute(query)).scalars().all()

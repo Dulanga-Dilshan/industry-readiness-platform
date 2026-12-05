@@ -22,8 +22,8 @@ tests/             158+ tests, all with fake models (no quota used)
 
 ## Run
 1. Set `SERVICE_SECRET`, `ADMIN_KEY` and provider keys. Use `BACKEND_GRPC_TARGET=backend:50053` in Compose or `localhost:50053` when both processes run on the host.
-2. `docker compose up -d --build advisor` (starts Qdrant too). Embeddings need Ollama (`--profile local`, then
-   `docker exec irp-ollama ollama pull nomic-embed-text`) or set `EMBEDDING_PROVIDER=gemini`, `EMBEDDING_MODEL=gemini-embedding-2`.
+2. From the project root, run `docker compose --env-file secrets.txt up --build -d`.
+   The Ollama service downloads the configured embedding model if needed when it provides embeddings.
 3. Tests: `uv sync` then `uv run pytest` (inside AdvisorService).
 4. Run on the host with `uv run python -m advisor`.
 
@@ -38,14 +38,29 @@ curl -N -X POST localhost:8001/advisor/ask -H "X-Service-Secret: $S" -H "Content
 Events: `status, corrected, rerouting, reset, token, source, tool, note, done, error` (same in gRPC `AskEvent`).
 `reset` means: discard the text shown so far, a new answer follows (at most once per question).
 
-The backend uses the separate `CompareCv` gRPC method for job and CV comparisons. It requires an enabled
-provider permitted to process personal data. For local processing, pull the model for an existing Ollama
-provider and enable that provider in the Advisor admin page. Hosted providers use the existing personal-data setting.
+### Local Ollama chat models
+
+Edit [ollama-models.env](../../ollama-models.env) next to the root Compose file. Set one flag to `1` to start, then run
+`docker compose --env-file secrets.txt up -d ollama advisor`. Compose passes these flags to both services automatically.
+
+| Flag | Ollama model |
+|---|---|
+| `OLLAMA_MISTRAL_7B` | `mistral:7b` |
+| `OLLAMA_QWEN3_8B` | `qwen3:8b` |
+| `OLLAMA_DEEPSEEK_R1_8B` | `deepseek-r1:8b` |
+
+With the default Docker Ollama host, startup pulls missing selected models into the persistent Ollama volume.
+Advisor enables their existing local tiers. A `0` disables routing to that provider while keeping its cached files.
+Admin shows active Compose pulls, failed pulls, and installation separately from the enable flag. When using a custom
+`OLLAMA_BASE_URL`, install the selected models on that external Ollama host as well.
+
+Job and CV comparison uses an enabled provider allowed to process personal data, with local skill coverage as a fallback.
+Tavily is configured through `TAVILY_API_KEY` in `secrets.txt` and appears in the Admin provider list as web search.
 
 Admin (needs `X-Admin-Key` too): `/advisor/admin/` + `config` (GET/PUT), `model` (PUT), `providers`, `probe`, `reindex`,
 `usage`, `quota`, `metrics`, `faults` (simulate provider failures), `validate` (knowledge + curriculum errors),
-`capacity`, `cache/clear`; `/advisor/eval/questions|run|runs/{id}`. Model order, enabling a provider, budgets, cache and the
-tool-failure message change at runtime without a restart and survive restarts (`/data/runtime_config.json`).
+`capacity`, `cache/clear`; `/advisor/eval/questions|run|runs/{id}`. Model order, unmanaged provider settings, budgets, cache
+and the tool-failure message change at runtime and survive restarts (`/data/runtime_config.json`).
 
 ## Things to know / decide (nothing here was guessed silently)
 * **Env var names**: `GROQ_API_KEY`, `GEMINI_API_KEY`, `OPENROUTER_API_KEY`, `TAVILY_API_KEY` are the conventional names;

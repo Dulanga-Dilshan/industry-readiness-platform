@@ -3,6 +3,7 @@ build
 .svelte-kit
 .git
 .env
+.env.*
 *.md
 Dockerfile
 docker-compose.yml

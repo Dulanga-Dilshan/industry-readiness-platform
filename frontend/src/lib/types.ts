@@ -69,6 +69,10 @@ export interface AuditRow {
 	after: unknown;
 	created_at: string;
 }
+export interface AdminOverview {
+	jobs: number;
+	community: { category: string; topics: number; replies: number }[];
+}
 export interface SettingSpec { type: string; default: unknown; min: number | null; max: number | null; description: string }
 export interface SettingsResponse { settings: Record<string, number | boolean>; specs: Record<string, SettingSpec> }
 export interface ReadyResponse {
