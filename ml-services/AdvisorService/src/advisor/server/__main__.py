@@ -63,6 +63,7 @@ async def serve() -> None:
             uv.should_exit = True
         await server.stop(2)
         await asyncio.gather(*tasks, return_exceptions=True)
+        await app.backend_client.close()
 
 
 def main() -> None:

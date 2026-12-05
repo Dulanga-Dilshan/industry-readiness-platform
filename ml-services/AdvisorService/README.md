@@ -21,12 +21,11 @@ tests/             158+ tests, all with fake models (no quota used)
 ```
 
 ## Run
-1. `ml-services/.env`: copy `.env.example`, set `SERVICE_SECRET`, `ADMIN_KEY`, provider keys, `BACKEND_BASE_URL`.
+1. Set `SERVICE_SECRET`, `ADMIN_KEY` and provider keys. Use `BACKEND_GRPC_TARGET=backend:50053` in Compose or `localhost:50053` when both processes run on the host.
 2. `docker compose up -d --build advisor` (starts Qdrant too). Embeddings need Ollama (`--profile local`, then
    `docker exec irp-ollama ollama pull nomic-embed-text`) or set `EMBEDDING_PROVIDER=gemini`, `EMBEDDING_MODEL=gemini-embedding-2`.
-3. Without a backend: `docker compose --profile mock up -d` and `BACKEND_BASE_URL=http://mock-backend:9000`.
-4. Tests: `uv sync` then `uv run pytest` (inside AdvisorService).
-5. run local : `uv run python -m advisor`
+3. Tests: `uv sync` then `uv run pytest` (inside AdvisorService).
+4. Run on the host with `uv run python -m advisor`.
 
 The service refuses to start without `SERVICE_SECRET` and `ADMIN_KEY` (different values). The knowledge index builds
 in the background at first start; `GET /advisor/health` shows `index: ready`.
@@ -38,6 +37,10 @@ curl -N -X POST localhost:8001/advisor/ask -H "X-Service-Secret: $S" -H "Content
 ```
 Events: `status, corrected, rerouting, reset, token, source, tool, note, done, error` (same in gRPC `AskEvent`).
 `reset` means: discard the text shown so far, a new answer follows (at most once per question).
+
+The backend uses the separate `CompareCv` gRPC method for job and CV comparisons. It requires an enabled
+provider permitted to process personal data. For local processing, pull the model for an existing Ollama
+provider and enable that provider in the Advisor admin page. Hosted providers use the existing personal-data setting.
 
 Admin (needs `X-Admin-Key` too): `/advisor/admin/` + `config` (GET/PUT), `model` (PUT), `providers`, `probe`, `reindex`,
 `usage`, `quota`, `metrics`, `faults` (simulate provider failures), `validate` (knowledge + curriculum errors),

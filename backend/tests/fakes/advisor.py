@@ -40,6 +40,7 @@ class FakeAdvisor(pb_grpc.AdvisorServiceServicer):
         self.hang = False  # keep the stream open (for cancellation tests)
         self.cancelled = asyncio.Event()
         self.asks: list[pb.AskRequest] = []
+        self.comparisons: list[pb.CompareCvRequest] = []
         self.profiles: list[pb.UserProfile] = []
         self.deleted: list[str] = []
         self.model_updates: list[pb.SetModelRequest] = []
@@ -64,6 +65,11 @@ class FakeAdvisor(pb_grpc.AdvisorServiceServicer):
             await context.abort(grpc.StatusCode.UNAVAILABLE, "down")
         self.profiles.append(request)
         return pb.Ack(ok=True)
+
+    async def CompareCv(self, request, context):
+        self.comparisons.append(request)
+        return pb.CompareCvResult(overall_score=72, missing=["SQL"], changes=["Clarify your project role"],
+                                  suggestions=["Build a SQL project"])
 
     async def DeleteUser(self, request, context):
         self.deleted.append(request.user_id)

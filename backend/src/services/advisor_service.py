@@ -1,8 +1,9 @@
-"""Student -> advisor chat (plan 5.3): SSE relay with Redis-held turns."""
+"""Student advisor chat with Redis-held turns."""
 
 import json
 import logging
 from collections.abc import AsyncIterator
+from contextlib import aclosing
 
 import grpc
 from redis.asyncio import Redis
@@ -64,6 +65,22 @@ async def relay(
     session_id: str,
     question: str,
 ) -> AsyncIterator[str]:
+    events = relay_events(
+        advisor, history, user_id=user_id, session_id=session_id, question=question
+    )
+    async with aclosing(events):
+        async for event, data in events:
+            yield sse(event, data)
+
+
+async def relay_events(
+    advisor: AdvisorClient,
+    history: ChatHistory,
+    *,
+    user_id: str,
+    session_id: str,
+    question: str,
+) -> AsyncIterator[tuple[str, str]]:
     """Relays advisor events unchanged. Cancels the gRPC call if the browser goes away (the advisor
     then stops all work and spends no more quota)."""
     turns = await history.get(user_id, session_id)
@@ -80,11 +97,11 @@ async def relay(
                 finished = True
             elif event.type == "error":
                 failed = True
-            yield sse(event.type, event.data_json)
+            yield event.type, event.data_json
     except grpc.aio.AioRpcError as exc:
         log.warning("advisor stream failed: %s", exc.code().name)
         failed = True
-        yield sse("error", json.dumps(UNAVAILABLE))
+        yield "error", json.dumps(UNAVAILABLE)
     finally:
         call.cancel()  # no-op when the call already finished
     if finished and not failed and answer:

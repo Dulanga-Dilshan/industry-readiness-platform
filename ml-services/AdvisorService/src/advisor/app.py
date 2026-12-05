@@ -95,6 +95,7 @@ class AdvisorApp:
         self.curriculum = CurriculumTools(self.curriculum_state)
         self.backend_client = BackendClient(settings.backend_base_url, settings.service_secret,
                                             lambda: self.rc.get("backend", default={}), backend_transport,
+                                            grpc_target=settings.backend_grpc_target,
                                             cache=ResultCache(db("tool_cache.sqlite")))
         self.backend = BackendTools(self.backend_client)
         wp = web_providers if web_providers is not None else {"wikipedia": WikipediaProvider(),
@@ -103,7 +104,7 @@ class AdvisorApp:
                                     cache_hours=lambda: self.rc.get("web", "cache_hours", default=24))
         self.profiles = ProfileStore(db("profiles.sqlite"))
         self.user_memory = UserMemory(self.store, self.embedder)
-        glossary = load_glossary(settings.glossary_path)
+        glossary = self.skill_glossary = load_glossary(settings.glossary_path)
         self.known_terms = {g.lower() for g in glossary}
         self.spell = SpellCorrector(glossary)
         self._add_spell_terms()

@@ -1,6 +1,9 @@
+import grpc
 import httpx
 import pytest
 
+from advisor.server.proto import advisor_pb2 as pb
+from advisor.server.proto import advisor_pb2_grpc as pbg
 from advisor.tools.backend_client import BackendClient, ResultCache
 from advisor.tools.backend_tools import BackendTools, register_backend_tools
 from advisor.tools.base import ToolContext, ToolRegistry
@@ -34,6 +37,26 @@ async def test_ok(env):
     r = await env.tools.get_cluster_demand("6m", "u1")
     assert r.status == "ok" and r.as_of and len(r.data["items"]) == 5
     assert "mock" not in r.data and "as_of" not in r.data
+
+
+async def test_market_client_uses_grpc_when_no_test_transport_is_injected():
+    class MarketData(pbg.MarketDataServiceServicer):
+        async def Read(self, request, context):
+            assert dict(context.invocation_metadata())["x-service-secret"] == "test-secret"
+            assert request.tool == "get_job" and request.key == "linkedin:1"
+            return pb.MarketDataResult(data_json='{"job":{"key":"linkedin:1","title":"Backend Engineer"}}')
+
+    server = grpc.aio.server()
+    pbg.add_MarketDataServiceServicer_to_server(MarketData(), server)
+    port = server.add_insecure_port("127.0.0.1:0")
+    await server.start()
+    client = BackendClient("http://unused", "test-secret", grpc_target=f"127.0.0.1:{port}")
+    try:
+        result = await BackendTools(client).get_job("linkedin:1")
+        assert result.status == "ok" and result.data["job"]["title"] == "Backend Engineer"
+    finally:
+        await client.close()
+        await server.stop(None)
 
 
 async def test_empty(env):

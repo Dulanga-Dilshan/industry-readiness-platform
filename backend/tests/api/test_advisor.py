@@ -1,3 +1,4 @@
+import asyncio
 import json
 
 import grpc
@@ -22,6 +23,34 @@ async def ask(client, headers, question="what is demand for data jobs?", **extra
 
 async def test_ask_requires_login(client):
     assert (await client.post("/api/v1/advisor/ask", json={"question": "hi"})).status_code == 401
+
+
+async def test_chat_websocket_requires_login_and_streams_authenticated_question(app, student, advisor):
+    user_id, headers = student
+
+    async def exchange(payload):
+        incoming = asyncio.Queue()
+        incoming.put_nowait({"type": "websocket.connect"})
+        incoming.put_nowait({"type": "websocket.receive", "text": json.dumps(payload)})
+        outgoing = []
+
+        async def send(message):
+            outgoing.append(message)
+
+        await asyncio.wait_for(app({
+            "type": "websocket", "scheme": "ws", "path": "/api/v1/advisor/chat", "root_path": "",
+            "query_string": b"", "headers": [], "subprotocols": [],
+        }, incoming.get, send), timeout=5)
+        assert outgoing[0]["type"] == "websocket.accept"
+        assert outgoing[-1]["type"] == "websocket.close"
+        return [json.loads(message["text"]) for message in outgoing[1:-1]]
+
+    events = await exchange({"question": "Hello"})
+    assert events[0]["event"] == "request_error" and events[0]["data"]["status"] == 401
+    assert advisor.fake.asks == []
+    events = await exchange({"token": headers["Authorization"].split()[1], "question": "Hello"})
+    assert [event["event"] for event in events] == ["session", "status", "token", "token", "done"]
+    assert advisor.fake.asks[0].user_id == user_id
 
 
 async def test_events_are_relayed_unchanged(client, student, advisor):

@@ -41,6 +41,11 @@ class AdvisorServiceStub:
                 request_serializer=advisor_dot_server_dot_proto_dot_advisor__pb2.AskRequest.SerializeToString,
                 response_deserializer=advisor_dot_server_dot_proto_dot_advisor__pb2.AskEvent.FromString,
                 _registered_method=True)
+        self.CompareCv = channel.unary_unary(
+                '/advisor.v1.AdvisorService/CompareCv',
+                request_serializer=advisor_dot_server_dot_proto_dot_advisor__pb2.CompareCvRequest.SerializeToString,
+                response_deserializer=advisor_dot_server_dot_proto_dot_advisor__pb2.CompareCvResult.FromString,
+                _registered_method=True)
         self.UpsertUserProfile = channel.unary_unary(
                 '/advisor.v1.AdvisorService/UpsertUserProfile',
                 request_serializer=advisor_dot_server_dot_proto_dot_advisor__pb2.UserProfile.SerializeToString,
@@ -101,6 +106,12 @@ class AdvisorServiceServicer:
     def Ask(self, request, context):
         """Streams events (status, corrected, rerouting, reset, token, source, tool, note, done, error).
         """
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def CompareCv(self, request, context):
+        """Missing associated documentation comment in .proto file."""
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
@@ -178,6 +189,11 @@ def add_AdvisorServiceServicer_to_server(servicer, server):
                     servicer.Ask,
                     request_deserializer=advisor_dot_server_dot_proto_dot_advisor__pb2.AskRequest.FromString,
                     response_serializer=advisor_dot_server_dot_proto_dot_advisor__pb2.AskEvent.SerializeToString,
+            ),
+            'CompareCv': grpc.unary_unary_rpc_method_handler(
+                    servicer.CompareCv,
+                    request_deserializer=advisor_dot_server_dot_proto_dot_advisor__pb2.CompareCvRequest.FromString,
+                    response_serializer=advisor_dot_server_dot_proto_dot_advisor__pb2.CompareCvResult.SerializeToString,
             ),
             'UpsertUserProfile': grpc.unary_unary_rpc_method_handler(
                     servicer.UpsertUserProfile,
@@ -259,6 +275,33 @@ class AdvisorService:
             '/advisor.v1.AdvisorService/Ask',
             advisor_dot_server_dot_proto_dot_advisor__pb2.AskRequest.SerializeToString,
             advisor_dot_server_dot_proto_dot_advisor__pb2.AskEvent.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def CompareCv(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/advisor.v1.AdvisorService/CompareCv',
+            advisor_dot_server_dot_proto_dot_advisor__pb2.CompareCvRequest.SerializeToString,
+            advisor_dot_server_dot_proto_dot_advisor__pb2.CompareCvResult.FromString,
             options,
             channel_credentials,
             insecure,
@@ -529,6 +572,81 @@ class AdvisorService:
             '/advisor.v1.AdvisorService/GetUsage',
             advisor_dot_server_dot_proto_dot_advisor__pb2.UsageRequest.SerializeToString,
             advisor_dot_server_dot_proto_dot_advisor__pb2.UsageReport.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+
+class MarketDataServiceStub:
+    """Read-only market tools served by the backend and called by Advisor.
+    """
+
+    def __init__(self, channel):
+        """Constructor.
+
+        Args:
+            channel: A grpc.Channel.
+        """
+        self.Read = channel.unary_unary(
+                '/advisor.v1.MarketDataService/Read',
+                request_serializer=advisor_dot_server_dot_proto_dot_advisor__pb2.MarketDataRequest.SerializeToString,
+                response_deserializer=advisor_dot_server_dot_proto_dot_advisor__pb2.MarketDataResult.FromString,
+                _registered_method=True)
+
+
+class MarketDataServiceServicer:
+    """Read-only market tools served by the backend and called by Advisor.
+    """
+
+    def Read(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+
+def add_MarketDataServiceServicer_to_server(servicer, server):
+    rpc_method_handlers = {
+            'Read': grpc.unary_unary_rpc_method_handler(
+                    servicer.Read,
+                    request_deserializer=advisor_dot_server_dot_proto_dot_advisor__pb2.MarketDataRequest.FromString,
+                    response_serializer=advisor_dot_server_dot_proto_dot_advisor__pb2.MarketDataResult.SerializeToString,
+            ),
+    }
+    generic_handler = grpc.method_handlers_generic_handler(
+            'advisor.v1.MarketDataService', rpc_method_handlers)
+    server.add_generic_rpc_handlers((generic_handler,))
+    server.add_registered_method_handlers('advisor.v1.MarketDataService', rpc_method_handlers)
+
+
+ # This class is part of an EXPERIMENTAL API.
+class MarketDataService:
+    """Read-only market tools served by the backend and called by Advisor.
+    """
+
+    @staticmethod
+    def Read(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/advisor.v1.MarketDataService/Read',
+            advisor_dot_server_dot_proto_dot_advisor__pb2.MarketDataRequest.SerializeToString,
+            advisor_dot_server_dot_proto_dot_advisor__pb2.MarketDataResult.FromString,
             options,
             channel_credentials,
             insecure,

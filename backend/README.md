@@ -10,9 +10,10 @@ Milestones 1 to 6 are built; milestone 7 (hardening) is partly done (see "Before
 |---|---|
 | Health | `GET /api/v1/health` (liveness), `GET /api/v1/health/ready` (postgres, redis, scraper via `grpc.health.v1`, advisor via `GetStatus`; cached 10 s; 503 only when postgres or redis is down) |
 | Ingest | Celery beat fires `ingest.tick` every minute; a run starts when due (interval and on/off are admin settings). One run at a time (Redis lock), `known_keys` from `seen_job_keys`, retries, partial runs, job cap pruning, daily count tables |
-| Analytics and jobs | `/analytics/cluster-demand`, `/top-skills`, `/demand-trend`, `/jobs`, `/jobs/{key}`. One route for students (Bearer token) and the advisor (`X-Service-Secret`). Responses are checked against `AdvisorService/contracts/backend_tools.openapi.yaml` in the tests |
+| Analytics and jobs | Public read endpoints for cluster demand, top skills, demand trends, job listings, and job details. Advisor reads the same data through the internal `MarketDataService` gRPC service. |
 | Auth and profile | register, login, `/auth/token` (Swagger Authorize), refresh rotation, logout, `/me`, `/me/profile`, `DELETE /me` (also deletes in the advisor, with a Celery retry) |
-| Advisor chat | `POST /advisor/ask` (SSE relay, last 6 turns in Redis for 2 h, cancels the gRPC call when the browser leaves, per-user rate limit) |
+| Advisor chat | `WS /api/v1/advisor/chat` for browser chat. Send `{token, question, session_id}` as the first JSON frame. The backend streams Advisor gRPC events as `{event, data}`. Closing the socket cancels generation. The existing HTTP SSE endpoint remains available. |
+| CV comparison | Authenticated `POST /api/v1/advisor/compare-cv` accepts a `job_key` and either an owned `cv_id` or pasted `cv_text`. The backend resolves the posting and optional career profile and calls Advisor over gRPC. |
 | Community | `GET /community/topics` and `/community/topics/{id}` are public; creating a topic or reply needs a login. JSON is camelCase with millisecond timestamps (unlike the rest of the API). Authors show as `users.display_name` (random `member-xxxxxxxx`), or "Deleted user": posts stay when an account is deleted. Its six categories are separate from the job clusters (`src/core/community.py`). Admins remove posts with `DELETE /admin/community/topics/{id}` and `/admin/community/replies/{id}` (audited) |
 | Admin | settings (scrape interval, job cap, ...), ingest runs and "run now", advisor model/provider/usage/probe/reindex proxy, audit log |
 
@@ -52,14 +53,13 @@ uv run celery -A workers.celery_app beat --loglevel=INFO       # exactly one bea
 ## Setup notes
 
 - One `secrets.txt` at the repo root. `SERVICE_SECRET` and `ADMIN_KEY` are required and are shared by the backend and the advisor.
-- Leave `BACKEND_BASE_URL` unset in Docker (default `http://backend:8000`).
+- Leave `BACKEND_GRPC_TARGET` unset in Compose to use `backend:50053`. For a host-run Advisor, use `localhost:50053`.
 - Scraper test API is on host port 8002; the backend is on 8000.
 - `PROGRAM_ID` must equal `program.id` in the advisor's `curriculum.yaml`.
 - The scraper's gRPC port 50051 has no auth. It is published on 127.0.0.1 only; remove the mapping if you do not run the backend on the host.
 
 ## Before you deploy
 
-- Turn Community on in the frontend with `PUBLIC_COMMUNITY_API=http`, after the backend has migrated (revision 0004).
 - If the frontend server proxies API calls, put its address (IP or CIDR) in `TRUSTED_PROXIES`, and check that it sets or appends `X-Forwarded-For`. Otherwise all visitors behind it share one Community read limit (300/min) and search limit (120/min). Trust only that proxy, not a range that direct callers can come from. Uvicorn itself already believes the header from `127.0.0.1`.
 - Set `ENV=production`: the app then refuses default secrets and a JWT secret under 32 characters.
 - Real secrets (not `secrets.txt` in the repo), HTTPS in front, TLS or a private network for gRPC.

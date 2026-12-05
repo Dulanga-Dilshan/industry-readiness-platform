@@ -108,6 +108,7 @@ class Settings:
     curriculum_path: str = "curriculum/curriculum.yaml"
     glossary_path: str = "data/skills_glossary.txt"
     backend_base_url: str = "http://backend:8000"
+    backend_grpc_target: str = "backend:50053"
     qdrant_url: str = ""
     ollama_base_url: str = "http://ollama:11434"
     tavily_api_key_env: str = "TAVILY_API_KEY"
@@ -127,7 +128,7 @@ class Settings:
             data_dir=e("DATA_DIR", "/data"), knowledge_dir=e("KNOWLEDGE_DIR", "knowledge_base"),
             curriculum_path=e("CURRICULUM_PATH", "curriculum/curriculum.yaml"),
             glossary_path=e("GLOSSARY_PATH", "data/skills_glossary.txt"),
-            backend_base_url=e("BACKEND_BASE_URL", "http://backend:8000"), qdrant_url=e("QDRANT_URL", ""),
+            backend_grpc_target=e("BACKEND_GRPC_TARGET", "backend:50053"), qdrant_url=e("QDRANT_URL", ""),
             ollama_base_url=e("OLLAMA_BASE_URL", "http://ollama:11434"),
             embedding_provider=e("EMBEDDING_PROVIDER", ""), embedding_model=e("EMBEDDING_MODEL", ""),
             use_fakes=_bool("ADVISOR_USE_FAKES", False), log_level=e("LOG_LEVEL", "INFO"))

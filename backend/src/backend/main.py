@@ -1,6 +1,7 @@
 import logging
 from contextlib import asynccontextmanager
 
+import grpc
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
@@ -12,8 +13,10 @@ from core.exceptions import register_exception_handlers
 from core.logging import setup_logging
 from db.redis import create_redis
 from db.session import create_engine, create_session_factory
+from proto import advisor_pb2_grpc
 from services.auth_service import seed_admin
 from services.grpc.advisor_client import AdvisorClient, AdvisorUnavailable
+from services.grpc.market_server import MarketDataServicer
 from services.grpc.scraper_client import ScraperClient
 from services.health_service import HealthService
 from services.settings_service import SettingsService
@@ -57,9 +60,16 @@ async def lifespan(app: FastAPI):
         await seed_admin(session_factory)
     except Exception:  # noqa: BLE001 - e.g. migrations not applied yet; do not stop the API
         log.exception("could not seed the admin account")
+    market_grpc = grpc.aio.server()
+    advisor_pb2_grpc.add_MarketDataServiceServicer_to_server(
+        MarketDataServicer(session_factory, settings.advisor_service_secret), market_grpc
+    )
     try:
+        market_grpc.add_insecure_port(settings.market_grpc_bind)
+        await market_grpc.start()
         yield
     finally:
+        await market_grpc.stop(2)
         await scraper.close()
         await advisor.close()
         await redis.aclose()

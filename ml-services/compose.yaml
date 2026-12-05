@@ -47,9 +47,8 @@ services:
       OLLAMA_BASE_URL: "${OLLAMA_BASE_URL:-http://ollama:11434}"
       EMBEDDING_PROVIDER: "${EMBEDDING_PROVIDER:-ollama}"
       EMBEDDING_MODEL: "${EMBEDDING_MODEL:-nomic-embed-text}"
-      # "backend" is the service name in the root compose. If the backend runs on the host instead,
-      # set BACKEND_BASE_URL=http://host.docker.internal:8000
-      BACKEND_BASE_URL: "${BACKEND_BASE_URL:-http://backend:8000}"
+      # Internal gRPC listener for Advisor's read-only market tools.
+      BACKEND_GRPC_TARGET: "${BACKEND_GRPC_TARGET:-backend:50053}"
       LOG_LEVEL: "${LOG_LEVEL:-INFO}"
       ENABLE_EMBEDDING_ADMIN: "${ENABLE_EMBEDDING_ADMIN:-0}"
     extra_hosts:

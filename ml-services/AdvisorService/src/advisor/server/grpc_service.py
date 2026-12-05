@@ -5,12 +5,15 @@ import json
 import logging
 
 import grpc
+from pydantic import ValidationError
 
 from advisor.config.runtime_config import ConfigError
+from advisor.cv_comparison import compare_cv, compare_skill_coverage
 from advisor.orchestrator import AskInput
 from advisor.server.proto import advisor_pb2 as pb
 from advisor.server.proto import advisor_pb2_grpc as pbg
 from ml_common import events as ev
+from ml_common.providers.router import AllProvidersFailed
 
 log = logging.getLogger("advisor.grpc")
 ADMIN_METHODS = {"ReindexKnowledge", "SetModel", "GetModelConfig", "ListProviders", "ProbeProviders", "GetUsage"}
@@ -77,6 +80,29 @@ class AdvisorServicer(pbg.AdvisorServiceServicer):
             await context.abort(grpc.StatusCode.INVALID_ARGUMENT, "user_id is required")
         await self.app.upsert_profile(profile_from_pb(request))
         return pb.Ack(ok=True)
+
+    async def CompareCv(self, request, context):
+        description, cv = request.job_description.strip(), request.cv_text.strip()
+        if not description or not cv or len(description) > 16000 or len(cv) > 24000:
+            await context.abort(grpc.StatusCode.INVALID_ARGUMENT, "A job description and CV text are required within the size limits")
+        profile = {
+            "target_cluster": request.profile.target_cluster,
+            "goals": list(request.profile.goals),
+            "skills": list(request.profile.self_assessed_skills),
+            "constraints": list(request.profile.constraints),
+        } if request.HasField("profile") else {}
+        try:
+            result = await compare_cv(
+                self.app.router, job_title=request.job_title, job_description=description,
+                job_skills=list(request.job_skills), cv_text=cv, profile=profile,
+            )
+        except (AllProvidersFailed, ValidationError):
+            result = compare_skill_coverage(description, request.job_skills, cv, self.app.skill_glossary)
+            if result is None:
+                await context.abort(grpc.StatusCode.INVALID_ARGUMENT,
+                                    "A CV model is unavailable and this posting has no recognizable skills for a local comparison.")
+            return pb.CompareCvResult(**result.model_dump(), skill_coverage=True)
+        return pb.CompareCvResult(**result.model_dump())
 
     async def DeleteUser(self, request, context):
         if not request.user_id:

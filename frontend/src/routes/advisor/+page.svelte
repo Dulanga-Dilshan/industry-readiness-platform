@@ -3,6 +3,7 @@
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
 	import { api } from '$lib/api';
+	import { auth } from '$lib/auth.svelte';
 	import { chat } from '$lib/chat.svelte';
 	import { renderMarkdown } from '$lib/markdown';
 	import { resource } from '$lib/resource.svelte';
@@ -34,21 +35,14 @@
 		try { localStorage.setItem('advisor-history', v ? 'open' : 'closed'); } catch { /* ignore */ }
 	}
 
-	// "Compare my skill" on a job queues a prompt; start a fresh chat with it
-	$effect(() => {
-		const p = chat.pending;
-		if (!p || blocked) return;
-		untrack(() => {
-			chat.pending = null;
-			chat.open(null);
-			void submit(p.text, p.display);
-		});
-	});
-
 	// The URL decides which conversation is open (/advisor or /advisor?c=<id>)
 	$effect(() => {
 		const id = page.url.searchParams.get('c');
-		untrack(() => chat.open(id));
+		const userId = auth.user?.id;
+		untrack(() => {
+			if (userId) chat.load(userId);
+			chat.open(userId ? id : null);
+		});
 	});
 
 	const ready = resource((signal) => api<ReadyResponse>('/health/ready', { signal }));
@@ -56,16 +50,18 @@
 	const blocked = $derived(chat.busy || chat.cooldown > 0 || advisorDown);
 	const empty = $derived(chat.messages.length === 0);
 	const lastIdx = $derived(chat.messages.length - 1);
+	const reportOnly = $derived(chat.messages.length === 1 && !!chat.messages[0]?.comparison);
 
 	// keep the newest text in view unless the user scrolled up to read
 	$effect(() => {
 		void chat.messages.at(-1)?.text;
 		void chat.messages.length;
 		void chat.activeId;
-		if (pinned) tick().then(() => scroller?.scrollTo({ top: scroller.scrollHeight }));
+		if (pinned && !reportOnly) tick().then(() => scroller?.scrollTo({ top: scroller.scrollHeight }));
 	});
 	$effect(() => {
-		if (chat.activeId) { pinned = true; tick().then(() => scroller?.scrollTo({ top: scroller.scrollHeight })); }
+		const startAtTop = reportOnly;
+		if (chat.activeId) { pinned = true; tick().then(() => scroller?.scrollTo({ top: startAtTop ? 0 : scroller.scrollHeight })); }
 	});
 	const onScroll = () => { if (scroller) pinned = scroller.scrollHeight - scroller.scrollTop - scroller.clientHeight < 80; };
 
@@ -75,16 +71,28 @@
 		ta.style.height = Math.min(ta.scrollHeight, 220) + 'px';
 	}
 
-	async function submit(text = draft, display?: string) {
+	async function draftFollowUp(question: string) {
+		draft = question.slice(0, MAX);
+		await tick();
+		resize();
+		ta?.focus();
+	}
+
+	async function submit(text = draft) {
 		const q = text.trim();
-		if (!q || blocked) return;
+		if (!q) return;
+		if (!auth.user) {
+			await goto('/login?next=%2Fadvisor');
+			return;
+		}
+		if (blocked) return;
 		draft = '';
 		pinned = true;
 		const id = chat.ensureConversation();
 		if (page.url.searchParams.get('c') !== id) {
 			await goto(`/advisor?c=${id}`, { replaceState: true, keepFocus: true, noScroll: true });
 		}
-		void chat.send(q, display);
+		void chat.send(q);
 		await tick();
 		resize();
 		ta?.focus();
@@ -101,6 +109,18 @@
 
 <svelte:head><title>{chat.active?.title && !empty ? `${chat.active.title} · ` : ''}Advisor · Industry Readiness</title></svelte:head>
 
+{#snippet guideItem(item: string)}
+	{@const exampleStart = item.indexOf('Example:')}
+	<li>
+		{#if exampleStart < 0}
+			{item}
+		{:else}
+			{item.slice(0, exampleStart).trim()}
+			<p class="guide-example"><strong>Example</strong> {item.slice(exampleStart + 'Example:'.length).trim()}</p>
+		{/if}
+	</li>
+{/snippet}
+
 {#snippet composer()}
 	<form class="composer" onsubmit={(e) => { e.preventDefault(); submit(); }}>
 		<textarea
@@ -111,7 +131,7 @@
 			maxlength={MAX}
 			aria-label="Your question"
 			placeholder={chat.cooldown > 0 ? `Too many requests. Try again in ${chat.cooldown}s` : 'Ask about skills, roles or the job market'}
-			disabled={chat.cooldown > 0 || advisorDown}
+			disabled={!!auth.user && (chat.cooldown > 0 || advisorDown)}
 			onkeydown={(e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); submit(); } }}
 		></textarea>
 		<div class="composer-bar">
@@ -119,18 +139,18 @@
 			{#if chat.busy}
 				<button type="button" class="send stop" onclick={() => chat.stop()} aria-label="Stop generating" title="Stop"><Square size={14} fill="currentColor" aria-hidden="true" /></button>
 			{:else}
-				<button class="send" disabled={!draft.trim() || blocked} aria-label="Send message" title="Send"><ArrowUp size={18} aria-hidden="true" /></button>
+				<button class="send" disabled={!draft.trim() || (!!auth.user && blocked)} aria-label="Send message" title="Send"><ArrowUp size={18} aria-hidden="true" /></button>
 			{/if}
 		</div>
 	</form>
 {/snippet}
 
 <div class="shell">
-	{#if historyOpen}<AdvisorHistory onclose={() => setHistory(false)} />{/if}
+	{#if auth.user && historyOpen}<AdvisorHistory onclose={() => setHistory(false)} />{/if}
 
 	<section class="advisor">
 		<header class="adv-head">
-			{#if !historyOpen}
+			{#if auth.user && !historyOpen}
 				<button class="icon-btn" onclick={() => setHistory(true)} aria-label="Show chat history" title="Show chat history"><PanelLeftOpen size={18} aria-hidden="true" /></button>
 			{/if}
 			<h1 class="title">{empty ? 'New chat' : chat.active?.title}</h1>
@@ -148,7 +168,7 @@
 				</div>
 				<div class="chips" role="group" aria-label="Suggested questions">
 					{#each PROMPTS as p (p)}
-						<button class="chip" disabled={blocked} onclick={() => submit(p)}>{p}</button>
+						<button class="chip" disabled={!!auth.user && blocked} onclick={() => submit(p)}>{p}</button>
 					{/each}
 				</div>
 				<div class="column">{@render composer()}</div>
@@ -163,6 +183,45 @@
 							<div class="msg bot">
 								<div class="who"><Logo size={26} /><span>Career Advisor</span></div>
 								<div class="bot-body">
+									{#if m.comparison}
+										{@const guide = m.comparison}
+										{@const result = guide.result}
+										<section class="card cv-guide stack">
+											<header class="guide-head">
+												<div><h2>CV comparison guide</h2><p>{guide.jobTitle} · {guide.company}</p></div>
+												<div class="guide-score"><strong>{result.overall_score}<span>/100</span></strong><span>{result.skill_coverage ? 'Skill coverage' : 'Overall match'}</span></div>
+											</header>
+											<p class="hint">{result.skill_coverage
+												? 'This score counts skill mentions in your CV. Review the posting for qualifications, experience, and proficiency requirements.'
+												: 'This score reflects the evidence in your CV against this posting. Use it to plan improvements.'}</p>
+											<section class="guide-section">
+												<h3>{result.skill_coverage ? 'Skills to check in your CV' : 'Requirements to address'}</h3>
+												{#if result.missing.length}
+													<ul>{#each result.missing as item}<li>{item}</li>{/each}</ul>
+												{:else}
+													<p>{result.skill_coverage ? 'Your CV mentions all the skills checked. Strengthen the most relevant examples before applying.' : 'The comparison found no clear gaps. Review the original posting before applying.'}</p>
+												{/if}
+											</section>
+											<section class="guide-section">
+												<h3>How to improve your CV</h3>
+												<ul>
+													{#each result.changes as item}
+														{@render guideItem(item)}
+													{:else}
+														{@render guideItem('Make your strongest relevant experience easier to find. Example: “Built [feature] to solve [problem] and verified it with [test or result].”')}
+													{/each}
+												</ul>
+											</section>
+											<section class="guide-section">
+												<h3>Your next steps</h3>
+												<ol>{#each result.suggestions as item}{@render guideItem(item)}{/each}</ol>
+											</section>
+											<div class="row wrap" role="group" aria-label="Suggested follow-up questions">
+												<button type="button" class="btn btn-sm" onclick={() => draftFollowUp(`Suggest a practical learning project for someone preparing for a ${guide.jobTitle} role.`)}>Plan a practice project</button>
+												<button type="button" class="btn btn-sm" onclick={() => draftFollowUp(`Help me prepare for an interview for a ${guide.jobTitle} role.`)}>Prepare for an interview</button>
+											</div>
+										</section>
+									{/if}
 									{#if m.corrected}<div class="hint" style="margin-bottom:6px">Interpreted as: “{m.corrected}”</div>{/if}
 
 									{#if m.tools?.length || (m.usedTools && !m.tools?.length)}
@@ -269,6 +328,19 @@
 	.msg.bot { display: flex; flex-direction: column; gap: 8px; }
 	.who { display: flex; align-items: center; gap: 8px; font-size: 0.875rem; font-weight: 600; }
 	.bot-body { padding-left: 34px; line-height: 1.7; overflow-wrap: anywhere; }
+	.cv-guide { padding: var(--space-4); }
+	.guide-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: var(--space-3); }
+	.guide-head h2 { font-size: 1.25rem; }
+	.guide-head p { margin-top: var(--space-1); color: var(--color-muted-foreground); }
+	.guide-score { display: grid; gap: 2px; padding: var(--space-2) var(--space-3); border-radius: 8px; background: var(--color-brand-tint); color: var(--color-primary); font-size: 0.8125rem; }
+	.guide-score strong { font-size: 1.3rem; line-height: 1.2; }
+	.guide-score strong span { font-size: 0.875rem; }
+	.guide-section { padding-top: var(--space-3); border-top: 1px solid var(--color-border); }
+	.guide-section ul, .guide-section ol { margin: var(--space-1) 0 0; padding-left: var(--space-5); }
+	.guide-section li + li { margin-top: var(--space-1); }
+	.guide-example { margin-top: var(--space-1); padding: var(--space-2) var(--space-3); border-radius: 8px; background: var(--color-muted); font-size: 0.875rem; }
+	.guide-example strong { margin-right: 4px; }
+	@media (max-width: 560px) { .bot-body:has(.cv-guide) { padding-left: 0; } }
 	.tools { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 8px; color: var(--color-muted-foreground); }
 	.tool { padding: 2px 10px; border-radius: 999px; background: var(--color-brand-tint); color: var(--color-primary); font-size: 0.8125rem; font-weight: 500; }
 

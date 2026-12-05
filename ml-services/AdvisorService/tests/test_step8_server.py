@@ -40,6 +40,49 @@ async def test_grpc_ask_streams_public_events_only(stack):
     assert json.loads(events[-1].data_json)["llm_calls"] == 1
 
 
+async def test_grpc_cv_comparison_validates_structured_result(stack):
+    from ml_common.providers.fake import Ok
+
+    app, _, stub = stack
+    for provider in app.providers.values():
+        provider.responder = None
+        provider.default = Ok(json.dumps({
+            "overall_score": 72, "missing": ["SQL"], "changes": ["Clarify your role"],
+            "suggestions": ["Build a SQL project"],
+        }))
+    request = pb.CompareCvRequest(
+        job_description="Python and SQL", cv_text="Python developer, name@example.com",
+        profile=pb.UserProfile(goals=["Backend roles"]),
+    )
+    reply = await stub.CompareCv(request, metadata=MD)
+    assert reply.overall_score == 72 and list(reply.missing) == ["SQL"]
+    messages = [p.calls[-1]["messages"][-1]["content"] for p in app.providers.values() if p.calls]
+    assert any("Backend roles" in message and "name@example.com" not in message for message in messages)
+    with pytest.raises(grpc.aio.AioRpcError) as exc:
+        await stub.CompareCv(pb.CompareCvRequest(), metadata=MD)
+    assert exc.value.code() == grpc.StatusCode.INVALID_ARGUMENT
+
+
+async def test_grpc_cv_comparison_uses_local_skill_coverage_when_providers_cannot_receive_cvs(stack):
+    app, _, stub = stack
+    for provider in app.providers.values():
+        provider.spec.personal_data_ok = False
+    request = pb.CompareCvRequest(
+        job_description="Work with Python, SQL and HTML/CSS.", job_skills=["Python", "SQL", "HTML/CSS", "python"],
+        cv_text="Built Python and HTML applications with CSS and NoSQL.",
+    )
+    reply = await stub.CompareCv(request, metadata=MD)
+    assert reply.skill_coverage and reply.overall_score == 67 and list(reply.missing) == ["SQL"]
+    assert all("Example:" in step for step in reply.suggestions)
+    assert any("using SQL" in step for step in reply.suggestions)
+    assert any("Example:" in change and "SQL" in change for change in reply.changes)
+    assert all(not provider.calls for provider in app.providers.values())
+    request.ClearField("job_skills")
+    request.job_description = "Maintain Python and SQL applications."
+    reply = await stub.CompareCv(request, metadata=MD)
+    assert reply.skill_coverage and reply.overall_score == 50 and list(reply.missing) == ["SQL"]
+
+
 async def test_grpc_profile_status_delete_and_extract(stack):
     app, brain, stub = stack
     p = pb.UserProfile(user_id="u1", current_semester="3.1", target_cluster="DevOps/Cloud", goals=["be a cloud engineer"],

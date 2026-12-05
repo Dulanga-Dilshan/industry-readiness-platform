@@ -31,6 +31,7 @@ class Settings(BaseSettings):
     # ML services (gRPC, host:port)
     scraper_url: str = "localhost:50051"
     advisor_url: str = "localhost:50052"
+    market_grpc_bind: str = "127.0.0.1:50053"
     advisor_service_secret: str = "dev-service-secret"  # also checked on incoming tool calls
     advisor_admin_key: str = "dev-admin-key"  # admin proxy only, never sent to browsers
 

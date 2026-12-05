@@ -24,7 +24,7 @@ def free_port():
 
 def start(env_extra):
     gp, rp = free_port(), free_port()
-    env = {**os.environ, "PYTHONPATH": f"{ROOT}/src:{ROOT}", "GRPC_HOST": "127.0.0.1", "GRPC_PORT": str(gp),
+    env = {**os.environ, "PYTHONPATH": os.pathsep.join((f"{ROOT}/src", ROOT)), "GRPC_HOST": "127.0.0.1", "GRPC_PORT": str(gp),
            "REST_HOST": "127.0.0.1", "REST_PORT": str(rp), "DATA_DIR": ":memory:", "ADVISOR_USE_FAKES": "1",
            "KNOWLEDGE_DIR": f"{ROOT}/tests/fixtures/kb_dev", "CURRICULUM_PATH": f"{ROOT}/tests/fixtures/curriculum_ok.yaml",
            "GLOSSARY_PATH": f"{ROOT}/data/skills_glossary.txt", "EMBEDDING_PROVIDER": "fake", **env_extra}
