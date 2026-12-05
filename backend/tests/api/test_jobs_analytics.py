@@ -1,12 +1,20 @@
 from datetime import datetime, timedelta, timezone
+from io import BytesIO
 from pathlib import Path
 
 import pytest
+import grpc
 import yaml
 from jsonschema import Draft7Validator
+from pypdf import PdfWriter
+from pypdf.generic import DecodedStreamObject, DictionaryObject, NameObject
 
 from tests.conftest import SERVICE_HEADERS
 from services import ingest_service as svc
+from services import cv_service
+from proto import advisor_pb2 as pb
+from proto import advisor_pb2_grpc as pbg
+from services.grpc.market_server import MarketDataServicer
 from tests.fakes.scraper import make_job
 
 CONTRACT = yaml.safe_load((Path(__file__).parent.parent / "contracts" / "backend_tools.openapi.yaml").read_text())
@@ -45,9 +53,12 @@ async def seeded(session_factory, scraper, settings_service):
 
 
 # --- access -----------------------------------------------------------------------------------
-@pytest.mark.parametrize("path", ["/api/v1/analytics/cluster-demand", "/api/v1/jobs", "/api/v1/jobs/linkedin:1"])
-async def test_requires_token_or_service_secret(client, seeded, path):
-    assert (await client.get(path)).status_code == 401
+@pytest.mark.parametrize("path", [
+    "/api/v1/analytics/cluster-demand", "/api/v1/analytics/top-skills",
+    "/api/v1/analytics/demand-trend?skill=Python", "/api/v1/jobs", "/api/v1/jobs/linkedin:1",
+])
+async def test_market_and_jobs_are_public(client, seeded, path):
+    assert (await client.get(path)).status_code == 200
     bad = await client.get(path, headers={"X-Service-Secret": "wrong"})
     assert bad.status_code == 401 and bad.json()["code"] == "invalid_service_secret"
     assert (await client.get(path, headers=SERVICE_HEADERS)).status_code == 200
@@ -62,6 +73,77 @@ async def test_wrong_secret_does_not_fall_back_to_a_valid_token(client, seeded, 
 async def test_students_can_read_the_same_routes(client, seeded, student):
     _, h = student
     assert (await client.get("/api/v1/analytics/cluster-demand", headers=h)).status_code == 200
+
+
+async def test_compare_cv_sends_posting_and_optional_profile_over_grpc(client, seeded, student, advisor):
+    _, headers = student
+    url = "/api/v1/advisor/compare-cv"
+    body = {"job_key": "linkedin:1", "cv_text": "Python and React projects"}
+    assert (await client.post(url, json=body)).status_code == 401
+    response = await client.post(url, json=body, headers=headers)
+    assert response.status_code == 200
+    assert response.headers["cache-control"] == "private, no-store"
+    assert response.json() == {
+        "overall_score": 72, "missing": ["SQL"], "changes": ["Clarify your project role"],
+        "suggestions": ["Build a SQL project"],
+    }
+    sent = advisor.fake.comparisons[-1]
+    assert sent.job_description == "Description for job 1" and sent.cv_text == body["cv_text"]
+    assert not sent.HasField("profile")
+    await client.put("/api/v1/me/profile", json={"goals": ["Work on backend systems"]}, headers=headers)
+    assert (await client.post(url, json=body, headers=headers)).status_code == 200
+    assert list(advisor.fake.comparisons[-1].profile.goals) == ["Work on backend systems"]
+    assert advisor.fake.asks == []
+
+
+async def test_compare_saved_pdf_is_owner_only(client, seeded, student, make_user, advisor, monkeypatch):
+    _, owner = student
+    _, other = await make_user("other-cv@example.com")
+    objects = {}
+    monkeypatch.setattr(cv_service, "_put_object", objects.__setitem__)
+    monkeypatch.setattr(cv_service, "_get_object", objects.__getitem__)
+
+    writer = PdfWriter()
+    page = writer.add_blank_page(width=200, height=200)
+    page[NameObject("/Resources")] = DictionaryObject({
+        NameObject("/Font"): DictionaryObject({NameObject("/F1"): DictionaryObject({
+            NameObject("/Type"): NameObject("/Font"),
+            NameObject("/Subtype"): NameObject("/Type1"),
+            NameObject("/BaseFont"): NameObject("/Helvetica"),
+        })}),
+    })
+    contents = DecodedStreamObject()
+    contents.set_data(b"BT /F1 12 Tf 10 100 Td (Python developer) Tj ET")
+    page.replace_contents(contents)
+    pdf = BytesIO()
+    writer.write(pdf)
+    uploaded = await client.post("/api/v1/me/cvs", content=pdf.getvalue(), headers={
+        **owner, "content-type": "application/pdf", "x-cv-filename": "cv.pdf",
+    })
+    assert uploaded.status_code == 201
+    body = {"job_key": "linkedin:1", "cv_id": uploaded.json()["id"]}
+    assert (await client.post("/api/v1/advisor/compare-cv", json=body, headers=other)).status_code == 404
+    assert advisor.fake.comparisons == []
+    assert (await client.post("/api/v1/advisor/compare-cv", json=body, headers=owner)).status_code == 200
+    assert advisor.fake.comparisons[-1].cv_text == "Python developer"
+
+
+async def test_market_grpc_requires_secret_and_returns_market_data(seeded, session_factory):
+    server = grpc.aio.server()
+    pbg.add_MarketDataServiceServicer_to_server(MarketDataServicer(session_factory, "secret"), server)
+    port = server.add_insecure_port("127.0.0.1:0")
+    await server.start()
+    try:
+        async with grpc.aio.insecure_channel(f"127.0.0.1:{port}") as channel:
+            stub = pbg.MarketDataServiceStub(channel)
+            request = pb.MarketDataRequest(tool="get_job", key="linkedin:1")
+            with pytest.raises(grpc.aio.AioRpcError) as exc:
+                await stub.Read(request)
+            assert exc.value.code() == grpc.StatusCode.UNAUTHENTICATED
+            result = await stub.Read(request, metadata=(("x-service-secret", "secret"),))
+            assert '"title":"Backend Engineer"' in result.data_json
+    finally:
+        await server.stop(None)
 
 
 # --- cluster demand ---------------------------------------------------------------------------

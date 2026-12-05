@@ -1,5 +1,4 @@
 <script lang="ts">
-	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
 	import { auth } from '$lib/auth.svelte';
 	import { community, LIMITS } from '$lib/community';
@@ -11,18 +10,15 @@
 	const id = $derived(page.params.id ?? '');
 	const topic = resource((signal) => community.getTopic(id, signal));
 	const discussion = $derived(topic.data?.topic.id === id ? topic.data : undefined);
-	const isAdmin = $derived(auth.user?.role === 'admin');
 
 	let body = $state('');
 	let busy = $state(false);
 	let error = $state('');
-	let deleting = $state(false);
-	let moderationError = $state('');
 	const initial = (a: string) => (a[0] ?? '?').toUpperCase();
 
 	async function reply(e: SubmitEvent) {
 		e.preventDefault();
-		if (busy || deleting || !auth.user || !body.trim()) return;
+		if (busy || !auth.user || !body.trim()) return;
 		const topicId = id;
 		busy = true; error = '';
 		try {
@@ -36,30 +32,6 @@
 		} finally { busy = false; }
 	}
 
-	async function remove(replyId?: string) {
-		if (!isAdmin || deleting || busy) return;
-		const message = replyId ? 'Delete this reply permanently?' : 'Delete this discussion and all its replies permanently?';
-		if (!confirm(message)) return;
-		const topicId = id;
-		deleting = true;
-		moderationError = '';
-		try {
-			if (replyId) {
-				await community.deleteReply(replyId);
-				if (id === topicId) topic.reload();
-			} else {
-				await community.deleteTopic(topicId);
-				if (id === topicId) await goto('/community');
-			}
-		} catch (err) {
-			if (id === topicId) {
-				moderationError = err instanceof ApiError ? err.message : 'Could not complete the deletion.';
-				if (err instanceof ApiError && err.status === 404) topic.reload();
-			}
-		} finally {
-			deleting = false;
-		}
-	}
 </script>
 
 <svelte:head><title>{discussion ? `${discussion.topic.title} · ` : ''}Community · Industry Readiness</title></svelte:head>
@@ -77,17 +49,12 @@
 		{#if !topic.loading && topic.error}
 			<div class="alert alert-error row" role="alert"><span>{topic.error.message}</span><span class="spacer"></span><button class="btn btn-sm" onclick={() => topic.reload()}>Retry</button></div>
 		{/if}
-		{#if moderationError}<div class="alert alert-error" role="alert">{moderationError}</div>{/if}
 		{#if discussion}
 			{@const d = discussion}
 			<div aria-busy={topic.loading}>
 				<article class="card post">
 					<div class="row">
 						<span class="badge cat">{d.topic.category}</span>
-						{#if isAdmin}
-							<span class="spacer"></span>
-							<button class="btn btn-sm" disabled={deleting || busy || topic.loading} onclick={() => remove()}>Delete discussion</button>
-						{/if}
 					</div>
 					<h1>{d.topic.title}</h1>
 					<div class="byline"><span class="avatar" aria-hidden="true">{initial(d.topic.author)}</span><span><strong>{d.topic.author}</strong> · <time title={formatDateTime(new Date(d.topic.createdAt).toISOString())}>{timeAgo(d.topic.createdAt)}</time></span></div>
@@ -103,10 +70,6 @@
 							<div class="rbody">
 								<div class="rmeta row wrap">
 									<span><strong>{r.author}</strong> · <time title={formatDateTime(new Date(r.createdAt).toISOString())}>{timeAgo(r.createdAt)}</time></span>
-									{#if isAdmin}
-										<span class="spacer"></span>
-										<button class="btn btn-sm" aria-label="Delete reply by {r.author}" disabled={deleting || busy || topic.loading} onclick={() => remove(r.id)}>Delete reply</button>
-									{/if}
 								</div>
 								<div class="text">{r.body}</div>
 							</div>
@@ -121,7 +84,7 @@
 							<label for="reply" class="label">Your reply</label>
 							<textarea id="reply" class="input" rows="4" maxlength={LIMITS.reply} placeholder="Share your thoughts or an answer" bind:value={body}></textarea>
 							<div class="row"><span class="hint">{body.length}/{LIMITS.reply}</span><span class="spacer"></span>
-								<button class="btn btn-primary" disabled={busy || deleting || !body.trim()}>{busy ? 'Posting…' : 'Post reply'}</button></div>
+								<button class="btn btn-primary" disabled={busy || !body.trim()}>{busy ? 'Posting…' : 'Post reply'}</button></div>
 						</form>
 					{:else}
 						<div class="row wrap"><span class="muted">Log in to join the discussion.</span><span class="spacer"></span>

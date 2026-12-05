@@ -8,46 +8,51 @@ npm install
 cp .env.example .env      # set BACKEND_URL
 npm run dev               # http://localhost:5173
 npm run check             # svelte-check
-npm run build && ORIGIN=https://your.host node build
+npm run build && ORIGIN=https://your.host npm start
 npm run types:gen         # with the backend running: writes src/lib/api-types.ts from /openapi.json
 ```
 
 ## How it fits together
-- **Same-origin proxy** `src/routes/api/v1/[...path]`: the browser only talks to this app; no CORS, SSE streams
-  through unbuffered, Stop (abort) cancels the upstream call. `auth/*` (except `register`) is blocked here.
+- **Same-origin proxy** `src/routes/api/v1/[...path]` forwards HTTP requests. Vite and `server.js` forward
+  Advisor WebSocket upgrades to the backend. `auth/*` (except `register`) is blocked by the HTTP proxy.
 - **Auth** `src/routes/session/{login,refresh,logout}`: the refresh token is stored only in an httpOnly,
   SameSite=Strict cookie scoped to `/session`. JS never sees it. The access token lives in memory
   (`src/lib/auth.svelte.ts`), refreshed ~1 min before expiry; concurrent 401s share one single-flight refresh
   (refresh tokens are single-use).
 - **Routes**:
-  - Public: `/` (landing), `/jobs`, `/community`, `/community/[id]`, `/market-performance`, `/login`, `/register`. Market data may require login, depending on backend permissions. `/dashboard` redirects to `/market-performance`.
-  - Need login (`(protected)` group): `/advisor`, `/profile`, `/admin` (dashboard) and `/admin/*` (admin role only).
+  - Public: landing and market data, job listings and details, the Advisor chat interface, and community discussions.
+  - Login is required for CV comparisons, sending chat messages, creating discussions, and replying.
+  - Profile and admin pages are protected routes. Admin pages require the admin role.
   - Global top navbar on every page: Jobs, Advisor, Community, Log in / Create account (or the account menu).
-- **Chat**: `lib/chat.svelte.ts` + `lib/sse.ts`; conversations (titles only in the history panel) and session ids kept in `localStorage` per user.
+- **Chat**: `lib/chat.svelte.ts` + `lib/chat-socket.ts`. The browser opens a WebSocket per question and closes it when the user clicks Stop. Conversations and session IDs are kept in `localStorage` per user.
   Answers are rendered as markdown through DOMPurify. Job descriptions are rendered as plain text, never HTML.
 - `ssr = false` (root layout): the in-memory token means pages render client-side after the session is restored.
 
 ## Docker
-```bash
-cp .env.example .env      # set BACKEND_URL (as seen from inside the container) and ORIGIN
-docker compose up --build # http://localhost:3000
-```
-`BACKEND_URL` defaults to `http://host.docker.internal:8000` (a backend running on your host). For a backend in another
-compose project, see the commented network block in `docker-compose.yml`. In production set `ORIGIN` to your public https URL.
+
+Run from the project root:
+
+~~~powershell
+docker compose --env-file secrets.txt up --build -d
+~~~
+
+The root Compose file includes the frontend service. Open http://localhost:3000 by default.
+The frontend proxies HTTP and Advisor WebSocket traffic to http://backend:8000 on the Compose network.
+Set WEB_PORT to choose another host port or ORIGIN to the public HTTPS URL in production.
+Set FRONTEND_BACKEND_URL only when the Docker frontend should use a different backend address.
 
 ## Which URL does the browser call?
 - **Default** (`PUBLIC_API_URL` empty): the browser calls this app's own `/api/v1/*`, which proxies to `BACKEND_URL`.
   Network tab shows `localhost:5173/api/...` (dev) or `localhost:3000/api/...` (Docker). This is intended.
 - **Direct**: set `PUBLIC_API_URL=http://localhost:8000` and the browser calls the backend itself
   (your backend's `CORS_ORIGINS` must include the app's origin; login/refresh still go through this app's cookie routes).
-- In Docker, `BACKEND_URL` must be reachable *from the container* (`host.docker.internal`, not `localhost`), while `PUBLIC_API_URL` is what the *browser* uses.
+- In Docker, `BACKEND_URL` must be reachable *from the container* (`http://backend:8000` by default in the root stack), while `PUBLIC_API_URL` is what the *browser* uses.
 - Changed an env value? Restart `npm run dev` / recreate the container. The server logs `[backend] server-side requests go to ...` on start.
 
-## Waiting on the backend (work-arounds in place)
-| Feature | Today | Where to plug the real API |
-|---|---|---|
-| Public jobs / analytics | The UI calls them without a token. If the backend answers 401/403, pages show a "Log in" state | backend permissions only (no frontend change) |
-| CV comparison | "Compare my skill" compares the profile's skills with the posting through the Advisor chat. CV upload is shown as "Coming soon" | `src/lib/components/CompareModal.svelte` and `src/lib/compare.ts` |
+## CV comparison
+
+Open a job with a description and select **Compare CV**. Choose a saved PDF from your profile or paste CV text.
+The comparison appears in the job dialog and includes the score, missing requirements, CV edits, and next steps.
 
 ## Brand
 `static/logo.svg` (mark), `static/favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`. The `Logo` component puts the mark on a light tile in dark mode (its navy corner is invisible on dark backgrounds).

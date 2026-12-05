@@ -6,28 +6,15 @@ services:
     restart: unless-stopped
     ports:
       - "${WEB_PORT:-3000}:3000"
+    depends_on:
+      backend:
+        condition: service_healthy
     environment:
       # Server-side only: where the FastAPI backend is reachable FROM INSIDE this container
       # (used for login/refresh and, when PUBLIC_API_URL is empty, the /api proxy).
-      BACKEND_URL: ${BACKEND_URL:-http://host.docker.internal:8000}
+      BACKEND_URL: "${FRONTEND_BACKEND_URL:-http://backend:8000}"
       # Browser-side: leave empty to send API calls to this app's own /api proxy (no CORS needed).
       # Set e.g. http://localhost:8000 to make the BROWSER call the backend directly (needs CORS on the backend).
       PUBLIC_API_URL: ${PUBLIC_API_URL:-}
-      # Community: `local` (browser-storage preview) until the Community API exists, then `http`.
-      PUBLIC_COMMUNITY_API: ${PUBLIC_COMMUNITY_API:-local}
       # Public URL users type in the browser. https://... makes the refresh cookie `Secure`.
-      ORIGIN: ${ORIGIN:-http://localhost:3000}
-    extra_hosts:
-      - "host.docker.internal:host-gateway"   # lets the container reach a backend running on your host (Linux too)
-
-# If your backend runs in another compose project, join its network instead of using host.docker.internal:
-#
-#   services:
-#     web:
-#       networks: [backend]
-#       environment:
-#         BACKEND_URL: http://<backend-service-name>:8000
-#   networks:
-#     backend:
-#       external: true
-#       name: <backend-project>_default
+      ORIGIN: "${ORIGIN:-http://localhost:${WEB_PORT:-3000}}"

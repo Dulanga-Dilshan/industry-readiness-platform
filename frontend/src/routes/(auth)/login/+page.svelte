@@ -16,7 +16,7 @@
 		try {
 			await auth.login(email.trim(), password);
 			const next = page.url.searchParams.get('next');
-			await goto(next && next.startsWith('/') && !next.startsWith('//') ? next : '/');
+			await goto(auth.user?.role === 'admin' ? '/admin' : next && next.startsWith('/') && !next.startsWith('//') ? next : '/');
 		} catch (err) {
 			error =
 				err instanceof ApiError

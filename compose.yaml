@@ -3,6 +3,7 @@ name: industry-readiness-platform
 include:
   - backend/compose.yaml
   - ml-services/compose.yaml
+  - frontend/docker-compose.yml
 
 
 # docker compose --env-file secrets.txt up --build -d

@@ -6,6 +6,7 @@ from uuid import uuid4
 
 from minio import Minio
 from minio.error import MinioException, S3Error
+from pypdf import PdfReader
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 from starlette.concurrency import run_in_threadpool
@@ -120,6 +121,34 @@ async def upload(session: AsyncSession, user_id: str, filename: str, data: bytes
 async def download(session: AsyncSession, user_id: str, cv_id: str) -> tuple[UserCV, bytes]:
     cv = await _owned_cv(session, user_id, cv_id)
     return cv, await _storage_call(_get_object, cv.object_name)
+
+
+def _extract_text(contents: bytes) -> str:
+    try:
+        pdf = PdfReader(BytesIO(contents))
+        if pdf.is_encrypted:
+            raise ValueError("encrypted PDF")
+        pages = []
+        remaining = 24000
+        for page in pdf.pages[:20]:
+            text = (page.extract_text() or "").strip()[:remaining]
+            pages.append(text)
+            remaining -= len(text) + 1
+            if remaining <= 0:
+                break
+        text = "\n".join(pages).strip()
+    except Exception as exc:
+        raise AppError("Could not read this PDF. Paste your CV text instead.",
+                       code="unreadable_cv", status_code=422) from exc
+    if not text:
+        raise AppError("This PDF has no selectable text. Paste your CV text instead.",
+                       code="unreadable_cv", status_code=422)
+    return text
+
+
+async def comparison_text(session: AsyncSession, user_id: str, cv_id: str) -> str:
+    _, contents = await download(session, user_id, cv_id)
+    return await run_in_threadpool(_extract_text, contents)
 
 
 async def delete(session: AsyncSession, user_id: str, cv_id: str) -> None:

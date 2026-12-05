@@ -1,16 +1,16 @@
 <script lang="ts">
 	import { untrack } from 'svelte';
+	import { replaceState } from '$app/navigation';
 	import { page } from '$app/state';
 	import { api } from '$lib/api';
 	import { auth } from '$lib/auth.svelte';
-	import { needsLogin } from '$lib/errors';
 	import { formatDate, relativeDays } from '$lib/format';
 	import { profileStore } from '$lib/profile.svelte';
 	import { resource } from '$lib/resource.svelte';
 	import { CLUSTERS, type Job, type JobDetail, type JobList, type TopSkills } from '$lib/types';
 	import CompareModal from '$lib/components/CompareModal.svelte';
 	import CompanyLogo from '$lib/components/CompanyLogo.svelte';
-	import { Search, ChevronLeft, ChevronRight, X, MapPin, Clock, ExternalLink, GitCompareArrows, Lock, MousePointerClick } from '@lucide/svelte';
+	import { Search, ChevronLeft, ChevronRight, X, MapPin, Clock, ExternalLink, GitCompareArrows, MousePointerClick } from '@lucide/svelte';
 
 	const LIMIT = 12; // 2 columns x 6 rows
 	let qInput = $state('');
@@ -36,13 +36,26 @@
 		resetPage();
 	});
 
-	// Public browsing: works without a token if the backend allows it; otherwise a "log in" state is shown.
-	const jobs = resource((signal) => {
-		void auth.user;
-		return api<JobList>('/jobs', { query: { q, cluster, skills: skillFilter.join(','), location, posted_within_days: days, limit: LIMIT, offset }, signal });
+	const jobs = resource((signal) => api<JobList>('/jobs', {
+		anonymous: true,
+		query: { query: q, cluster, skills: skillFilter.join(','), location, posted_within_days: days, limit: LIMIT, offset },
+		signal
+	}));
+	const suggestions = resource((signal) => api<TopSkills>('/analytics/top-skills', { anonymous: true, query: { limit: 30 }, signal }));
+	const detail = resource((signal) => (selectedKey ? api<JobDetail>(`/jobs/${encodeURIComponent(selectedKey)}`, { anonymous: true, signal }) : undefined));
+	const resumeKey = $derived(auth.user ? page.url.searchParams.get('compare') : null);
+	const resumeJob = resource((signal) => resumeKey
+		? api<JobDetail>(`/jobs/${encodeURIComponent(resumeKey)}`, { anonymous: true, signal })
+		: undefined);
+	$effect(() => {
+		const resumed = resumeJob.data?.job;
+		if (resumed && resumed.key === resumeKey) {
+			compareJob = resumed;
+			const url = new URL(page.url);
+			url.searchParams.delete('compare');
+			replaceState(url, page.state);
+		}
 	});
-	const suggestions = resource((signal) => { void auth.user; return api<TopSkills>('/analytics/top-skills', { query: { limit: 30 }, signal }); });
-	const detail = resource((signal) => (selectedKey ? api<JobDetail>(`/jobs/${encodeURIComponent(selectedKey)}`, { signal }) : undefined));
 
 	// keep a job selected so the detail panel is never empty while results exist
 	$effect(() => {
@@ -63,7 +76,6 @@
 	const matched = $derived(job?.skills?.filter((s) => mine.has(s.toLowerCase())).length ?? 0);
 	const total = $derived(jobs.data?.total ?? 0);
 	const hasFilters = $derived(!!(q || cluster || location || days || skillFilter.length));
-	const locked = $derived(needsLogin(jobs.error));
 
 	function addSkill() {
 		const v = skillDraft.trim();
@@ -116,14 +128,7 @@
 		</div>
 
 		<div class="results">
-			{#if locked}
-				<div class="empty card">
-					<Lock size={28} aria-hidden="true" />
-					<h3>Log in to browse jobs</h3>
-					<p>Job listings are currently available to signed-in students.</p>
-					<div class="row" style="justify-content:center;margin-top:12px"><a class="btn btn-outline" href="/login?next=/jobs">Log in</a><a class="btn btn-primary" href="/register">Create account</a></div>
-				</div>
-			{:else if jobs.error && !jobs.data}
+			{#if jobs.error && !jobs.data}
 				<div class="alert alert-error row" role="alert"><span>{jobs.error.message}</span><span class="spacer"></span><button class="btn btn-sm" onclick={() => jobs.reload()}>Retry</button></div>
 			{:else if !jobs.data}
 				<div class="grid-jobs" aria-busy="true">{#each [0, 1, 2, 3, 4, 5] as i (i)}<div class="skeleton" style="height:190px;border-radius:14px"></div>{/each}</div>
@@ -206,8 +211,8 @@
 
 			<footer class="d-foot">
 				<a class="btn btn-primary apply" href={job.link} target="_blank" rel="noopener noreferrer">Apply <ExternalLink size={16} aria-hidden="true" /></a>
-				<button class="btn btn-icon tip" data-tip={comparableJob ? 'Compare my skill' : loadingDetail ? 'Loading job description' : 'Comparison requires a job description'}
-					aria-label="Compare my skill" disabled={!comparableJob} onclick={() => (compareJob = comparableJob)}>
+				<button class="btn btn-icon tip" data-tip={comparableJob ? 'Compare CV' : loadingDetail ? 'Loading job description' : 'Comparison requires a job description'}
+					aria-label="Compare CV" disabled={!comparableJob} onclick={() => (compareJob = comparableJob)}>
 					<GitCompareArrows size={18} aria-hidden="true" />
 				</button>
 			</footer>

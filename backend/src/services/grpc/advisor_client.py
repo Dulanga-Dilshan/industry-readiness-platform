@@ -59,6 +59,18 @@ class AdvisorClient:
         await self.get_status(timeout)
 
     # --- student side ----------------------------------------------------------------------
+    async def compare_cv(self, *, job_description: str, cv_text: str, job_title: str,
+                         job_skills: list[str], profile: dict | None) -> dict:
+        request = pb.CompareCvRequest(job_description=job_description, cv_text=cv_text,
+                                      job_title=job_title, job_skills=job_skills)
+        if profile is not None:
+            request.profile.CopyFrom(pb.UserProfile(**profile))
+        try:
+            return _to_dict(await self._call(self._stub.CompareCv, request, timeout=120))
+        except AdvisorUnavailable as exc:
+            raise AppError("CV comparison is temporarily unavailable for this posting.",
+                           code="cv_comparison_unavailable", status_code=503) from exc
+
     def ask(self, *, user_id: str, session_id: str, question: str, turns: list[dict],
             remember: bool | None = None, timeout: float = 180.0):
         """Returns the grpc.aio call object: iterate it, and call .cancel() to stop the advisor."""

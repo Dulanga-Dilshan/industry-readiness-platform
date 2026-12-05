@@ -128,7 +128,7 @@ def create_rest_app(app) -> FastAPI:
 
     @api.get(f"{P}/admin/providers", dependencies=[Depends(need_admin)])
     async def providers():
-        return app.provider_infos()
+        return await app.provider_inventory()
 
     @api.post(f"{P}/admin/probe", dependencies=[Depends(need_admin)])
     async def probe(body: dict | None = None):

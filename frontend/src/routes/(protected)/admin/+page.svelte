@@ -1,54 +1,62 @@
 <script lang="ts">
 	import { api } from '$lib/api';
+	import DataState from '$lib/components/DataState.svelte';
 	import { formatDateTime } from '$lib/format';
 	import { resource } from '$lib/resource.svelte';
-	import type { IngestRun } from '$lib/types';
-	import { ArrowRight, ClipboardList, Database, Sparkles } from '@lucide/svelte';
+	import type { AdminOverview, AuditRow, IngestRun, ReadyResponse } from '$lib/types';
 
+	const overview = resource((signal) => api<AdminOverview>('/admin/overview', { signal }));
+	const health = resource((signal) => api<ReadyResponse>('/health/ready', { signal }));
+	const advisor = resource((signal) => api<{ index_state: string; enabled_providers: string[] }>('/admin/advisor/status', { signal }));
 	const runs = resource((signal) => api<IngestRun[]>('/admin/ingest/runs', { query: { limit: 1 }, signal }));
-	const advisor = resource((signal) => api<{ index_state: string }>('/admin/advisor/status', { signal }));
-	const lastRun = $derived(runs.data?.[0]);
+	const audit = resource((signal) => api<AuditRow[]>('/admin/audit', { query: { limit: 6 }, signal }));
+	const topics = $derived(overview.data?.community.reduce((total, entry) => total + entry.topics, 0));
+	const latest = $derived(runs.data?.[0]);
 </script>
 
 <svelte:head><title>Admin dashboard · Industry Readiness</title></svelte:head>
 
-<div class="grid grid-3">
-	<a class="card tool" href="/admin/data">
-		<span class="icon"><Database size={22} aria-hidden="true" /></span>
-		<h2>Data &amp; ingest</h2>
-		<p>Manage collection settings, start a scrape, and review ingest runs.</p>
-		{#if lastRun}
-			<span class="hint">Latest run · {lastRun.status} · {formatDateTime(lastRun.started_at)}</span>
-		{:else if runs.data}
-			<span class="hint">No ingest runs recorded</span>
-		{:else if runs.error}
-			<span class="hint">Run status unavailable</span>
-		{/if}
-		<span class="action">Open data tools <ArrowRight size={16} aria-hidden="true" /></span>
-	</a>
-	<a class="card tool" href="/admin/advisor">
-		<span class="icon"><Sparkles size={22} aria-hidden="true" /></span>
-		<h2>Advisor</h2>
-		<p>Manage providers, inspect usage, and check the knowledge index.</p>
-		{#if advisor.data}
-			<span class="hint">Knowledge index · {advisor.data.index_state.replaceAll('_', ' ')}</span>
-		{:else if advisor.error}
-			<span class="hint">Advisor status unavailable</span>
-		{/if}
-		<span class="action">Open Advisor tools <ArrowRight size={16} aria-hidden="true" /></span>
-	</a>
-	<a class="card tool" href="/admin/audit">
-		<span class="icon"><ClipboardList size={22} aria-hidden="true" /></span>
-		<h2>Audit log</h2>
-		<p>Review recorded changes to settings, services, and community content.</p>
-		<span class="action">View audit log <ArrowRight size={16} aria-hidden="true" /></span>
-	</a>
+<div class="stack">
+	<div class="grid grid-3">
+		<a class="card metric" href="/admin/data"><span class="hint">Job postings</span><strong>{overview.data?.jobs.toLocaleString() ?? (overview.error ? 'Unavailable' : 'Loading…')}</strong><span class="hint">{latest ? 'Latest import: ' + latest.status : runs.error ? 'Import status unavailable' : runs.data ? 'No imports recorded' : 'Loading latest import…'}</span></a>
+		<a class="card metric" href="/admin/advisor"><span class="hint">Advisor knowledge index</span><strong>{advisor.data?.index_state.replaceAll('_', ' ') || (advisor.error ? 'Unavailable' : 'Loading…')}</strong><span class="hint">{advisor.data ? advisor.data.enabled_providers.length + ' configured providers enabled' : 'Advisor Operations'}</span></a>
+		<a class="card metric" href="/admin/community"><span class="hint">Community topics</span><strong>{topics?.toLocaleString() ?? (overview.error ? 'Unavailable' : 'Loading…')}</strong><span class="hint">Review activity and moderation</span></a>
+	</div>
+	<div class="grid grid-2">
+		<section class="card">
+			<div class="card-head"><h2>Service health</h2><button class="btn btn-sm" onclick={health.reload} disabled={health.loading}>Refresh</button></div>
+			<DataState res={health} height={125}>
+				{#snippet children(data)}
+					<dl class="status-list">
+						{#each Object.entries(data.checks) as [name, status] (name)}
+							<div><dt>{name === 'postgres' ? 'Database' : name}</dt><dd><span class="badge {status.ok ? 'badge-ok' : 'badge-bad'}">{status.ok ? 'Healthy' : 'Unavailable'}</span></dd></div>
+						{/each}
+					</dl>
+				{/snippet}
+			</DataState>
+		</section>
+		<section class="card">
+			<div class="card-head"><h2>Recent admin activity</h2><a href="/admin/audit">View audit log</a></div>
+			<DataState res={audit} height={125}>
+				{#snippet children(entries)}
+					{#if entries.length}
+						<ul class="activity">
+							{#each entries as entry (entry.id)}<li><strong>{entry.action}</strong><span class="hint">{formatDateTime(entry.created_at)}</span></li>{/each}
+						</ul>
+					{:else}<p class="hint">No admin activity recorded.</p>{/if}
+				{/snippet}
+			</DataState>
+		</section>
+	</div>
 </div>
 
 <style>
-	.tool { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-3); padding: var(--space-5); color: inherit; text-decoration: none; box-shadow: var(--shadow-card); }
-	.tool:hover { border-color: var(--color-primary); }
-	.tool p { color: var(--color-muted-foreground); }
-	.icon { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 12px; background: var(--color-brand-tint); color: var(--color-primary); }
-	.action { display: flex; align-items: center; gap: 6px; margin-top: auto; padding-top: var(--space-2); color: var(--color-primary); font-weight: 600; }
+	.metric { display: grid; align-content: start; gap: 5px; min-width: 0; text-decoration: none; color: inherit; }
+	.metric:hover { border-color: var(--color-primary); }
+	.metric strong { font-size: 1.35rem; overflow-wrap: anywhere; }
+	.status-list, .activity { list-style: none; margin: 0; padding: 0; }
+	.status-list div, .activity li { display: flex; justify-content: space-between; flex-wrap: wrap; align-items: center; gap: 8px; padding-block: 9px; border-top: 1px solid var(--color-border); }
+	.status-list dt { text-transform: capitalize; }
+	.status-list dd { margin: 0; }
+	.activity strong { overflow-wrap: anywhere; }
 </style>

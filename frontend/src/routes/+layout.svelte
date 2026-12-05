@@ -10,7 +10,7 @@
 
 	// keep per-user stores in step with the signed-in user, on every page
 	$effect(() => {
-		const id = auth.user?.id;
+		const id = auth.user?.role === 'student' ? auth.user.id : undefined;
 		untrack(() => {
 			if (id) {
 				chat.load(id);
@@ -23,5 +23,5 @@
 	});
 </script>
 
-<Navbar />
+{#if auth.user?.role !== 'admin'}<Navbar />{/if}
 {@render children()}

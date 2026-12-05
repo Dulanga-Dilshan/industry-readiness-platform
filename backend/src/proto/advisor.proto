@@ -7,6 +7,7 @@ package advisor.v1;
 service AdvisorService {
   // Streams events (status, corrected, rerouting, reset, token, source, tool, note, done, error).
   rpc Ask(AskRequest) returns (stream AskEvent);
+  rpc CompareCv(CompareCvRequest) returns (CompareCvResult);
   rpc UpsertUserProfile(UserProfile) returns (Ack);
   rpc DeleteUser(DeleteUserRequest) returns (Ack);
   rpc ExtractMemories(ExtractRequest) returns (ExtractResult);
@@ -20,6 +21,45 @@ service AdvisorService {
 }
 
 message Empty {}
+
+message CompareCvRequest {
+  string job_description = 1;
+  string cv_text = 2;
+  string job_title = 3;
+  repeated string job_skills = 4;
+  // Only career context supplied by the authenticated user.
+  UserProfile profile = 5;
+}
+
+message CompareCvResult {
+  int32 overall_score = 1; // 0 to 100
+  repeated string missing = 2;
+  repeated string changes = 3;
+  repeated string suggestions = 4;
+  bool skill_coverage = 5;
+}
+
+// Read-only market tools served by the backend and called by Advisor.
+service MarketDataService {
+  rpc Read(MarketDataRequest) returns (MarketDataResult);
+}
+
+message MarketDataRequest {
+  string tool = 1;
+  string key = 2;
+  string window = 3;
+  string cluster = 4;
+  string skill = 5;
+  string query = 6;
+  string skills = 7;
+  string location = 8;
+  optional int32 posted_within_days = 9;
+  optional int32 limit = 10;
+}
+
+message MarketDataResult {
+  string data_json = 1;
+}
 
 message Ack {
   bool ok = 1;
@@ -137,6 +177,9 @@ message ProviderInfo {
   double cooldown_seconds = 10;
   string disabled_reason = 11;
   int32 context_window = 12;
+  optional bool model_installed = 13; // reported for reachable Ollama hosts
+  bool enabled_managed = 14; // enabled is controlled by deployment config
+  string pull_state = 15; // empty, pulling, failed
 }
 
 message ProviderList {

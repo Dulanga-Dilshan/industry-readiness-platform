@@ -1,27 +1,26 @@
 <script lang="ts">
 	import { api } from '$lib/api';
 	import { auth } from '$lib/auth.svelte';
-	import { needsLogin } from '$lib/errors';
+
 	import { formatDate, isStale } from '$lib/format';
 	import { resource } from '$lib/resource.svelte';
 	import { CLUSTERS, type ClusterDemand, type ClusterName, type TopSkills } from '$lib/types';
 	import Logo from '$lib/components/Logo.svelte';
-	import { ArrowRight, ArrowUpRight, Briefcase, Cloud, CodeXml, Compass, Database, Lock, MessagesSquare, Network, RefreshCw, ShieldCheck, Sparkles, TriangleAlert } from '@lucide/svelte';
+	import { ArrowRight, ArrowUpRight, Briefcase, Cloud, CodeXml, Compass, Database, MessagesSquare, Network, RefreshCw, ShieldCheck, Sparkles, TriangleAlert } from '@lucide/svelte';
 
 	const WINDOW = '30d';
-	// real data only: each call re-runs when the visitor logs in or out
-	const demand = resource((signal) => { void auth.user; return api<ClusterDemand>('/analytics/cluster-demand', { query: { window: WINDOW }, signal }); });
-	const skills = resource((signal) => { void auth.user; return api<TopSkills>('/analytics/top-skills', { query: { window: WINDOW, limit: 8 }, signal }); });
+	const demand = resource((signal) => api<ClusterDemand>('/analytics/cluster-demand', { anonymous: true, query: { window: WINDOW }, signal }));
+	const skills = resource((signal) => api<TopSkills>('/analytics/top-skills', { anonymous: true, query: { window: WINDOW, limit: 8 }, signal }));
 
 	const color = (c: string) => `var(--c${Math.max(0, CLUSTERS.indexOf(c as (typeof CLUSTERS)[number])) + 1})`;
 	const asOf = $derived(demand.data?.as_of ?? skills.data?.as_of);
 	const maxCount = $derived(Math.max(1, ...(demand.data?.items.map((i) => i.count) ?? [1])));
-	const locked = $derived(needsLogin(demand.error) || needsLogin(skills.error));
+
 	const noData = $derived(demand.error?.code === 'no_data');
 
 	const sections = [
 		{ href: '/jobs', icon: Briefcase, tone: 'blue', title: 'Jobs', text: 'Browse and filter real IT roles by career cluster and skills.', cta: 'Browse roles' },
-		{ href: '/advisor', icon: Sparkles, tone: 'green', title: 'AI Career Advisor', text: 'Get personalised career and skill guidance.', cta: 'Meet the advisor', note: 'Log in required' },
+		{ href: '/advisor', icon: Sparkles, tone: 'green', title: 'AI Career Advisor', text: 'Get personalised career and skill guidance.', cta: 'Meet the advisor', note: 'Log in to chat' },
 		{ href: '/community', icon: MessagesSquare, tone: 'neutral', title: 'Community', text: 'Ask questions, share knowledge, and explore career paths with other students and developers.', cta: 'Join the discussion' }
 	];
 	const directions = {
@@ -132,10 +131,7 @@
 				<div><h2>Market snapshot</h2><p class="hint">Job postings by cluster · last 30 days</p></div>
 			</div>
 
-			{#if locked}
-				<div class="state"><Lock size={26} aria-hidden="true" /><h3>Log in to see live demand</h3><p>Market data is available to signed-in students.</p>
-					<div class="row" style="justify-content:center"><a class="btn btn-outline btn-sm" href="/login">Log in</a><a class="btn btn-primary btn-sm" href="/register">Create account</a></div></div>
-			{:else if noData}
+			{#if noData}
 				<div class="state"><Database size={26} aria-hidden="true" /><h3>Data is being collected</h3><p>The first scrape hasn't finished yet. Please check back soon.</p></div>
 			{:else if demand.error && !demand.data}
 				<div class="state"><TriangleAlert size={26} aria-hidden="true" /><h3>Couldn't load market data</h3><p>{demand.error.message}</p>

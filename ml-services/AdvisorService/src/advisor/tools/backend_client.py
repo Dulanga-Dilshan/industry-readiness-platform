@@ -1,4 +1,4 @@
-"""HTTP client for the backend's read-only tool endpoints: retries, circuit breaker, last-good cache."""
+"""Backend market tool client with retries, circuit breaker and last-good cache."""
 from __future__ import annotations
 
 import asyncio
@@ -6,13 +6,17 @@ import json
 import logging
 import sqlite3
 import time
+from contextlib import nullcontext
 from datetime import datetime, timezone
 from typing import Any, Callable
 
+import grpc
 import httpx
 
 from advisor.config.settings import (BREAKER_FAILURES, BREAKER_OPEN_S, CACHE_KEEP_DAYS, CONNECT_TIMEOUT_S, READ_TIMEOUT_S,
                                      RETRIES, RETRY_BACKOFF_S, STALE_AFTER_HOURS, TOTAL_BUDGET_S)
+from advisor.server.proto import advisor_pb2 as pb
+from advisor.server.proto import advisor_pb2_grpc as pbg
 
 from .envelope import ToolResult
 
@@ -89,15 +93,48 @@ class BackendClient:
     def __init__(self, base_url: str, secret: str, cfg: Callable[[], dict] | None = None,
                  transport: httpx.AsyncBaseTransport | None = None, clock: Callable[[], float] = time.monotonic,
                  wall: Callable[[], float] = time.time, cache: ResultCache | None = None,
-                 sleep: Callable[[float], Any] = asyncio.sleep, backoff: tuple[float, ...] = RETRY_BACKOFF_S):
+                 sleep: Callable[[float], Any] = asyncio.sleep, backoff: tuple[float, ...] = RETRY_BACKOFF_S,
+                 grpc_target: str = "backend:50053"):
         self.base_url = base_url.rstrip("/")
         self.secret = secret
         self._cfg = cfg or (lambda: {})
         self.transport = transport
+        self.grpc_target = grpc_target
+        self._channel = None
         self.clock, self.wall, self.sleep, self.backoff = clock, wall, sleep, backoff
         self.cache = cache or ResultCache(clock=wall)
         self.breakers: dict[str, Breaker] = {}
         self.alerts: list[str] = []
+
+    async def close(self) -> None:
+        if self._channel is not None:
+            await self._channel.close()
+
+    async def _grpc_read(self, tool: str, path: str, params: dict, timeout: float) -> httpx.Response:
+        if self._channel is None:
+            self._channel = grpc.aio.insecure_channel(self.grpc_target)
+        stub = pbg.MarketDataServiceStub(self._channel)
+        fields = {k: v for k, v in params.items() if v not in (None, "", [])}
+        if tool == "get_job":
+            fields["key"] = path.removeprefix("/api/v1/jobs/")
+        fields.pop("granularity", None)  # the trend RPC always returns monthly data
+        try:
+            result = await stub.Read(
+                pb.MarketDataRequest(tool=tool, **fields),
+                metadata=(("x-service-secret", self.secret),), timeout=timeout,
+            )
+            return httpx.Response(200, content=result.data_json)
+        except grpc.aio.AioRpcError as exc:
+            code = {
+                grpc.StatusCode.UNAUTHENTICATED: 401,
+                grpc.StatusCode.PERMISSION_DENIED: 403,
+                grpc.StatusCode.NOT_FOUND: 404,
+                grpc.StatusCode.INVALID_ARGUMENT: 422,
+                grpc.StatusCode.RESOURCE_EXHAUSTED: 429,
+                grpc.StatusCode.DEADLINE_EXCEEDED: 504,
+                grpc.StatusCode.UNAVAILABLE: 503,
+            }.get(exc.code(), 500)
+            return httpx.Response(code)
 
     def _c(self, key: str, default: Any) -> Any:
         return self._cfg().get(key, default)
@@ -129,12 +166,18 @@ class BackendClient:
         if user_id:
             headers["X-User-Id"] = user_id
         last_reason = "the data service did not answer"
-        async with httpx.AsyncClient(base_url=self.base_url, timeout=timeout, transport=self.transport) as client:
+        # The HTTP transport is only injected by tests that exercise the mock backend.
+        client_context = (httpx.AsyncClient(base_url=self.base_url, timeout=timeout, transport=self.transport)
+                          if self.transport is not None else nullcontext())
+        async with client_context as client:
             for attempt in range(retries + 1):
                 retry_after = None
                 try:
-                    resp = await client.get(path, params={k: v for k, v in params.items() if v not in (None, "", [])},
-                                            headers=headers)
+                    if client is None:
+                        resp = await self._grpc_read(tool, path, params, timeout.read)
+                    else:
+                        resp = await client.get(path, params={k: v for k, v in params.items() if v not in (None, "", [])},
+                                                headers=headers)
                 except (httpx.TimeoutException, httpx.TransportError) as e:
                     last_reason = "the data service did not answer in time" if isinstance(e, httpx.TimeoutException) \
                         else "the data service could not be reached"

@@ -4,7 +4,7 @@ from sqlalchemy import select
 from models.audit import AuditLog
 from tests.conftest import SERVICE_HEADERS
 
-ADMIN_GETS = ["/api/v1/admin/settings", "/api/v1/admin/ingest/runs", "/api/v1/admin/audit",
+ADMIN_GETS = ["/api/v1/admin/overview", "/api/v1/admin/settings", "/api/v1/admin/ingest/runs", "/api/v1/admin/audit",
               "/api/v1/admin/advisor/status", "/api/v1/admin/advisor/model",
               "/api/v1/admin/advisor/providers", "/api/v1/admin/advisor/usage"]
 
@@ -54,6 +54,23 @@ async def test_audit_list_is_newest_first(client, admin):
     await client.put("/api/v1/admin/settings", headers=h, json={"settings": {"max_jobs": 300}})
     rows = (await client.get("/api/v1/admin/audit", headers=h)).json()
     assert [r["after"]["max_jobs"] for r in rows] == [300, 200]
+    assert len((await client.get("/api/v1/admin/audit", headers=h, params={"q": "SETTINGS"})).json()) == 2
+    assert (await client.get("/api/v1/admin/audit", headers=h, params={"q": "%"})).json() == []
+    assert (await client.get("/api/v1/admin/audit", headers=h, params={"action_prefix": "community."})).json() == []
+
+
+async def test_overview_reports_community_totals(client, admin, student):
+    _, admin_headers = admin
+    _, student_headers = student
+    topic = await client.post("/api/v1/community/topics", headers=student_headers,
+                              json={"title": "Topic", "body": "Question", "category": "Data/AI"})
+    assert topic.status_code == 201
+    topic_id = topic.json()["id"]
+    reply = await client.post(f"/api/v1/community/topics/{topic_id}/replies",
+                              headers=student_headers, json={"body": "Answer"})
+    assert reply.status_code == 201
+    response = await client.get("/api/v1/admin/overview", headers=admin_headers)
+    assert response.json() == {"jobs": 0, "community": [{"category": "Data/AI", "topics": 1, "replies": 1}]}
 
 
 # --- advisor proxy ----------------------------------------------------------------------------

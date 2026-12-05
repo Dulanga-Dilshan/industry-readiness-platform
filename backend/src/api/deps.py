@@ -76,7 +76,7 @@ AdminUser = Annotated[User, Depends(require_admin)]
 
 @dataclass
 class Principal:
-    kind: str  # "user" | "service"
+    kind: str  # "guest" | "user" | "service"
     user_id: str | None = None
 
 
@@ -86,13 +86,15 @@ async def student_or_service(
     x_service_secret: Annotated[str | None, Header()] = None,
     x_user_id: Annotated[str | None, Header()] = None,
 ) -> Principal:
-    """For the shared analytics/jobs routes: a valid student token OR the advisor's service secret.
+    """Public analytics and jobs reads, with validation for supplied credentials.
     A present-but-wrong secret is a 401 (it never falls back to the bearer token). The secret is
     only ever accepted here: user and admin routes use `current_user` / `require_admin`."""
     if x_service_secret is not None:
         if not secrets_match(x_service_secret, get_settings().advisor_service_secret):
             raise UnauthorizedError("invalid service secret", code="invalid_service_secret")
         return Principal("service", x_user_id)  # X-User-Id is informational only
+    if token is None:
+        return Principal("guest")
     user = await current_user(token, db)
     return Principal("user", user.id)
 

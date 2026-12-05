@@ -14,6 +14,19 @@ class OllamaProvider(LLMProvider):
         super().__init__(spec)
         self._transport = transport
 
+    async def installed_models(self) -> set[str] | None:
+        """Read the model inventory without loading or running a model."""
+        try:
+            async with httpx.AsyncClient(timeout=3.0, transport=self._transport) as client:
+                response = await client.get(self.spec.base_url.rstrip("/") + "/api/tags")
+                response.raise_for_status()
+                models = response.json()["models"]
+                if not isinstance(models, list):
+                    return None
+                return {model["name"] for model in models}
+        except (httpx.HTTPError, ValueError, KeyError, TypeError):
+            return None
+
     @staticmethod
     def _convert(messages: list[dict]) -> list[dict]:
         out = []
