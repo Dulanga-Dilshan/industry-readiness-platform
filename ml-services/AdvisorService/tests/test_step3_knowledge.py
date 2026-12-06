@@ -139,7 +139,48 @@ def test_real_knowledge_base_has_no_errors():
     assert errors == [], [str(e) for e in errors]
 
 
-def test_chunker_skips_todo_sections():
-    real = os.path.join(os.path.dirname(__file__), "..", "knowledge_base", "framework")
-    for f in load_kb(real):
-        assert chunk_file(f) == [], f.rel     # skeletons contain only TODO notes
+def test_chunker_skips_todo_sections(tmp_path):
+    (tmp_path / "skeleton.md").write_text("---\nid: skeleton\ntitle: Skeleton\n---\n"
+                                         "## Unwritten\nTODO: add the complete framework description.\n",
+                                         encoding="utf-8")
+    assert chunk_file(load_kb(str(tmp_path))[0]) == []
+
+
+async def test_nine_category_filters_on_qdrant(tmp_path):
+    from advisor.knowledge.loader import CATEGORY_TYPES
+
+    root = os.path.join(os.path.dirname(__file__), "..", "knowledge_base")
+    location = str(tmp_path / "index")
+    store = QdrantVectorStore(location=location)
+    try:
+        idx = make(store, kb=root)
+        assert (await idx.ensure())["state"] == "ready"
+        docs = load_kb(root)
+        points = await store.scroll("kb")
+        assert {p.payload["file_id"] for p in points} == {f.id for f in docs if f.approved}
+        assert {p.payload["file"].split("/")[0] for p in points} == CATEGORY_TYPES.keys()
+        for category, kinds in CATEGORY_TYPES.items():
+            hits = await idx.search("development skills", type=next(
+                p.payload["type"] for p in points if p.payload["type"] in kinds))
+            assert hits and all(h.payload["file"].startswith(f"{category}/") for h in hits)
+    finally:
+        await store.client.close()
+    reopened = QdrantVectorStore(location=location)
+    try:
+        assert await reopened.count("kb") == len(points)
+    finally:
+        await reopened.client.close()
+
+
+async def test_duplicate_or_invalid_approved_files_are_never_indexed(tmp_path):
+    template = ("---\nid: {id}\ntitle: Test\ntype: faq\ncluster: all\nstatus: approved\n"
+                "last_reviewed: {date}\n---\nSufficient body text to make a chunk for this test.\n")
+    for i, doc_id, reviewed in [(1, "same", "2026-01-01"), (2, "same", "2026-01-01"),
+                                (3, "invalid", "'2026-02-30'"), (4, "ok", "2026-01-01")]:
+        (tmp_path / f"{i}.md").write_text(template.format(id=doc_id, date=reviewed), encoding="utf-8")
+    idx = make(kb=str(tmp_path))
+    assert (await idx.ensure())["chunks"] == 1
+    assert {p.payload["file_id"] for p in await idx.store.scroll("kb")} == {"ok"}
+    issues = validate_kb(load_kb(str(tmp_path)))
+    assert sum("duplicate id" in i.message for i in issues) == 2
+    assert any("last_reviewed" in i.message for i in issues)

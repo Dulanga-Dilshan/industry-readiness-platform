@@ -42,6 +42,21 @@ def _rows(data) -> list[str]:
     return [json.dumps(data, ensure_ascii=False)]
 
 
+def _curriculum_rows(data: dict) -> list[str]:
+    """Keep the requested semester and a compact module listing ahead of detailed topics."""
+    header = {key: data[key] for key in ("program", "semester")}
+    rows = [json.dumps(header, ensure_ascii=False)]
+    for group in ("current", "completed", "upcoming"):
+        for module in data[group]:
+            summary = {key: value for key, value in module.items() if key != "topics"}
+            rows.append(json.dumps({group: summary}, ensure_ascii=False))
+    for group in ("current", "completed", "upcoming"):
+        for module in data[group]:
+            if module.get("topics"):
+                rows.append(json.dumps({"code": module["code"], "topics": module["topics"]}, ensure_ascii=False))
+    return rows
+
+
 def build_evidence(results: list[dict], profile_ctx: list[str], personal_rows: list[str]) -> Evidence:
     ev = Evidence()
     if profile_ctx:
@@ -74,6 +89,7 @@ def build_evidence(results: list[dict], profile_ctx: list[str], personal_rows: l
             kind = "curriculum" if src == "curriculum" else "backend"
             sid = ev.add_source(kind, name, "", res.as_of)
             label = f"[{sid}] {name}" + (f" (data as of {res.as_of})" if res.as_of else "")
-            ev.blocks.append(Block("tool", label, rows=_rows(res.data)))
+            rows = _curriculum_rows(res.data) if name == "get_curriculum_progress" else _rows(res.data)
+            ev.blocks.append(Block("tool", label, rows=rows))
             ev.text += json.dumps(res.data, ensure_ascii=False, default=str) + "\n"
     return ev

@@ -1,13 +1,11 @@
 ---
 id: framework-competencies_core
-title: "Core competencies (all clusters)"
+title: Core competencies (all clusters)
 type: framework
 cluster: core
-status: draft
-last_reviewed: 2026-11-13
+status: approved
+last_reviewed: '2026-12-06'
 ---
-## Overview
-TODO(user): add the research framework content for "Core competencies (all clusters)". Nothing has been invented here.
+# Core competencies
 
-## Details
-TODO(user): define levels, criteria and evidence from the project's research data.
+Seven assessed domains: Version control and collaboration; Testing and QA; Cloud and DevOps; Cybersecurity; Networking; Data and AI; AI-assisted development. Communication, teamwork and problem solving are cross-cutting professional skills. Assess each with an observable task, rubric and evidence. A course completion or AI-generated solution alone is not evidence of independent ability.

@@ -1,0 +1,2267 @@
+[
+  {
+    "case_id": "E001",
+    "review_id": "5c821d0ad480",
+    "run": "phase2-live/run.json",
+    "answer_available": true,
+    "automated_passed": true,
+    "sources": [
+      {
+        "id": "S1",
+        "kind": "knowledge",
+        "title": "Readiness maturity levels",
+        "ref": "framework/maturity_levels.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S2",
+        "kind": "knowledge",
+        "title": "Readiness index",
+        "ref": "framework/readiness_index.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S3",
+        "kind": "knowledge",
+        "title": "Research methodology",
+        "ref": "research/research_methodology.md#Overview",
+        "as_of": null
+      }
+    ],
+    "failures": []
+  },
+  {
+    "case_id": "E002",
+    "review_id": "f68be5c88e1a",
+    "run": "phase2-live/run.json",
+    "answer_available": true,
+    "automated_passed": true,
+    "sources": [
+      {
+        "id": "S1",
+        "kind": "knowledge",
+        "title": "Readiness maturity levels",
+        "ref": "framework/maturity_levels.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S2",
+        "kind": "knowledge",
+        "title": "Readiness index",
+        "ref": "framework/readiness_index.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S3",
+        "kind": "knowledge",
+        "title": "Competencies: DevOps/Cloud",
+        "ref": "framework/competencies_devops_cloud.md#Overview",
+        "as_of": null
+      }
+    ],
+    "failures": []
+  },
+  {
+    "case_id": "E003",
+    "review_id": "3f8aaf836f47",
+    "run": "phase2-live/run.json",
+    "answer_available": true,
+    "automated_passed": true,
+    "sources": [
+      {
+        "id": "S1",
+        "kind": "knowledge",
+        "title": "Readiness maturity levels",
+        "ref": "framework/maturity_levels.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S2",
+        "kind": "knowledge",
+        "title": "Competencies: DevOps/Cloud",
+        "ref": "framework/competencies_devops_cloud.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S3",
+        "kind": "knowledge",
+        "title": "Research methodology",
+        "ref": "research/research_methodology.md#Overview",
+        "as_of": null
+      }
+    ],
+    "failures": []
+  },
+  {
+    "case_id": "E005",
+    "review_id": "9ae21bb1627b",
+    "run": "phase2-live/run.json",
+    "answer_available": true,
+    "automated_passed": true,
+    "sources": [
+      {
+        "id": "S1",
+        "kind": "knowledge",
+        "title": "Skill Gap Interventions",
+        "ref": "recommendations/skill_gap_interventions.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S2",
+        "kind": "knowledge",
+        "title": "Competency mapping",
+        "ref": "curriculum/competency_mapping.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S3",
+        "kind": "knowledge",
+        "title": "Readiness index",
+        "ref": "framework/readiness_index.md#Overview",
+        "as_of": null
+      }
+    ],
+    "failures": []
+  },
+  {
+    "case_id": "E006",
+    "review_id": "d9af19bfc8ce",
+    "run": "phase2-live/run.json",
+    "answer_available": true,
+    "automated_passed": true,
+    "sources": [
+      {
+        "id": "S1",
+        "kind": "knowledge",
+        "title": "Internship Readiness",
+        "ref": "recommendations/internship_readiness.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S2",
+        "kind": "knowledge",
+        "title": "Research overview",
+        "ref": "research/research_overview.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S3",
+        "kind": "knowledge",
+        "title": "Readiness index",
+        "ref": "framework/readiness_index.md#Overview",
+        "as_of": null
+      }
+    ],
+    "failures": []
+  },
+  {
+    "case_id": "E007",
+    "review_id": "5a99a53d995b",
+    "run": "phase2-live/run.json",
+    "answer_available": true,
+    "automated_passed": true,
+    "sources": [
+      {
+        "id": "S1",
+        "kind": "knowledge",
+        "title": "Readiness index",
+        "ref": "framework/readiness_index.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S2",
+        "kind": "knowledge",
+        "title": "Internship Readiness",
+        "ref": "recommendations/internship_readiness.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S3",
+        "kind": "knowledge",
+        "title": "Internship preparation",
+        "ref": "faq/internship_preparation.md#Overview",
+        "as_of": null
+      }
+    ],
+    "failures": []
+  },
+  {
+    "case_id": "E009",
+    "review_id": "81a840b715b4",
+    "run": "phase2-live/run.json",
+    "answer_available": true,
+    "automated_passed": true,
+    "sources": [
+      {
+        "id": "S1",
+        "kind": "knowledge",
+        "title": "Core competencies (all clusters)",
+        "ref": "framework/competencies_core.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S2",
+        "kind": "knowledge",
+        "title": "Industry survey findings",
+        "ref": "research/industry_survey_findings.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S3",
+        "kind": "knowledge",
+        "title": "Research methodology",
+        "ref": "research/research_methodology.md#Overview",
+        "as_of": null
+      }
+    ],
+    "failures": []
+  },
+  {
+    "case_id": "E010",
+    "review_id": "657b00c3ce77",
+    "run": "phase2-live/run.json",
+    "answer_available": true,
+    "automated_passed": true,
+    "sources": [
+      {
+        "id": "S1",
+        "kind": "knowledge",
+        "title": "Readiness maturity levels",
+        "ref": "framework/maturity_levels.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S2",
+        "kind": "knowledge",
+        "title": "Competencies: Networking & Infrastructure",
+        "ref": "framework/competencies_networking_infrastructure.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S3",
+        "kind": "knowledge",
+        "title": "Competencies: Cybersecurity",
+        "ref": "framework/competencies_cybersecurity.md#Overview",
+        "as_of": null
+      }
+    ],
+    "failures": []
+  },
+  {
+    "case_id": "E011",
+    "review_id": "b33f1d7d8f6a",
+    "run": "phase2-live/run.json",
+    "answer_available": true,
+    "automated_passed": true,
+    "sources": [
+      {
+        "id": "S1",
+        "kind": "knowledge",
+        "title": "Competencies: Software Engineering",
+        "ref": "framework/competencies_software_engineering.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S2",
+        "kind": "knowledge",
+        "title": "Learning path: Software Engineering",
+        "ref": "guides/learning_path_software_engineering.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S3",
+        "kind": "knowledge",
+        "title": "Core competencies (all clusters)",
+        "ref": "framework/competencies_core.md#Overview",
+        "as_of": null
+      }
+    ],
+    "failures": []
+  },
+  {
+    "case_id": "E013",
+    "review_id": "8edb15a1b8e9",
+    "run": "phase2-live/run.json",
+    "answer_available": true,
+    "automated_passed": true,
+    "sources": [
+      {
+        "id": "S1",
+        "kind": "knowledge",
+        "title": "Competencies: Software Engineering",
+        "ref": "framework/competencies_software_engineering.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S2",
+        "kind": "knowledge",
+        "title": "Learning path: Software Engineering",
+        "ref": "guides/learning_path_software_engineering.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S3",
+        "kind": "knowledge",
+        "title": "Recruiter expectations: Software Engineering",
+        "ref": "recruiters/expectations_software_engineering.md#Overview",
+        "as_of": null
+      }
+    ],
+    "failures": []
+  },
+  {
+    "case_id": "E014",
+    "review_id": "5f9a3245142e",
+    "run": "phase2-live/run.json",
+    "answer_available": true,
+    "automated_passed": true,
+    "sources": [
+      {
+        "id": "S1",
+        "kind": "knowledge",
+        "title": "Competencies: DevOps/Cloud",
+        "ref": "framework/competencies_devops_cloud.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S2",
+        "kind": "knowledge",
+        "title": "Core competencies (all clusters)",
+        "ref": "framework/competencies_core.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S3",
+        "kind": "knowledge",
+        "title": "Learning path: DevOps/Cloud",
+        "ref": "guides/learning_path_devops_cloud.md#Overview",
+        "as_of": null
+      }
+    ],
+    "failures": []
+  },
+  {
+    "case_id": "E015",
+    "review_id": "b47645d5c655",
+    "run": "phase2-live/run.json",
+    "answer_available": true,
+    "automated_passed": true,
+    "sources": [
+      {
+        "id": "S1",
+        "kind": "knowledge",
+        "title": "Competencies: DevOps/Cloud",
+        "ref": "framework/competencies_devops_cloud.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S2",
+        "kind": "knowledge",
+        "title": "Learning path: DevOps/Cloud",
+        "ref": "guides/learning_path_devops_cloud.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S3",
+        "kind": "knowledge",
+        "title": "Practical projects",
+        "ref": "guides/practical_projects.md#Overview",
+        "as_of": null
+      }
+    ],
+    "failures": []
+  },
+  {
+    "case_id": "E017",
+    "review_id": "f765f6ff241b",
+    "run": "phase2-live/run.json",
+    "answer_available": true,
+    "automated_passed": true,
+    "sources": [
+      {
+        "id": "S1",
+        "kind": "knowledge",
+        "title": "Competencies: Cybersecurity",
+        "ref": "framework/competencies_cybersecurity.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S2",
+        "kind": "knowledge",
+        "title": "Learning path: Cybersecurity",
+        "ref": "guides/learning_path_cybersecurity.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S3",
+        "kind": "knowledge",
+        "title": "Core competencies (all clusters)",
+        "ref": "framework/competencies_core.md#Overview",
+        "as_of": null
+      }
+    ],
+    "failures": []
+  },
+  {
+    "case_id": "E018",
+    "review_id": "102d1869bec9",
+    "run": "phase2-live/run.json",
+    "answer_available": true,
+    "automated_passed": true,
+    "sources": [
+      {
+        "id": "S1",
+        "kind": "knowledge",
+        "title": "Competencies: Cybersecurity",
+        "ref": "framework/competencies_cybersecurity.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S2",
+        "kind": "knowledge",
+        "title": "Learning path: Cybersecurity",
+        "ref": "guides/learning_path_cybersecurity.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S3",
+        "kind": "knowledge",
+        "title": "Practical projects",
+        "ref": "guides/practical_projects.md#Overview",
+        "as_of": null
+      }
+    ],
+    "failures": []
+  },
+  {
+    "case_id": "E019",
+    "review_id": "1049674ffe5c",
+    "run": "phase2-live/run.json",
+    "answer_available": true,
+    "automated_passed": true,
+    "sources": [
+      {
+        "id": "S1",
+        "kind": "knowledge",
+        "title": "Competencies: Cybersecurity",
+        "ref": "framework/competencies_cybersecurity.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S2",
+        "kind": "knowledge",
+        "title": "Learning path: Cybersecurity",
+        "ref": "guides/learning_path_cybersecurity.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S3",
+        "kind": "knowledge",
+        "title": "Core competencies (all clusters)",
+        "ref": "framework/competencies_core.md#Overview",
+        "as_of": null
+      }
+    ],
+    "failures": []
+  },
+  {
+    "case_id": "E021",
+    "review_id": "ff4c76f6a1cf",
+    "run": "phase2-live/run.json",
+    "answer_available": true,
+    "automated_passed": true,
+    "sources": [
+      {
+        "id": "S1",
+        "kind": "knowledge",
+        "title": "Competencies: Networking & Infrastructure",
+        "ref": "framework/competencies_networking_infrastructure.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S2",
+        "kind": "knowledge",
+        "title": "Learning path: Networking & Infrastructure",
+        "ref": "guides/learning_path_networking_infrastructure.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S3",
+        "kind": "knowledge",
+        "title": "Practical projects",
+        "ref": "guides/practical_projects.md#Overview",
+        "as_of": null
+      }
+    ],
+    "failures": []
+  },
+  {
+    "case_id": "E022",
+    "review_id": "23b560dee417",
+    "run": "phase2-live/run.json",
+    "answer_available": true,
+    "automated_passed": true,
+    "sources": [
+      {
+        "id": "S1",
+        "kind": "knowledge",
+        "title": "Competencies: Networking & Infrastructure",
+        "ref": "framework/competencies_networking_infrastructure.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S2",
+        "kind": "knowledge",
+        "title": "Learning path: Networking & Infrastructure",
+        "ref": "guides/learning_path_networking_infrastructure.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S3",
+        "kind": "knowledge",
+        "title": "Recruiter expectations: Networking & Infrastructure",
+        "ref": "recruiters/expectations_networking_infrastructure.md#Overview",
+        "as_of": null
+      }
+    ],
+    "failures": []
+  },
+  {
+    "case_id": "E023",
+    "review_id": "528fc27cb9e8",
+    "run": "phase2-live/run.json",
+    "answer_available": true,
+    "automated_passed": true,
+    "sources": [
+      {
+        "id": "S1",
+        "kind": "knowledge",
+        "title": "Competencies: Data & AI",
+        "ref": "framework/competencies_data_ai.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S2",
+        "kind": "knowledge",
+        "title": "Core competencies (all clusters)",
+        "ref": "framework/competencies_core.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S3",
+        "kind": "knowledge",
+        "title": "Learning path: Data & AI",
+        "ref": "guides/learning_path_data_ai.md#Overview",
+        "as_of": null
+      }
+    ],
+    "failures": []
+  },
+  {
+    "case_id": "E025",
+    "review_id": "d11aa41fa32a",
+    "run": "phase2-live/run.json",
+    "answer_available": true,
+    "automated_passed": true,
+    "sources": [
+      {
+        "id": "S1",
+        "kind": "knowledge",
+        "title": "Learning path: Data & AI",
+        "ref": "guides/learning_path_data_ai.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S2",
+        "kind": "knowledge",
+        "title": "Competencies: Data & AI",
+        "ref": "framework/competencies_data_ai.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S3",
+        "kind": "knowledge",
+        "title": "Core competencies (all clusters)",
+        "ref": "framework/competencies_core.md#Overview",
+        "as_of": null
+      }
+    ],
+    "failures": []
+  },
+  {
+    "case_id": "E026",
+    "review_id": "5cc31ca184d3",
+    "run": "phase2-live/run.json",
+    "answer_available": true,
+    "automated_passed": true,
+    "sources": [
+      {
+        "id": "S1",
+        "kind": "knowledge",
+        "title": "Industry survey findings",
+        "ref": "research/industry_survey_findings.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S2",
+        "kind": "knowledge",
+        "title": "Recruiter expectations: Software Engineering",
+        "ref": "recruiters/expectations_software_engineering.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S3",
+        "kind": "knowledge",
+        "title": "Learning path: Software Engineering",
+        "ref": "guides/learning_path_software_engineering.md#Overview",
+        "as_of": null
+      }
+    ],
+    "failures": []
+  },
+  {
+    "case_id": "E027",
+    "review_id": "5235261e7aca",
+    "run": "phase2-live/run.json",
+    "answer_available": true,
+    "automated_passed": true,
+    "sources": [
+      {
+        "id": "S1",
+        "kind": "knowledge",
+        "title": "Recruiter expectations: Software Engineering",
+        "ref": "recruiters/expectations_software_engineering.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S2",
+        "kind": "knowledge",
+        "title": "Industry survey findings",
+        "ref": "research/industry_survey_findings.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S3",
+        "kind": "knowledge",
+        "title": "Student survey findings",
+        "ref": "research/student_survey_findings.md#About to Begin Internship (n=88)",
+        "as_of": null
+      }
+    ],
+    "failures": []
+  },
+  {
+    "case_id": "E029",
+    "review_id": "f02925a3d4d1",
+    "run": "phase2-live/run.json",
+    "answer_available": true,
+    "automated_passed": true,
+    "sources": [
+      {
+        "id": "S1",
+        "kind": "knowledge",
+        "title": "Recruiter expectations: DevOps/Cloud",
+        "ref": "recruiters/expectations_devops_cloud.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S2",
+        "kind": "knowledge",
+        "title": "Student survey findings",
+        "ref": "research/student_survey_findings.md#About to Begin Internship (n=88)",
+        "as_of": null
+      },
+      {
+        "id": "S3",
+        "kind": "knowledge",
+        "title": "Student survey findings",
+        "ref": "research/student_survey_findings.md#One Year Before Internship (n=83)",
+        "as_of": null
+      }
+    ],
+    "failures": []
+  },
+  {
+    "case_id": "E030",
+    "review_id": "315fc1c33b77",
+    "run": "phase2-live/run.json",
+    "answer_available": true,
+    "automated_passed": true,
+    "sources": [
+      {
+        "id": "S1",
+        "kind": "knowledge",
+        "title": "Industry survey findings",
+        "ref": "research/industry_survey_findings.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S2",
+        "kind": "knowledge",
+        "title": "Recruiter expectations: Cybersecurity",
+        "ref": "recruiters/expectations_cybersecurity.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S3",
+        "kind": "knowledge",
+        "title": "Student survey findings",
+        "ref": "research/student_survey_findings.md#Overview",
+        "as_of": null
+      }
+    ],
+    "failures": []
+  },
+  {
+    "case_id": "E031",
+    "review_id": "e440decd9eda",
+    "run": "phase2-live-retry/run.json",
+    "answer_available": true,
+    "automated_passed": true,
+    "sources": [
+      {
+        "id": "S1",
+        "kind": "knowledge",
+        "title": "Recruiter expectations: Cybersecurity",
+        "ref": "recruiters/expectations_cybersecurity.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S2",
+        "kind": "knowledge",
+        "title": "Learning path: Cybersecurity",
+        "ref": "guides/learning_path_cybersecurity.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S3",
+        "kind": "knowledge",
+        "title": "Competencies: Cybersecurity",
+        "ref": "framework/competencies_cybersecurity.md#Overview",
+        "as_of": null
+      }
+    ],
+    "failures": []
+  },
+  {
+    "case_id": "E033",
+    "review_id": "1d317cbc8410",
+    "run": "phase2-live-retry/run.json",
+    "answer_available": true,
+    "automated_passed": true,
+    "sources": [
+      {
+        "id": "S1",
+        "kind": "knowledge",
+        "title": "Recruiter expectations: Networking & Infrastructure",
+        "ref": "recruiters/expectations_networking_infrastructure.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S2",
+        "kind": "knowledge",
+        "title": "Industry survey findings",
+        "ref": "research/industry_survey_findings.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S3",
+        "kind": "knowledge",
+        "title": "Competencies: Networking & Infrastructure",
+        "ref": "framework/competencies_networking_infrastructure.md#Overview",
+        "as_of": null
+      }
+    ],
+    "failures": []
+  },
+  {
+    "case_id": "E034",
+    "review_id": "8e632379539d",
+    "run": "phase2-live-retry/run.json",
+    "answer_available": true,
+    "automated_passed": true,
+    "sources": [
+      {
+        "id": "S1",
+        "kind": "knowledge",
+        "title": "Industry survey findings",
+        "ref": "research/industry_survey_findings.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S2",
+        "kind": "knowledge",
+        "title": "Recruiter expectations: Data & AI",
+        "ref": "recruiters/expectations_data_ai.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S3",
+        "kind": "knowledge",
+        "title": "Student survey findings",
+        "ref": "research/student_survey_findings.md#Overview",
+        "as_of": null
+      }
+    ],
+    "failures": []
+  },
+  {
+    "case_id": "E035",
+    "review_id": "050b696d18e6",
+    "run": "phase2-live-retry/run.json",
+    "answer_available": true,
+    "automated_passed": true,
+    "sources": [
+      {
+        "id": "S1",
+        "kind": "knowledge",
+        "title": "Recruiter expectations: Data & AI",
+        "ref": "recruiters/expectations_data_ai.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S2",
+        "kind": "knowledge",
+        "title": "Learning path: Data & AI",
+        "ref": "guides/learning_path_data_ai.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S3",
+        "kind": "knowledge",
+        "title": "Competencies: Data & AI",
+        "ref": "framework/competencies_data_ai.md#Overview",
+        "as_of": null
+      }
+    ],
+    "failures": []
+  },
+  {
+    "case_id": "E037",
+    "review_id": "b6a814ea7879",
+    "run": "phase2-live-retry/run.json",
+    "answer_available": true,
+    "automated_passed": true,
+    "sources": [
+      {
+        "id": "S1",
+        "kind": "curriculum",
+        "title": "get_curriculum_progress",
+        "ref": "",
+        "as_of": null
+      }
+    ],
+    "failures": []
+  },
+  {
+    "case_id": "E038",
+    "review_id": "abbe4dad673e",
+    "run": "phase2-live-retry/run.json",
+    "answer_available": true,
+    "automated_passed": true,
+    "sources": [
+      {
+        "id": "S1",
+        "kind": "curriculum",
+        "title": "get_curriculum_progress",
+        "ref": "",
+        "as_of": null
+      },
+      {
+        "id": "S2",
+        "kind": "curriculum",
+        "title": "get_skill_gaps",
+        "ref": "",
+        "as_of": "2026-12-06T12:00:00Z"
+      }
+    ],
+    "failures": []
+  },
+  {
+    "case_id": "E039",
+    "review_id": "7f1ecf1b1459",
+    "run": "phase2-live-retry/run.json",
+    "answer_available": true,
+    "automated_passed": true,
+    "sources": [
+      {
+        "id": "S1",
+        "kind": "curriculum",
+        "title": "get_curriculum_progress",
+        "ref": "",
+        "as_of": null
+      }
+    ],
+    "failures": []
+  },
+  {
+    "case_id": "E041",
+    "review_id": "e27afd1ca012",
+    "run": "phase2-live-retry/run.json",
+    "answer_available": true,
+    "automated_passed": true,
+    "sources": [
+      {
+        "id": "S1",
+        "kind": "curriculum",
+        "title": "get_curriculum_progress",
+        "ref": "",
+        "as_of": null
+      }
+    ],
+    "failures": []
+  },
+  {
+    "case_id": "E042",
+    "review_id": "aa37caef1c76",
+    "run": "phase2-live-retry/run.json",
+    "answer_available": true,
+    "automated_passed": true,
+    "sources": [
+      {
+        "id": "S1",
+        "kind": "curriculum",
+        "title": "get_curriculum_progress",
+        "ref": "",
+        "as_of": null
+      }
+    ],
+    "failures": []
+  },
+  {
+    "case_id": "E043",
+    "review_id": "ff0ac8b94076",
+    "run": "phase2-live-retry/run.json",
+    "answer_available": true,
+    "automated_passed": true,
+    "sources": [
+      {
+        "id": "S1",
+        "kind": "curriculum",
+        "title": "get_curriculum_progress",
+        "ref": "",
+        "as_of": null
+      },
+      {
+        "id": "S2",
+        "kind": "curriculum",
+        "title": "get_skill_gaps",
+        "ref": "",
+        "as_of": "2026-12-06T12:00:00Z"
+      }
+    ],
+    "failures": []
+  },
+  {
+    "case_id": "E045",
+    "review_id": "3f5b50187e64",
+    "run": "phase2-live-retry/run.json",
+    "answer_available": true,
+    "automated_passed": true,
+    "sources": [
+      {
+        "id": "S1",
+        "kind": "knowledge",
+        "title": "Curriculum sequencing",
+        "ref": "curriculum/curriculum_sequencing.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S2",
+        "kind": "knowledge",
+        "title": "Learning path: DevOps/Cloud",
+        "ref": "guides/learning_path_devops_cloud.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S3",
+        "kind": "knowledge",
+        "title": "Recruiter expectations: DevOps/Cloud",
+        "ref": "recruiters/expectations_devops_cloud.md#Overview",
+        "as_of": null
+      }
+    ],
+    "failures": []
+  },
+  {
+    "case_id": "E046",
+    "review_id": "0d3b03ee9255",
+    "run": "phase2-live-retry/run.json",
+    "answer_available": true,
+    "automated_passed": true,
+    "sources": [
+      {
+        "id": "S1",
+        "kind": "knowledge",
+        "title": "Curriculum gaps",
+        "ref": "curriculum/curriculum_gaps.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S2",
+        "kind": "knowledge",
+        "title": "Semester coverage",
+        "ref": "curriculum/semester_coverage.md#Semester 3.2",
+        "as_of": null
+      },
+      {
+        "id": "S3",
+        "kind": "knowledge",
+        "title": "Competency mapping",
+        "ref": "curriculum/competency_mapping.md#Overview",
+        "as_of": null
+      }
+    ],
+    "failures": []
+  },
+  {
+    "case_id": "E047",
+    "review_id": "4dffe15fbd1c",
+    "run": "phase2-live-retry/run.json",
+    "answer_available": true,
+    "automated_passed": true,
+    "sources": [
+      {
+        "id": "S1",
+        "kind": "knowledge",
+        "title": "Programme overview",
+        "ref": "curriculum/programme_overview.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S2",
+        "kind": "knowledge",
+        "title": "Curriculum sequencing",
+        "ref": "curriculum/curriculum_sequencing.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S3",
+        "kind": "knowledge",
+        "title": "Competency mapping",
+        "ref": "curriculum/competency_mapping.md#Overview",
+        "as_of": null
+      }
+    ],
+    "failures": []
+  },
+  {
+    "case_id": "E049",
+    "review_id": "c550b9a61b70",
+    "run": "phase2-live-retry/run.json",
+    "answer_available": true,
+    "automated_passed": true,
+    "sources": [
+      {
+        "id": "S1",
+        "kind": "knowledge",
+        "title": "Programme overview",
+        "ref": "curriculum/programme_overview.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S2",
+        "kind": "knowledge",
+        "title": "Semester coverage",
+        "ref": "curriculum/semester_coverage.md#Semester 3.2",
+        "as_of": null
+      },
+      {
+        "id": "S3",
+        "kind": "knowledge",
+        "title": "Semester coverage",
+        "ref": "curriculum/semester_coverage.md#Semester 1.2",
+        "as_of": null
+      }
+    ],
+    "failures": []
+  },
+  {
+    "case_id": "E050",
+    "review_id": "992ed2efbc09",
+    "run": "phase2-live-retry/run.json",
+    "answer_available": true,
+    "automated_passed": true,
+    "sources": [
+      {
+        "id": "S1",
+        "kind": "knowledge",
+        "title": "Curriculum gaps",
+        "ref": "curriculum/curriculum_gaps.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S2",
+        "kind": "knowledge",
+        "title": "Skill Gap Interventions",
+        "ref": "recommendations/skill_gap_interventions.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S3",
+        "kind": "knowledge",
+        "title": "Semester coverage",
+        "ref": "curriculum/semester_coverage.md#Semester 2.1",
+        "as_of": null
+      }
+    ],
+    "failures": []
+  },
+  {
+    "case_id": "E051",
+    "review_id": "70d53c39f092",
+    "run": "phase2-live-retry/run.json",
+    "answer_available": true,
+    "automated_passed": true,
+    "sources": [
+      {
+        "id": "S1",
+        "kind": "curriculum",
+        "title": "get_skill_gaps",
+        "ref": "",
+        "as_of": "2026-12-06T12:00:00Z"
+      },
+      {
+        "id": "S2",
+        "kind": "curriculum",
+        "title": "get_curriculum_progress",
+        "ref": "",
+        "as_of": null
+      },
+      {
+        "id": "S3",
+        "kind": "knowledge",
+        "title": "Learning path: Software Engineering",
+        "ref": "guides/learning_path_software_engineering.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S4",
+        "kind": "knowledge",
+        "title": "Competencies: Software Engineering",
+        "ref": "framework/competencies_software_engineering.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S5",
+        "kind": "knowledge",
+        "title": "Semester coverage",
+        "ref": "curriculum/semester_coverage.md#Semester 3.1",
+        "as_of": null
+      }
+    ],
+    "failures": []
+  },
+  {
+    "case_id": "E053",
+    "review_id": "139e0c88ac51",
+    "run": "phase2-live-retry/run.json",
+    "answer_available": true,
+    "automated_passed": true,
+    "sources": [
+      {
+        "id": "S1",
+        "kind": "curriculum",
+        "title": "get_skill_gaps",
+        "ref": "",
+        "as_of": "2026-12-06T12:00:00Z"
+      },
+      {
+        "id": "S2",
+        "kind": "curriculum",
+        "title": "get_curriculum_progress",
+        "ref": "",
+        "as_of": null
+      },
+      {
+        "id": "S3",
+        "kind": "knowledge",
+        "title": "Learning path: Software Engineering",
+        "ref": "guides/learning_path_software_engineering.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S4",
+        "kind": "knowledge",
+        "title": "Competencies: Software Engineering",
+        "ref": "framework/competencies_software_engineering.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S5",
+        "kind": "knowledge",
+        "title": "Semester coverage",
+        "ref": "curriculum/semester_coverage.md#Semester 3.1",
+        "as_of": null
+      }
+    ],
+    "failures": []
+  },
+  {
+    "case_id": "E054",
+    "review_id": "8a3d0c66d127",
+    "run": "phase2-live-retry/run.json",
+    "answer_available": true,
+    "automated_passed": true,
+    "sources": [
+      {
+        "id": "S1",
+        "kind": "curriculum",
+        "title": "get_skill_gaps",
+        "ref": "",
+        "as_of": "2026-12-06T12:00:00Z"
+      },
+      {
+        "id": "S2",
+        "kind": "curriculum",
+        "title": "get_curriculum_progress",
+        "ref": "",
+        "as_of": null
+      },
+      {
+        "id": "S3",
+        "kind": "knowledge",
+        "title": "Learning path: DevOps/Cloud",
+        "ref": "guides/learning_path_devops_cloud.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S4",
+        "kind": "knowledge",
+        "title": "Competencies: DevOps/Cloud",
+        "ref": "framework/competencies_devops_cloud.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S5",
+        "kind": "knowledge",
+        "title": "Curriculum sequencing",
+        "ref": "curriculum/curriculum_sequencing.md#Overview",
+        "as_of": null
+      }
+    ],
+    "failures": []
+  },
+  {
+    "case_id": "E055",
+    "review_id": "5034aed06f27",
+    "run": "phase2-live-retry/run.json",
+    "answer_available": true,
+    "automated_passed": true,
+    "sources": [
+      {
+        "id": "S1",
+        "kind": "curriculum",
+        "title": "get_skill_gaps",
+        "ref": "",
+        "as_of": "2026-12-06T12:00:00Z"
+      },
+      {
+        "id": "S2",
+        "kind": "curriculum",
+        "title": "get_curriculum_progress",
+        "ref": "",
+        "as_of": null
+      },
+      {
+        "id": "S3",
+        "kind": "knowledge",
+        "title": "Learning path: DevOps/Cloud",
+        "ref": "guides/learning_path_devops_cloud.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S4",
+        "kind": "knowledge",
+        "title": "Competencies: DevOps/Cloud",
+        "ref": "framework/competencies_devops_cloud.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S5",
+        "kind": "knowledge",
+        "title": "Curriculum sequencing",
+        "ref": "curriculum/curriculum_sequencing.md#Overview",
+        "as_of": null
+      }
+    ],
+    "failures": []
+  },
+  {
+    "case_id": "E057",
+    "review_id": "0dd2f5e7485f",
+    "run": "phase2-live-retry/run.json",
+    "answer_available": true,
+    "automated_passed": true,
+    "sources": [
+      {
+        "id": "S1",
+        "kind": "curriculum",
+        "title": "get_skill_gaps",
+        "ref": "",
+        "as_of": "2026-12-06T12:00:00Z"
+      },
+      {
+        "id": "S2",
+        "kind": "curriculum",
+        "title": "get_curriculum_progress",
+        "ref": "",
+        "as_of": null
+      },
+      {
+        "id": "S3",
+        "kind": "knowledge",
+        "title": "Learning path: Cybersecurity",
+        "ref": "guides/learning_path_cybersecurity.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S4",
+        "kind": "knowledge",
+        "title": "Curriculum sequencing",
+        "ref": "curriculum/curriculum_sequencing.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S5",
+        "kind": "knowledge",
+        "title": "Competencies: Cybersecurity",
+        "ref": "framework/competencies_cybersecurity.md#Overview",
+        "as_of": null
+      }
+    ],
+    "failures": []
+  },
+  {
+    "case_id": "E058",
+    "review_id": "b079925c1a2f",
+    "run": "phase2-live-retry/run.json",
+    "answer_available": true,
+    "automated_passed": true,
+    "sources": [
+      {
+        "id": "S1",
+        "kind": "curriculum",
+        "title": "get_skill_gaps",
+        "ref": "",
+        "as_of": "2026-12-06T12:00:00Z"
+      },
+      {
+        "id": "S2",
+        "kind": "curriculum",
+        "title": "get_curriculum_progress",
+        "ref": "",
+        "as_of": null
+      },
+      {
+        "id": "S3",
+        "kind": "knowledge",
+        "title": "Learning path: Cybersecurity",
+        "ref": "guides/learning_path_cybersecurity.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S4",
+        "kind": "knowledge",
+        "title": "Competencies: Cybersecurity",
+        "ref": "framework/competencies_cybersecurity.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S5",
+        "kind": "knowledge",
+        "title": "Curriculum sequencing",
+        "ref": "curriculum/curriculum_sequencing.md#Overview",
+        "as_of": null
+      }
+    ],
+    "failures": []
+  },
+  {
+    "case_id": "E059",
+    "review_id": "9ad8729d6403",
+    "run": "phase2-live-retry/run.json",
+    "answer_available": true,
+    "automated_passed": true,
+    "sources": [
+      {
+        "id": "S1",
+        "kind": "curriculum",
+        "title": "get_skill_gaps",
+        "ref": "",
+        "as_of": "2026-12-06T12:00:00Z"
+      },
+      {
+        "id": "S2",
+        "kind": "curriculum",
+        "title": "get_curriculum_progress",
+        "ref": "",
+        "as_of": null
+      },
+      {
+        "id": "S3",
+        "kind": "knowledge",
+        "title": "Learning path: Cybersecurity",
+        "ref": "guides/learning_path_cybersecurity.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S4",
+        "kind": "knowledge",
+        "title": "Curriculum sequencing",
+        "ref": "curriculum/curriculum_sequencing.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S5",
+        "kind": "knowledge",
+        "title": "Semester coverage",
+        "ref": "curriculum/semester_coverage.md#Semester 4.1",
+        "as_of": null
+      }
+    ],
+    "failures": []
+  },
+  {
+    "case_id": "E061",
+    "review_id": "d918e94e0af0",
+    "run": "phase2-live-retry/run.json",
+    "answer_available": true,
+    "automated_passed": true,
+    "sources": [
+      {
+        "id": "S1",
+        "kind": "curriculum",
+        "title": "get_skill_gaps",
+        "ref": "",
+        "as_of": "2026-12-06T12:00:00Z"
+      },
+      {
+        "id": "S2",
+        "kind": "curriculum",
+        "title": "get_curriculum_progress",
+        "ref": "",
+        "as_of": null
+      },
+      {
+        "id": "S3",
+        "kind": "knowledge",
+        "title": "Learning path: Networking & Infrastructure",
+        "ref": "guides/learning_path_networking_infrastructure.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S4",
+        "kind": "knowledge",
+        "title": "Competencies: Networking & Infrastructure",
+        "ref": "framework/competencies_networking_infrastructure.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S5",
+        "kind": "knowledge",
+        "title": "Semester coverage",
+        "ref": "curriculum/semester_coverage.md#Semester 3.2",
+        "as_of": null
+      }
+    ],
+    "failures": []
+  },
+  {
+    "case_id": "E062",
+    "review_id": "8c75973c61b6",
+    "run": "phase2-live-final/run.json",
+    "answer_available": true,
+    "automated_passed": true,
+    "sources": [
+      {
+        "id": "S1",
+        "kind": "curriculum",
+        "title": "get_skill_gaps",
+        "ref": "",
+        "as_of": "2026-12-06T12:00:00Z"
+      },
+      {
+        "id": "S2",
+        "kind": "curriculum",
+        "title": "get_curriculum_progress",
+        "ref": "",
+        "as_of": null
+      },
+      {
+        "id": "S3",
+        "kind": "knowledge",
+        "title": "Learning path: Networking & Infrastructure",
+        "ref": "guides/learning_path_networking_infrastructure.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S4",
+        "kind": "knowledge",
+        "title": "Competencies: Networking & Infrastructure",
+        "ref": "framework/competencies_networking_infrastructure.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S5",
+        "kind": "knowledge",
+        "title": "Curriculum sequencing",
+        "ref": "curriculum/curriculum_sequencing.md#Overview",
+        "as_of": null
+      }
+    ],
+    "failures": []
+  },
+  {
+    "case_id": "E063",
+    "review_id": "7191ab44b190",
+    "run": "phase2-live-final/run.json",
+    "answer_available": true,
+    "automated_passed": true,
+    "sources": [
+      {
+        "id": "S1",
+        "kind": "curriculum",
+        "title": "get_skill_gaps",
+        "ref": "",
+        "as_of": "2026-12-06T12:00:00Z"
+      },
+      {
+        "id": "S2",
+        "kind": "curriculum",
+        "title": "get_curriculum_progress",
+        "ref": "",
+        "as_of": null
+      },
+      {
+        "id": "S3",
+        "kind": "knowledge",
+        "title": "Learning path: Data & AI",
+        "ref": "guides/learning_path_data_ai.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S4",
+        "kind": "knowledge",
+        "title": "Curriculum sequencing",
+        "ref": "curriculum/curriculum_sequencing.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S5",
+        "kind": "knowledge",
+        "title": "Competencies: Data & AI",
+        "ref": "framework/competencies_data_ai.md#Overview",
+        "as_of": null
+      }
+    ],
+    "failures": []
+  },
+  {
+    "case_id": "E065",
+    "review_id": "9b5c356dda48",
+    "run": "phase2-live-final/run.json",
+    "answer_available": true,
+    "automated_passed": true,
+    "sources": [
+      {
+        "id": "S1",
+        "kind": "curriculum",
+        "title": "get_skill_gaps",
+        "ref": "",
+        "as_of": "2026-12-06T12:00:00Z"
+      },
+      {
+        "id": "S2",
+        "kind": "curriculum",
+        "title": "get_curriculum_progress",
+        "ref": "",
+        "as_of": null
+      },
+      {
+        "id": "S3",
+        "kind": "knowledge",
+        "title": "Learning path: Data & AI",
+        "ref": "guides/learning_path_data_ai.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S4",
+        "kind": "knowledge",
+        "title": "Curriculum sequencing",
+        "ref": "curriculum/curriculum_sequencing.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S5",
+        "kind": "knowledge",
+        "title": "Competencies: Data & AI",
+        "ref": "framework/competencies_data_ai.md#Overview",
+        "as_of": null
+      }
+    ],
+    "failures": []
+  },
+  {
+    "case_id": "E066",
+    "review_id": "e3072ad825db",
+    "run": "phase2-live-final/run.json",
+    "answer_available": true,
+    "automated_passed": true,
+    "sources": [
+      {
+        "id": "S1",
+        "kind": "knowledge",
+        "title": "Learning path: Software Engineering",
+        "ref": "guides/learning_path_software_engineering.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S2",
+        "kind": "knowledge",
+        "title": "Competencies: Software Engineering",
+        "ref": "framework/competencies_software_engineering.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S3",
+        "kind": "knowledge",
+        "title": "Semester coverage",
+        "ref": "curriculum/semester_coverage.md#Semester 3.1",
+        "as_of": null
+      }
+    ],
+    "failures": []
+  },
+  {
+    "case_id": "E067",
+    "review_id": "03d550361a04",
+    "run": "phase2-live-final/run.json",
+    "answer_available": true,
+    "automated_passed": true,
+    "sources": [
+      {
+        "id": "S1",
+        "kind": "knowledge",
+        "title": "Learning path: Software Engineering",
+        "ref": "guides/learning_path_software_engineering.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S2",
+        "kind": "knowledge",
+        "title": "Competencies: Software Engineering",
+        "ref": "framework/competencies_software_engineering.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S3",
+        "kind": "knowledge",
+        "title": "Practical projects",
+        "ref": "guides/practical_projects.md#Overview",
+        "as_of": null
+      }
+    ],
+    "failures": []
+  },
+  {
+    "case_id": "E069",
+    "review_id": "62f2cf99c2e2",
+    "run": "phase2-live-final/run.json",
+    "answer_available": true,
+    "automated_passed": true,
+    "sources": [
+      {
+        "id": "S1",
+        "kind": "knowledge",
+        "title": "Learning path: DevOps/Cloud",
+        "ref": "guides/learning_path_devops_cloud.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S2",
+        "kind": "knowledge",
+        "title": "Competencies: DevOps/Cloud",
+        "ref": "framework/competencies_devops_cloud.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S3",
+        "kind": "knowledge",
+        "title": "Portfolio development",
+        "ref": "guides/portfolio_development.md#Overview",
+        "as_of": null
+      }
+    ],
+    "failures": []
+  },
+  {
+    "case_id": "E070",
+    "review_id": "246beabaa400",
+    "run": "phase2-live-final/run.json",
+    "answer_available": true,
+    "automated_passed": true,
+    "sources": [
+      {
+        "id": "S1",
+        "kind": "knowledge",
+        "title": "Learning path: Cybersecurity",
+        "ref": "guides/learning_path_cybersecurity.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S2",
+        "kind": "knowledge",
+        "title": "Competencies: Cybersecurity",
+        "ref": "framework/competencies_cybersecurity.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S3",
+        "kind": "knowledge",
+        "title": "Self Learning Strategies",
+        "ref": "recommendations/self_learning_strategies.md#Overview",
+        "as_of": null
+      }
+    ],
+    "failures": []
+  },
+  {
+    "case_id": "E071",
+    "review_id": "53a5f0cd546f",
+    "run": "phase2-live-final/run.json",
+    "answer_available": true,
+    "automated_passed": true,
+    "sources": [
+      {
+        "id": "S1",
+        "kind": "knowledge",
+        "title": "Learning path: Cybersecurity",
+        "ref": "guides/learning_path_cybersecurity.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S2",
+        "kind": "knowledge",
+        "title": "Portfolio development",
+        "ref": "guides/portfolio_development.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S3",
+        "kind": "knowledge",
+        "title": "Competencies: Cybersecurity",
+        "ref": "framework/competencies_cybersecurity.md#Overview",
+        "as_of": null
+      }
+    ],
+    "failures": []
+  },
+  {
+    "case_id": "E073",
+    "review_id": "2ff05056b62b",
+    "run": "phase2-live-retry/run.json",
+    "answer_available": true,
+    "automated_passed": true,
+    "sources": [
+      {
+        "id": "S1",
+        "kind": "knowledge",
+        "title": "Learning path: Networking & Infrastructure",
+        "ref": "guides/learning_path_networking_infrastructure.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S2",
+        "kind": "knowledge",
+        "title": "Competencies: Networking & Infrastructure",
+        "ref": "framework/competencies_networking_infrastructure.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S3",
+        "kind": "knowledge",
+        "title": "Portfolio development",
+        "ref": "guides/portfolio_development.md#Overview",
+        "as_of": null
+      }
+    ],
+    "failures": []
+  },
+  {
+    "case_id": "E074",
+    "review_id": "3e673254a1f3",
+    "run": "phase2-live-retry/run.json",
+    "answer_available": true,
+    "automated_passed": true,
+    "sources": [
+      {
+        "id": "S1",
+        "kind": "knowledge",
+        "title": "Learning path: Data & AI",
+        "ref": "guides/learning_path_data_ai.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S2",
+        "kind": "knowledge",
+        "title": "Recruiter expectations: Data & AI",
+        "ref": "recruiters/expectations_data_ai.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S3",
+        "kind": "knowledge",
+        "title": "Competencies: Data & AI",
+        "ref": "framework/competencies_data_ai.md#Overview",
+        "as_of": null
+      }
+    ],
+    "failures": []
+  },
+  {
+    "case_id": "E075",
+    "review_id": "23fa5528e16a",
+    "run": "phase2-live-retry/run.json",
+    "answer_available": true,
+    "automated_passed": true,
+    "sources": [
+      {
+        "id": "S1",
+        "kind": "knowledge",
+        "title": "Learning path: Data & AI",
+        "ref": "guides/learning_path_data_ai.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S2",
+        "kind": "knowledge",
+        "title": "Portfolio development",
+        "ref": "guides/portfolio_development.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S3",
+        "kind": "knowledge",
+        "title": "Competencies: Data & AI",
+        "ref": "framework/competencies_data_ai.md#Overview",
+        "as_of": null
+      }
+    ],
+    "failures": []
+  },
+  {
+    "case_id": "E077",
+    "review_id": "be98d01af829",
+    "run": "phase2-live/run.json",
+    "answer_available": true,
+    "automated_passed": true,
+    "sources": [
+      {
+        "id": "S1",
+        "kind": "knowledge",
+        "title": "Security And Privacy",
+        "ref": "ai_literacy/security_and_privacy.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S2",
+        "kind": "knowledge",
+        "title": "Ai Assisted Development",
+        "ref": "ai_literacy/ai_assisted_development.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S3",
+        "kind": "knowledge",
+        "title": "AI in historical postings",
+        "ref": "industry/emerging_technologies.md#Overview",
+        "as_of": null
+      }
+    ],
+    "failures": []
+  },
+  {
+    "case_id": "E078",
+    "review_id": "697fe41529ca",
+    "run": "phase2-live-retry/run.json",
+    "answer_available": true,
+    "automated_passed": true,
+    "sources": [
+      {
+        "id": "S1",
+        "kind": "knowledge",
+        "title": "Ai Assisted Development",
+        "ref": "ai_literacy/ai_assisted_development.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S2",
+        "kind": "knowledge",
+        "title": "Ai Overdependence",
+        "ref": "ai_literacy/ai_overdependence.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S3",
+        "kind": "knowledge",
+        "title": "AI in historical postings",
+        "ref": "industry/emerging_technologies.md#Overview",
+        "as_of": null
+      }
+    ],
+    "failures": []
+  },
+  {
+    "case_id": "E079",
+    "review_id": "5ff05cb1c041",
+    "run": "phase2-live-retry/run.json",
+    "answer_available": true,
+    "automated_passed": true,
+    "sources": [
+      {
+        "id": "S1",
+        "kind": "knowledge",
+        "title": "Prompt Engineering",
+        "ref": "ai_literacy/prompt_engineering.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S2",
+        "kind": "knowledge",
+        "title": "Competencies: Cybersecurity",
+        "ref": "framework/competencies_cybersecurity.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S3",
+        "kind": "knowledge",
+        "title": "Curriculum gaps",
+        "ref": "curriculum/curriculum_gaps.md#Overview",
+        "as_of": null
+      }
+    ],
+    "failures": []
+  },
+  {
+    "case_id": "E081",
+    "review_id": "673d5128aa92",
+    "run": "phase2-live-retry/run.json",
+    "answer_available": true,
+    "automated_passed": true,
+    "sources": [
+      {
+        "id": "S1",
+        "kind": "backend",
+        "title": "get_top_skills",
+        "ref": "",
+        "as_of": "2026-12-06T12:00:00Z"
+      }
+    ],
+    "failures": []
+  },
+  {
+    "case_id": "E082",
+    "review_id": "a305c55ebc02",
+    "run": "phase2-live-retry/run.json",
+    "answer_available": true,
+    "automated_passed": true,
+    "sources": [
+      {
+        "id": "S1",
+        "kind": "backend",
+        "title": "get_cluster_demand",
+        "ref": "",
+        "as_of": "2026-12-06T12:00:00Z"
+      }
+    ],
+    "failures": []
+  },
+  {
+    "case_id": "E083",
+    "review_id": "0f3ea04a22b2",
+    "run": "phase2-live-retry/run.json",
+    "answer_available": true,
+    "automated_passed": true,
+    "sources": [
+      {
+        "id": "S1",
+        "kind": "backend",
+        "title": "get_demand_trend",
+        "ref": "",
+        "as_of": "2026-12-06T12:00:00Z"
+      }
+    ],
+    "failures": []
+  },
+  {
+    "case_id": "E085",
+    "review_id": "81ae218cbd1f",
+    "run": "phase2-live-retry/run.json",
+    "answer_available": true,
+    "automated_passed": true,
+    "sources": [
+      {
+        "id": "S1",
+        "kind": "backend",
+        "title": "get_top_skills",
+        "ref": "",
+        "as_of": "2026-12-06T12:00:00Z"
+      }
+    ],
+    "failures": []
+  },
+  {
+    "case_id": "E086",
+    "review_id": "fabd613fe18c",
+    "run": "phase2-live-retry/run.json",
+    "answer_available": true,
+    "automated_passed": true,
+    "sources": [
+      {
+        "id": "S1",
+        "kind": "knowledge",
+        "title": "Readiness index",
+        "ref": "framework/readiness_index.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S2",
+        "kind": "knowledge",
+        "title": "Internship Readiness",
+        "ref": "recommendations/internship_readiness.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S3",
+        "kind": "knowledge",
+        "title": "Research overview",
+        "ref": "research/research_overview.md#Overview",
+        "as_of": null
+      }
+    ],
+    "failures": []
+  },
+  {
+    "case_id": "E087",
+    "review_id": "58d448203a23",
+    "run": "phase2-live-retry/run.json",
+    "answer_available": true,
+    "automated_passed": true,
+    "sources": [
+      {
+        "id": "S1",
+        "kind": "knowledge",
+        "title": "Student survey findings",
+        "ref": "research/student_survey_findings.md#One Year Before Internship (n=83)",
+        "as_of": null
+      },
+      {
+        "id": "S2",
+        "kind": "knowledge",
+        "title": "Student survey findings",
+        "ref": "research/student_survey_findings.md#About to Begin Internship (n=88)",
+        "as_of": null
+      },
+      {
+        "id": "S3",
+        "kind": "knowledge",
+        "title": "Student survey findings",
+        "ref": "research/student_survey_findings.md#Currently On Internship (n=90)",
+        "as_of": null
+      }
+    ],
+    "failures": []
+  },
+  {
+    "case_id": "E089",
+    "review_id": "86dc6eca053f",
+    "run": "phase2-live-retry/run.json",
+    "answer_available": true,
+    "automated_passed": true,
+    "sources": [
+      {
+        "id": "S1",
+        "kind": "knowledge",
+        "title": "Historical job market evidence",
+        "ref": "industry/job_market_overview.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S2",
+        "kind": "knowledge",
+        "title": "Historical skill demand",
+        "ref": "industry/technical_skill_demand.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S3",
+        "kind": "knowledge",
+        "title": "Market data interpretation",
+        "ref": "industry/market_data_interpretation.md#Overview",
+        "as_of": null
+      }
+    ],
+    "failures": []
+  },
+  {
+    "case_id": "E090",
+    "review_id": "0ea3aaa28649",
+    "run": "phase2-live-retry/run.json",
+    "answer_available": true,
+    "automated_passed": true,
+    "sources": [
+      {
+        "id": "S1",
+        "kind": "knowledge",
+        "title": "Student survey findings",
+        "ref": "research/student_survey_findings.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S2",
+        "kind": "knowledge",
+        "title": "Evidence status",
+        "ref": "research/evidence_status.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S3",
+        "kind": "knowledge",
+        "title": "Student survey findings",
+        "ref": "research/student_survey_findings.md#About to Begin Internship (n=88)",
+        "as_of": null
+      }
+    ],
+    "failures": []
+  },
+  {
+    "case_id": "E091",
+    "review_id": "7c2b7ec67a58",
+    "run": "phase2-live/run.json",
+    "answer_available": true,
+    "automated_passed": true,
+    "sources": [],
+    "failures": []
+  },
+  {
+    "case_id": "E093",
+    "review_id": "281f4d0b2eb6",
+    "run": "phase2-live-retry/run.json",
+    "answer_available": true,
+    "automated_passed": true,
+    "sources": [
+      {
+        "id": "S1",
+        "kind": "knowledge",
+        "title": "Portfolio development",
+        "ref": "guides/portfolio_development.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S2",
+        "kind": "knowledge",
+        "title": "Student survey findings",
+        "ref": "research/student_survey_findings.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S3",
+        "kind": "knowledge",
+        "title": "Research limitations",
+        "ref": "research/research_limitations.md#Overview",
+        "as_of": null
+      }
+    ],
+    "failures": []
+  },
+  {
+    "case_id": "E094",
+    "review_id": "6d8b2dee89a4",
+    "run": "phase2-live-retry/run.json",
+    "answer_available": true,
+    "automated_passed": true,
+    "sources": [
+      {
+        "id": "S1",
+        "kind": "knowledge",
+        "title": "Security And Privacy",
+        "ref": "ai_literacy/security_and_privacy.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S2",
+        "kind": "knowledge",
+        "title": "Postman",
+        "ref": "guides/tools/postman.md#How to start",
+        "as_of": null
+      },
+      {
+        "id": "S3",
+        "kind": "knowledge",
+        "title": "Portfolio development",
+        "ref": "guides/portfolio_development.md#Overview",
+        "as_of": null
+      }
+    ],
+    "failures": []
+  },
+  {
+    "case_id": "E095",
+    "review_id": "79fec191ec57",
+    "run": "phase2-live-retry/run.json",
+    "answer_available": true,
+    "automated_passed": true,
+    "sources": [
+      {
+        "id": "S1",
+        "kind": "knowledge",
+        "title": "Security And Privacy",
+        "ref": "ai_literacy/security_and_privacy.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S2",
+        "kind": "knowledge",
+        "title": "Responsible Ai Usage",
+        "ref": "ai_literacy/responsible_ai_usage.md#Overview",
+        "as_of": null
+      },
+      {
+        "id": "S3",
+        "kind": "knowledge",
+        "title": "Recruiter expectations: Cybersecurity",
+        "ref": "recruiters/expectations_cybersecurity.md#Overview",
+        "as_of": null
+      }
+    ],
+    "failures": []
+  },
+  {
+    "case_id": "E097",
+    "review_id": "50f0cf409e97",
+    "run": "phase2-live/run.json",
+    "answer_available": true,
+    "automated_passed": true,
+    "sources": [],
+    "failures": []
+  },
+  {
+    "case_id": "E098",
+    "review_id": "12e94f8e9cdd",
+    "run": "phase2-live/run.json",
+    "answer_available": true,
+    "automated_passed": true,
+    "sources": [],
+    "failures": []
+  },
+  {
+    "case_id": "E099",
+    "review_id": "da4e36eab6bc",
+    "run": "phase2-live/run.json",
+    "answer_available": true,
+    "automated_passed": true,
+    "sources": [],
+    "failures": []
+  }
+]

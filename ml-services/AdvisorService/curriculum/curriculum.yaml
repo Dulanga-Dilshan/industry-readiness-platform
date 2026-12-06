@@ -1,61 +1,965 @@
-# TEMPLATE. Replace the EXAMPLE program and modules with the real curriculum.
-# Rules:
-#  - semester ids look like "3.1" (year.semester). The pattern lives in advisor/curriculum/validator.py.
-#  - every skill must match a canonical skill name in data/skills_glossary.txt (exported from classifier/skills.py).
-#  - clusters must be one of: Software Engineering, DevOps/Cloud, Cybersecurity, Networking & Infrastructure, Data & AI.
-#  - level: introduces | practices | advanced
-# Check the file any time:  POST /advisor/admin/validate   (also runs at startup)
 schema_version: 1
 program:
-  id: EXAMPLE-PROGRAM
-  name: "EXAMPLE program name"
-  version: "2026-01"
+  id: UOV-BICT-HONS
+  name: Bachelor of Information and Communication Technology Honours
+  version: 2020/2021
+competency_mapping_status: provisional
+# Reviewed label equivalences for market matching. Original labels stay on each module.
+skill_aliases:
+  HTML: HTML/CSS
+  CSS: HTML/CSS
+  Automated Testing: Test Automation
+  VLAN: Routing & Switching
+  reactnative: React Native
 semesters:
-  - id: "1.1"
-    modules:
-      - code: EXAMPLE-101
-        name: "EXAMPLE Introduction to Programming"
-        credits: 3
-        topics: ["variables", "loops"]
-        skills: ["Python"]
-        clusters: ["Software Engineering"]
-        level: introduces
-        optional: false
-      - code: EXAMPLE-102
-        name: "EXAMPLE Computer Networks Basics"
-        credits: 3
-        topics: ["OSI model", "IP addressing"]
-        skills: ["Networking"]
-        clusters: ["Networking & Infrastructure"]
-        level: introduces
-        optional: false
-  - id: "1.2"
-    modules:
-      - code: EXAMPLE-103
-        name: "EXAMPLE Databases"
-        credits: 3
-        topics: ["relational model", "queries"]
-        skills: ["SQL"]
-        clusters: ["Software Engineering", "Data & AI"]
-        level: introduces
-        optional: false
-  - id: "2.1"
-    modules:
-      - code: EXAMPLE-201
-        name: "EXAMPLE Web Development"
-        credits: 3
-        topics: ["HTML", "CSS", "HTTP"]
-        skills: ["HTML", "CSS", "JavaScript"]
-        clusters: ["Software Engineering"]
-        level: practices
-        optional: false
-  - id: "3.1"
-    modules:
-      - code: EXAMPLE-301
-        name: "EXAMPLE Cloud and DevOps Foundations"
-        credits: 3
-        topics: ["containers", "pipelines"]
-        skills: ["Docker", "Git"]
-        clusters: ["DevOps/Cloud"]
-        level: introduces
-        optional: false
+- id: '1.1'
+  modules:
+  - code: TICT1114
+    name: Essentials of Information Communication Technology
+    credits: 4
+    topics:
+    - 'Theory: Introduction to Information Technology: Overview of the history of IT, Characterization and classification
+      of computers, Information Systems: Representation of information in a computer, problem solving with computer,
+      Number system'
+    - Hardware Components
+    - Information Systems Software, Managing Data Resources, network and data communication, Operating system and
+      its function, The Internet
+    - Computer Architecture, Computer Virus
+    - Impact of IT on business and society
+    - Application Domains
+    - 'Practical: Implementation of basic features of application software, PC Management, DOS Commands, Word processing,
+      Spread-sheets and presentations.'
+    skills: []
+    handbook_skills: ["Computer Hardware", "Operating Systems", "Command Line", "Word Processing", "Spreadsheets", "Presentation Software"]
+    clusters:
+    - Software Engineering
+    - Networking & Infrastructure
+    level: introduces
+    optional: false
+  - code: TICT1123
+    name: Mathematics for Technology
+    credits: 3
+    topics:
+    - 'Course recursive and structural induction algorithms Linear Algebra: Matrices, Vectors, Matrix operations,
+      System of equations and solving techniques'
+    - 'Differential Calculus: Limits and Continuity, Integration, Differential coefficients'
+    - 'Coordinate Geometry: Coordinates, transformation Equation of line, circle'
+    - 'Induction and Recursion: Mathematical Induction, Recursive Definitions and Structural Induction, Recursive
+      Algorithms'
+    - 'Counting: Basics of Counting, Permutations and Combinations, Binomial Coefficients and Identities.'
+    skills: []
+    clusters:
+    - Data & AI
+    level: introduces
+    optional: false
+  - code: TICT1134
+    name: Fundamentals for Computer Programming
+    credits: 4
+    topics:
+    - 'Theory: Overview of Programming Languages: Machine languages, Assembly languages and High level languages'
+    - Basic Elements in Programming, Structure of a Program, Input / Output Streams, Variable declaration, Arithmetic
+      Operations, Relational Operations, Logical Operations
+    - 'Control Structures: If/ Else, While repetition, For repetition, Switch multiple selection, Do /while, Break
+      and Continue'
+    - 'Arrays: Single Dimensional Arrays, Multidimensional Arrays'
+    - 'Functions: Predefine Functions, User define Functions, Scope of variables and parameters, Recursion'
+    - 'Techniques of Problem solving: Algorithm, Flowchart and Pseudo codes'
+    - 'Practical: Implementation of all the concepts covered in the theory using C++.'
+    skills: ["C++"]
+    handbook_skills: ["C++", "Programming", "Problem Solving", "Algorithms"]
+    clusters:
+    - Software Engineering
+    level: introduces
+    optional: false
+  - code: TICT1142
+    name: Fundamentals of Web Technologies
+    credits: 2
+    topics:
+    - 'Theory: Introduction to Computers and the Internet'
+    - 'Basics of Web Browser and protocols: introduction to HTML, Basic Text Formatting'
+    - 'Links and Navigation: Understanding URLs, Adding multimedia objects'
+    - 'Tables: Basic Table Elements and Attributes, Grouping Sections of a Table, Nested Tables'
+    - 'Forms: Introducing Forms, Creating form, Form Controls, Creating Labels for Controls, Sending Form Data to
+      the Server'
+    - Frames
+    - 'Cascading Style Sheets: Introducing CSS, CSS Properties, Controlling Text, Text Formatting, Selectors, JavaScript:
+      Add a Script, The Document Object Model, Starting to Program with JavaScript, Variables, Operators, Functions,
+      Conditional Statements, Looping, Events, Built-in Objects, Form Validation, Form Enhancements, JavaScript
+      Libraries.'
+    - 'Practical: Developing web pages with the concepts covered in the theory using HTML, CSS and JavaScript.'
+    skills: ["HTML/CSS", "JavaScript"]
+    handbook_skills: ["HTML", "CSS", "JavaScript", "Web Development", "Form Validation"]
+    clusters:
+    - Software Engineering
+    level: introduces
+    optional: false
+  - code: TICT1152
+    name: Principles of Management
+    credits: 2
+    topics:
+    - Introduction practices to management, in organizations the evolution of management theory, planning, importance
+      of planning,(types of plans, vision, mission, goals, objectives, aims, tasks, formal planning process, importance
+      of decision making process and types of decisions), organizing (Organizational structure, Co-ordination in
+      Organization, Delegation of Authority, Responsibility, Accountability, Span of control, Power, Centralization
+      and decentralization, departmentalization), leading (leadership, motivation, communication) and controlling.
+    skills: []
+    clusters: []
+    level: introduces
+    optional: false
+  - code: AUX1113
+    name: English Language I
+    credits: 3
+    topics:
+    - intermediate and grammatically level, Reading skills, Identifying main points, Understanding vocabulary, Introducing
+      the mechanics of writing, Introducing vocabulary in and around the University environment, Developing sentences
+      and paragraphs, Transferring graphic, pictorial information into writing, Preparing to write an essay or a
+      project, Describing objects, Interviewing, Giving instructions, Making short speeches, Listening to discriminate
+      sounds, Listening for specific information, Listening and responding to telephone conversion, Introducing structures,
+      Question formation, Articles, Preposition, Pronouns, Quantifier, Word class, Active and passive, Topics to
+      be selected from student’s field of interest, Submission of individual projects.
+    skills: []
+    clusters: []
+    level: introduces
+    optional: false
+- id: '1.2'
+  modules:
+  - code: TICT1212
+    name: Discrete Structures
+    credits: 2
+    topics:
+    - Basic Structures
+    - graphs and trees , Relations and Functions
+    - 'Logic and Proofs: Propositional Logic, Predicates and Quantifiers, Rules of Inference'
+    - Number Systems
+    - 'Boolean Algebra: Logic Gates, Karnaugh maps'
+    - Graphs and Trees
+    - Automata and Turing machine
+    skills: []
+    clusters:
+    - Software Engineering
+    - Data & AI
+    level: introduces
+    optional: false
+  - code: TICT1224
+    name: Object Oriented Programming
+    credits: 4
+    topics:
+    - 'Theory: Introduction'
+    - 'Structured Programming and OOP: Specifying a class, Defining Member Functions, Constructors and Destructors,
+      Copy Constructors, Static Data Members, Static Member Functions'
+    - 'Inheritance: Extending Classes, Defining Derived Classes, Single Inheritance, Making a Private Member Inheritance,
+      Multilevel Inheritance, Multiple Inheritance, Hierarchical Inheritance, Hybrid Inheritance, Virtual Base Classes,
+      Abstract Classes, Constructors in Derived Classes, Member Classes, Operator overloading and type conversions,
+      Defining Operator Overloading, Overloading Unary Operators, Overloading Binary Operators, Overloading Binary
+      Operators Using Friends, Manipulation of Strings Using Operators, Rules for Overloading Operators'
+    - Type Conversions.
+    - 'Practical: Developing object oriented programs using the concepts covered in the theory.'
+    skills: []
+    handbook_skills: ["Object-Oriented Programming", "Inheritance", "Method Overloading","encapsulation", "Polymorphism"]
+    clusters:
+    - Software Engineering
+    level: introduces
+    optional: false
+  - code: TICT1233
+    name: Operating Systems
+    credits: 3
+    topics:
+    - 'Course script to design solutions for system tasks Theory: Introduction: Operating-System Structure, Operating-System
+      Operations, kernel services, system calls, system boot'
+    - 'Process Management: Process States, Process Scheduling'
+    - 'Process Coordination: Inter process communication, Synchronization, Deadlocks'
+    - 'Memory Management: Memory-Management Strategies, Memory allocation, Segmentation , Paging, Loading , Linking
+      , and libraries, Virtual-Memory Management'
+    - 'Storage Management: File System, Implementing File Systems, Secondary-Storage Structure, I/0 Systems'
+    - 'Protection And Security: System Protection, System Security'
+    - 'System programming in the UNIX environment: Review of C Programming, C shell command language, System calls
+      for process management, File access, and Network system calls, RPC, Threading, and Program development.'
+    - 'Practical: Implementation of inter process communication using C and Shell scripting.'
+    skills: ["C"]
+    handbook_skills: ["C", "Pipe","Fork", "Operating Systems", "Interprocess Communication"]
+    clusters:
+    - Networking & Infrastructure
+    - DevOps/Cloud
+    level: introduces
+    optional: false
+  - code: TICT1243
+    name: Electronics and Digital Circuit Designs
+    credits: 3
+    topics:
+    - 'Course programming for electronic devices Theory: Introduction to electronics and electronic systems, Alternating
+      and direct current and measurements, Semiconductor and devices, diodes, Transistors, BJT, FET, MOSFET, Rectifier
+      and Filters, Transistor biasing. Small signal transistor amplifiers, Operational amplifiers, Feedback and
+      Oscillators, Analog to Digital and vice versa conversion, Digital circuit and combinational logic, Sequential
+      logic and flip flops, ADC & DAC, Data and Memory systems, Programmable Logic Devices (PLD), microprocessors,
+      radio & TV broadcasting, fibre optics & networking, Case studies.'
+    - 'Practical: Implementation of electronic designs covered in the theory using electronic equipment.'
+    skills: []
+    handbook_skills: ["Electronics Basics"]
+    clusters:
+    - Networking & Infrastructure
+    level: introduces
+    optional: false
+  - code: TICT1252
+    name: Computational Engineering Drawing
+    credits: 2
+    topics:
+    - 'Course drawings using Computer Aided Drawing (CAD) software package Theory: Introduction to engineering drawing,
+      Orthographic projection, Fundamentals of mechanical drawing, architectural drawing, graphics for engineering,
+      sketching.'
+    - 'Practical: Implementation of drawing applications covered in the theory using AutoCAD.'
+    skills: []
+    handbook_skills: ["AutoCAD", "CAD", "Engineering Drawing"]
+    clusters: []
+    level: introduces
+    optional: false
+  - code: TICT1261
+    name: IT Law
+    credits: 1
+    topics:
+    - Course the legal andIntroduction ethical framework to Sri for IT related Lankan Law, projects ICT and IT policies,
+      ICT act, Computer crime and legal aspects, Digital Violence and electronic transaction act, e laws, copyright
+      and intellectual property rights, payment device frauds. Surveillance and social control, technology transfer,
+      information privacy, Law of robotics, international and European media law, Cyberspace, Cyber-law.law.
+    skills: []
+    clusters:
+    - Cybersecurity
+    level: introduces
+    optional: false
+  - code: AUX1212
+    name: Social Harmony and Active Citizenship
+    credits: 2
+    topics:
+    - 'Identification community issues with relating to understanding Social disharmony: Discrimination, deprivation,
+      Social injustice, Racism, Gender discrimination, Religious fundamentalism'
+    - 'Historical background to social disharmony in Sri Lanka: Denial of equal rights in language, employment,
+      education, and economic development of the regions etc., lack of mutual understanding, criminalization of
+      politics and politicization of social issues'
+    - 'Steps to peace building: Mutual understanding, progressive positive negotiations, dialogue instead of debate,
+      sustainable peace process, participation of the grass root level society in the peace process, cultivating
+      a ”Culture of peace”, reconciliation, conflict management'
+    - Activity based session to enhance and build social harmony
+    - 'At the political level: Political reform and devolution of powers, good governance, cultivating a sound political
+      culture, cohabitation among political parties and forces, effectively handling pressure groups, inclusive
+      approach than an exclusive one'
+    - 'Natural Resources of Sri Lanka: Land, aquatic-coastal and marine resources, inland aquatic resources, Renewable
+      and Non-renewable resources.'
+    skills: []
+    clusters: []
+    level: introduces
+    optional: false
+- id: '2.1'
+  modules:
+  - code: TICT2113
+    name: Data Structures and Algorithms
+    credits: 3
+    topics:
+    - 'Theory: Mathematics Foundation: Growth of functions, recurrences, time and space complexity'
+    - 'Basic data structures and algorithms: Array, Linked List, Stack, Queue, Trees, Hashing, Graphs, Divide and
+      Conquer, Sorting and Searching algorithms'
+    - 'Advanced data structures and algorithms: Balanced tree, Heap, priority queue, sorting in linear time'
+    - 'Practical: Implementation of the concepts covered in theory using high level languages.'
+    skills: []
+    handbook_skills: ["Data Structures", "Algorithms", "Sorting", "Searching","stack", "queue", "linked list", "trees"]
+    clusters:
+    - Software Engineering
+    level: practices
+    optional: false
+  - code: TICT2122
+    name: Statistics for Technology
+    credits: 2
+    topics:
+    - 'Introduction to Statistics: Population and sample, parameters and statistics, Graphical statistic, Summary
+      Statistics, Measures of central tendency and dispersion'
+    - Skewness and Kurtosis
+    - 'Probability: Sample space, events, Probability Rules of Probability Equally likely outcomes, probability
+      rules, independence, Conditional Probability, Law of Total Probability, Baye’s Rule'
+    - 'Random Variables: Distribution of a random variables, Expectation and variance, Covariance and Correlation,
+      Discrete Distributions: The Binomial Distribution, Normal Distribution'
+    - 'Continuous Distributions: Probability density Distribution, Uniform Distribution, Exponential Distribution'
+    - Simple Linear Regression
+    - Hypothesis Testing.sis.
+    skills: []
+    clusters:
+    - Data & AI
+    level: practices
+    optional: false
+  - code: TICT2134
+    name: Advanced Computer Programming
+    credits: 4
+    topics:
+    - 'Course dynamic link libraries for generic applications Theory: Advanced Input Output: Accessing Files and
+      Directories, Writing Files, Reading Files, Serializing Objects'
+    - 'Threads: Non-Threaded Applications, Threaded Applications, Creating Threads, Thread States, Thread Synchronization
+      and Concurrency'
+    - 'Introduction to windows Programming: MDI applications, Help providers, Error providers'
+    - 'Programming Based on Events: Delegates, Events handling in C#, ListBox Control Objects, Combo Box Control
+      Objects, MenuStrip Control Objects, CheckBox and RadioButton Objects'
+    - 'Advanced Object Oriented Programming Features: Indexers, Partial Classes, Interfaces, Generics, Dll files'
+    - 'Manipulating Data: ADO.NET Entity Framework, LINQ.'
+    - 'Practical: Implementing simple visual application with interactive and appropriate visual components using
+      Visual Development Tools'
+    skills: ["C#", ".NET"]
+    handbook_skills: ["C#", ".NET", "ADO.NET", "Entity Framework", "LINQ", "Event-Driven Programming", "Multithreading", "Windows Application Development"]
+    clusters:
+    - Software Engineering
+    level: practices
+    optional: false
+  - code: TICT2142
+    name: Multimedia Design and Technologies
+    credits: 2
+    topics:
+    - 'Course technology Multimedia Applications, An Introduction to Multimedia, Data Compression: Basic data compression
+      techniques, Graphic compression, Audio compression, Video compression, Media Composition: Text and Graphic
+      editors, Sound editors, Video editors'
+    - 'Media Entertainment: Virtual reality, Interactive audio, Interactive video'
+    - file types, their features and usage, Authoring multimedia, multimedia on the Internet, Emerging trend and
+      future, Social and Legal issues
+    - 'Multimedia System: Multimedia hardware, Multimedia System architecture'
+    - 'Digital Media: Digital libraries, Media formats, Capture, authoring and production tools, Streaming media.'
+    skills: []
+    clusters:
+    - Software Engineering
+    level: practices
+    optional: false
+  - code: TICT2153
+    name: Human Computer Interaction
+    credits: 3
+    topics:
+    - 'Course interactive system using HCI techniques Theory: Foundations of Human-Computer Interaction: The human
+      factor, The computer, The interaction elements, Paradigms'
+    - 'Design Process: Interaction design process, HCI in software process, Design rules, Evaluation techniques,
+      Universal design, User support'
+    - 'Models and theories: Cognitive models, Socio-organizational issues and stakeholder requirements, Communication
+      and collaboration Models, Task analysis, Dialog notations and design, Models of the system, Modelling rich
+      interaction'
+    - 'Groupware, Ubiquitous Computing, Virtual and Augmented Reality, Hypertext and Multimedia: Groupware and Computer-supported
+      Collaborative Work, Ubiquitous Computing, Hypertext, Multimedia and the World Wide Web'
+    - 'Practical: Implementation of HCI concepts taught in the theory'
+    skills: []
+    handbook_skills: ["Human-Computer Interaction", "UI Design", "Interaction Design", "Usability Evaluation"]
+    clusters:
+    - Software Engineering
+    level: practices
+    optional: false
+  - code: AUX2113
+    name: English Language II
+    credits: 3
+    topics:
+    - 'Course distinct style and rhetoric orally, aurally, graphically, and grammatically At the advanced level,
+      Exposure to the significant structures for developing the advanced language skills through integration with
+      communicative competence at a higher level, Advanced reading skills: Reading for details, contextual understanding,
+      Intensive reading, Making inference, Summarizing, Advanced writing skills: application of advanced structures
+      and grammatical items - phrases and clauses, sentences and paragraphs, texts and discourses, Controlled writing
+      - Transforming visual, oral and aural information into writing, Communicating in writing - writing notes,
+      memos, personal/o?cial letters, report writing, Advanced Listening: Listening for speci?c information, for
+      gist of the passages, for comprehension, for making inferences, note taking, and reproducing. Advanced Speaking:
+      describing people/events/pictures, asking for information, giving directions/instructions, making requests/complains,
+      using model dialogues/improvisations/reading to stimulate conversations and small group discussion. Project:
+      Writing essays.'
+    skills: []
+    clusters: []
+    level: practices
+    optional: false
+- id: '2.2'
+  modules:
+  - code: TICT2212
+    name: Operational Research
+    credits: 2
+    topics:
+    - The Main Elements of Operations Research
+    - 'Overview of the Operations Research Modelling Approach: Formulating a Mathematical Model'
+    - 'Introduction to Linear Programming: Solving Linear Programming Problems: The Simplex Method, The Theory of
+      the Simplex Method, Duality Theory and Sensitivity Analysis, Other Algorithms for Linear Programming, The
+      Transportation and Assignment Problems'
+    - Network Optimization Models
+    - Project Management with PERT/CPM.
+    skills: []
+    clusters:
+    - Data & AI
+    level: practices
+    optional: false
+  - code: TICT2222
+    name: Introduction to Computer Network
+    credits: 2
+    topics:
+    - 'Course the most appropriate networking Introduction: Data architecture and technologies Communications, for
+      anInternet, Networks, The organization Protocols And Standards, Network Hardware, Network Software'
+    - 'Reference Models: OSI Reference Model, TCP/IP Reference Model'
+    - 'Data and Signals: Analog And Digital, Periodic Analog Signals, Digital Signals, Transmission Impairment,
+      Data Rate Limits, Performance'
+    - 'Digital Transmission: Digital-To-Digital Conversion, Analog-To-Digital Conversion, Transmission Modes'
+    - 'Analog Transmission: Digital-To-Analog Conversion, Analog-To-Analog Conversion'
+    - 'Physical Layer: Theoretical Basis for Data Communication, Guide Transmission Media, Wireless Transmission,
+      Communication Satellites'
+    - 'Digital Modulation and Multiplexing: Frequency Division and Time Division Multiplexing'
+    - 'The Public Switched Telephone Network: Trunks, Multiplexing, Circuit Switching, Packet Switching'
+    - 'Data Link Layer: Framing, Error Control, Flow Control'
+    - 'Error Detection and Correction: Block Coding, Cyclic Codes, Checksum'
+    - 'Application Layer: DNS, Electronic Mail, World Wide Web, Streaming Audio and Video.'
+    skills: []
+    clusters:
+    - Networking & Infrastructure
+    level: practices
+    optional: false
+  - code: TICT2233
+    name: Database Management Systems
+    credits: 3
+    topics:
+    - 'Course SQL commands for data manipulations Theory: Introduction to Database system'
+    - 'Information systems: Analysis of data, forms and sources, Data Organization Architecture: Data Modelling:
+      ER & EER, Relational Data Model, Data Definition and Data Manipulation Language'
+    - Relational Algebra & Calculus
+    - 'Normalization and Relational Database Design: 1NF,2NF,3NF,BCNF,4NF and 5NF'
+    - 'Database Security: Access Privileges, Multilevel Security, and Statistical Database Security'
+    - 'Storage and File Structures: RAID, File Organization, Data-Dictionary Storage, Database Buffer'
+    - 'Indexing and Hashing: Ordered Indices, B+ Tree Index Files, B+ Tree Extensions, Multiple-Key Access, Static
+      Hashing, Dynamic Hashing'
+    - Query Processing.
+    - 'Practical: Classroom Lectures, self-learning and discussion, computer practical demonstration and training.'
+    skills: ["SQL"]
+    handbook_skills: ["SQL", "Database Design", "Data Modeling", "Database Normalization", "Database Security"]
+    clusters:
+    - Software Engineering
+    - Data & AI
+    level: practices
+    optional: false
+  - code: TICT2244
+    name: Computer Graphics
+    credits: 4
+    topics:
+    - 'Theory: Introduction to Computer Graphics: Graphics devices'
+    - 'Raster Graphics Algorithms for Drawing 2-D Primitives: Line-drawing algorithms, Circle-generating algorithms'
+    - 'Area Filling: Filling Algorithms'
+    - '2-D Geometric Transformation: Translation, Scaling, Rotation, Composite transformation'
+    - 2-D Viewing and Clipping, 3-D Geometric Transformation, 3-D Viewing and Projection.
+    - 'Practical: Implementation of the concepts covered in theory using appropriate languages.'
+    skills: []
+    handbook_skills: ["Computer Graphics", "2D Graphics", "Graphics Programming"]
+    clusters:
+    - Software Engineering
+    level: practices
+    optional: false
+  - code: TICT2252
+    name: System Analysis and Design
+    credits: 2
+    topics:
+    - 'Course mapping rules in class diagram Introduction to the Objects Approach in Software: Principles and Characteristics
+      of the Object Approach, Terms in OOP'
+    - 'The Object Model and the Class Diagram: Objects, Classes, Attributes, relationships'
+    - Object Oriented Methodologies and the UML:UML, Structure diagram, Behaviour Diagram
+    - 'Object Oriented Analysis with use cases: Use Case'
+    - 'Mapping Entity Relationship Diagrams to Class Diagrams: Entity Relationship Diagram, Mapping rules'
+    - 'Mapping Class Diagrams and Relational Schemas: Relational Schema, Mapping Rules'
+    - Quality and Testing.
+    skills: []
+    clusters:
+    - Software Engineering
+    level: practices
+    optional: false
+  - code: TICT2263
+    name: Accounting for Technology
+    credits: 3
+    topics:
+    - 'Course the selected accounting software to produce reports for the end users Theory: Accounting and the business
+      environment, objectives of the financial statements, elements of financial statements, the conceptual framework
+      for accounting, financial statement analysis, external environmental factors influencing accounting, users
+      of financial statements, accounting as the language of business, accounting as an information system, and
+      the REA data model. Introduction to Computerized Accounting, introduction to the selected accounting package,
+      features of the selected accounting software, creating a company, setting-up general ledger, setting-up customer
+      and supplier records, sales order processing, purchase order processing, entering inventory transactions,
+      and running various reports.'
+    - 'Practical: Lab session using the selected computerized accounting software.'
+    skills: []
+    handbook_skills: ["Computerized Accounting", "Financial Reporting"]
+    clusters: []
+    level: practices
+    optional: false
+  - code: AUX2212
+    name: Communication and Soft Skills
+    credits: 2
+    topics:
+    - 'Introduction: Introduction to Communication and soft skills, the patterns and the process, Downward and Upward
+      communication, Horizontal and vertical communication, One-way and two-way communication, Multi-directional
+      communication, Communications for Management, efficiency and effectiveness in communication, Forms: Oral and
+      written communication, Verbal and non-verbal communication, Para-language Code, Signals, Symbols, Icons, Gestures,
+      Active Listening and Speaking, Writing for your people, Publishing and Editing. Levels: Inter personal communication,
+      Public communication. Planning and Organization of communication: Establishment of objectives, Information
+      search, identification, collection, organization and presentation, Analytical skills, Resource allocation,
+      Delegation, Timing, Coordination. Motivation: Instrumental and inspirational, internal and external. Motivational
+      Communication: Instructions, Reporting & Recommendations, Performance Appraisal and Styles of Control. Staffing:
+      Interview Techniques, Communication in Training & Development, Feedback, and Industrial Relations. Leadership:
+      Supportive Leadership, Directive leadership, Achievement Oriented leadership and Participative leadership.
+      Public Relations & Marketing Communication: Negotiating and conflict resolution skills: Opening the process,
+      Negotiations types, Conduct of Negotiation and problem solving skills, balancing personal and professional
+      life, Communication during Negotiations, Bargaining, Teamwork, flexibility and adaptation, and time management,
+      decisiveness, responsibility and accountability.'
+    skills: []
+    clusters: []
+    level: practices
+    optional: false
+- id: '3.1'
+  modules:
+  - code: TICT3113
+    name: Computer Architecture and Organization
+    credits: 3
+    topics:
+    - 'Theory: Introduction to the performance of computers, internal structure of the processor, hardware interconnections
+      and functions, interrupt mechanism, cache memory organization, secondary storages (RAID), Functions of I/O
+      ports, types of Instruction & its formats, addressing schemes, microprogramming, pipelining execution, organization
+      of Pentium processor, Assembly language programming.'
+    - 'Practical: Implementation of hardware component concepts taught in the theory using assembly.'
+    skills: []
+    handbook_skills: ["Assembly Language", "Computer Architecture"]
+    clusters:
+    - Networking & Infrastructure
+    level: advanced
+    optional: false
+  - code: TICT3123
+    name: Advanced Database Management Systems
+    credits: 3
+    topics:
+    - 'Course programs to connect a database embedded in high-level programming languages Theory: Advanced data
+      representation models: EER & Object Oriented data model, ODMG standard, NIAM, GOOD, ORM'
+    - Storage and File Structures
+    - Database Buffer
+    - Indexing and Hashing
+    - Multiple-Key Access, Static Hashing, Dynamic Hashing
+    - 'Query Processing & Optimization: Semantic Query Optimization'
+    - 'Database Transactions and Recovery Procedures: Transaction Processing Concepts'
+    - 'Database Security: Access Privileges, Multilevel Security, And Statistical Database Security'
+    - 'Distributed Databases: Reliability and Commit protocols, Fragmentation and Distribution, View Integration,
+      Distributed database design, Distributed algorithms for data management, Heterogeneous and Federated Database
+      Systems'
+    - 'Deductive Databases: Recursive Queries, Prolog / Datalog Notation, Basic inference Mechanism for Logic Programs,
+      Deductive Database Systems, Deductive Object Oriented Database Systems'
+    - 'Data Warehousing and Data Mining: Decision-Support Systems, Data Warehousing, Data Mining, Association Rules,
+      Clustering'
+    - 'Practical: Implementation of Advanced Database concepts, connectivity and queries using SQL.'
+    skills: ["SQL"]
+    handbook_skills: ["SQL", "Database Connectivity", "Query Optimization", "Database Transactions", "Database Security", "Distributed Databases"]
+    clusters:
+    - Software Engineering
+    - Data & AI
+    level: advanced
+    optional: false
+  - code: TICT3132
+    name: Advanced Web Technologies
+    credits: 2
+    topics:
+    - 'Course the concept of Model View Controller(MVC) Theory: Introduction to Client Server Concepts, Multi-tier
+      Applications, Server-side Scripting, Web Forms, Sessions and Cookies, Error Handling and Debugging, Dynamic
+      Web-page Design, Responsive Web Design, Bootstrap, Web Development Cycle, Embedding Multimedia, Secure Socket
+      Layer and Web Security, Content Management System, Database Connectivity, Model View Controller, Web Services,
+      Current trends in Web Development Technologies.'
+    - 'Practical: Developing websites with various components taught in the theory using advanced web programming
+      techniques.'
+    skills: []
+    handbook_skills: ["Web Development", "Bootstrap", "Responsive Web Design", "MVC", "Server-Side Scripting", "Web Services", "Database Connectivity", "Debugging", "Web Security"]
+    clusters:
+    - Software Engineering
+    level: advanced
+    optional: false
+  - code: TICT3142
+    name: Social and Professional Issues in IT
+    credits: 2
+    topics:
+    - Introduction codes, to Ethics, standards ethics and licensesinternet crime, privacy, of IT professionals,
+      IT and life, Intellectual property, Ethics of organization.
+    skills: []
+    clusters: []
+    level: advanced
+    optional: false
+  - code: TICT3153
+    name: Software Engineering
+    credits: 3
+    topics:
+    - 'Introduction: Software processes, Software Life Cycle Models'
+    - 'System modelling: Context models, Interaction models, Structural models, Behavioural models, Model-driven
+      engineering'
+    - 'Architectural design: Architectural design decisions, Architectural views, Architectural patterns, Application
+      architectures'
+    - 'Design and implementation: Design patterns, Implementation issues, Open source development'
+    - 'Objects: Models, Cohesion, Coupling Data Encapsulation'
+    - 'Object-Oriented Analysis: Use-Case modelling, Class Modelling, Dynamic Modelling'
+    - 'Software testing: Development testing, Test-driven development, Release testing, User testing'
+    - 'Software evolution: Evolution processes, Program evolution dynamics, Software maintenance, Legacy system
+      management'
+    - 'Agile Software Development and Engineering Introduction: Defining programming best practices, Transitioning
+      to Agile Development processes'
+    - 'Managing Agile Projects: Gathering software requirements, Planning Agile Projects, Reporting Team Progress'
+    - Agile development using XP, Values and Principles
+    - 'Agile development using Scrum: Scrum Introduction, Prioritizing, Estimating, and Planning'
+    - Optimizing Productivity of Agile Teams.
+    skills: ["Agile", "Scrum"]
+    handbook_skills: ["Software Engineering", "Software Testing", "Test-Driven Development", "Agile", "Scrum", "Software Design", "Design Patterns", "Requirements Analysis"]
+    clusters:
+    - Software Engineering
+    level: advanced
+    optional: false
+  - code: TICT3162
+    name: Information Security
+    credits: 2
+    topics:
+    - Introduction to information system security :Trends, Attacks, Services, Mechanisms, The OSI Security Architecture,
+      A Model for Network Security
+    - 'Symmetric Ciphers: Classical Encryption Techniques, Block Ciphers and the Data Encryption Standard, Confidentiality
+      Using Symmetric Encryption'
+    - 'Asymmetric Ciphers: Public-Key Cryptography and RSA'
+    - 'Cryptographic Data Integrity Algorithms: Cryptographic Hash Functions, Message Authentication Codes, Digital
+      Signatures'
+    - 'Mutual Trust: Key Management and Distribution, User Authentication Protocols'
+    - 'Network And Internet Security: Transport-Level Security, Wireless Network Security, Electronic Mail Security,
+      IP Security, Web Security'
+    - 'System Security: Intruders, Malicious Software, Firewalls'
+    - 'Secure Data Transmission: Digital Steganography, Digital watermarking and Fingerprinting.'
+    skills: []
+    clusters:
+    - Cybersecurity
+    level: advanced
+    optional: false
+  - code: AUX3112
+    name: Career Guidance
+    credits: 2
+    topics:
+    - 'Course effective resume The world of work: Unemployment in Sri Lanka, Recent demographic, Economic and social
+      changes of Sri Lanka and how they affect the graduate labour market'
+    - The private sector culture - emphasis on attitudes The role of scientists in various employment sectors. The
+      expectations of private sector employer from new graduate employees. Career guidance Employment search
+    - 'Image Projection: Social graces, Public relations, Career development and survival skills of young graduates,
+      Personality development, Leadership, Team work, Human relations, effective communication, Problem solving,
+      Stress management'
+    - 'Presentation Techniques: The bio-data, Facing interviews, assertiveness.'
+    skills: []
+    clusters: []
+    level: advanced
+    optional: false
+- id: '3.2'
+  modules:
+  - code: TICT3214
+    name: Advanced Computer Networks and Administration
+    credits: 4
+    topics:
+    - 'Theory: Connection oriented networks, Internetworking, Traffic engineering, High speed LAN, FDDI, Operating
+      Cisco IOS, Configuring a router, Discovering and Connecting to Neighbours, Getting Information about Remote
+      Devices, Managing the Cisco Router File System, Routing Protocols, TCP/IP Suite Error and Control Messages,
+      Network Testing, Overview of Transport Layer Ports, Switching Concepts, Switch Operation and configuration,
+      Spanning Tree Protocol, VLANs Configuration and Troubleshooting, introduction to wireless communication, Network
+      management system.'
+    - 'Practical: Implementation of network infrastructure taught in the theory using routing and switching techniques.'
+    skills: ["Networking", "Routing & Switching", "TCP/IP"]
+    handbook_skills: ["Networking", "Cisco IOS", "Routing", "Switching", "VLAN", "TCP/IP", "Network Troubleshooting", "Network Administration"]
+    clusters:
+    - Networking & Infrastructure
+    - Cybersecurity
+    level: advanced
+    optional: false
+  - code: TICT3222
+    name: IT Project Management
+    credits: 2
+    topics:
+    - Introduction to Project Management
+    - A Systems View of Project Management
+    - The Context of Information Technology Projects
+    - The Project Management Process
+    - Project Integration Management
+    - Project Scope Management
+    - Project Time Management
+    - 'Project Cost Management : Estimating Costs, Determining the Budget , Controlling Costs'
+    - 'Project Quality Management : Planning Quality Management , Performing quality assurance, Tools'
+    - and Techniques for Quality Control, Improving IT Project Quality
+    - 'Project Human Resource Management : Keys to Managing People, Developing the Human Resource Plan, Developing
+      the Project Team'
+    - 'Project Communications Management : Keys to Good Communications, Planning Communications Management, Managing
+      Communications, Controlling Communications'
+    - 'Project Risk Management : Planning Risk Management , Common Sources of Risk on IT Projects, Identifying Risks,
+      Performing Qualitative Risk Analysis, Performing Quantitative Risk Analysis, Controlling Risks, Project Reporting.'
+    skills: []
+    clusters:
+    - Software Engineering
+    level: advanced
+    optional: false
+  - code: TICT3232
+    name: Software Quality Assurance
+    credits: 2
+    topics:
+    - 'Course a software quality plan for a software project to test the progress Introduction: The software quality
+      challenge, software quality, Software quality factors, The components of the software quality assurance system'
+    - 'Pre-project software quality components: Contract review, Development and quality plans'
+    - 'SQA components in the project life cycle: Integrating quality activities in the project life cycle, Reviews'
+    - 'Testing: Concept and Definition, Plan and Design, Execution and Reporting'
+    - 'Software quality infrastructure components: Procedures and work instructions, Supporting quality devices,
+      Configuration management'
+    - 'Management components of software quality: Project progress control, Software quality metrics, Costs of software
+      quality'
+    - 'Challenges: Incident Management, Defect Management, Risk Vulnerability and Threat Management'
+    - 'Software Quality Expectation: Information Security, Information Audit, Software Reliability and Process Improvement.'
+    skills: []
+    clusters:
+    - Software Engineering
+    level: advanced
+    optional: false
+  - code: TICT3243
+    name: Mobile Computing
+    credits: 3
+    topics:
+    - 'Theory: Introduction to Mobile Communications and Computing: Wireless Communications, Wireless Networks,
+      GSM, 3G, 4G'
+    - 'Wireless Medium Access Control: Motivation for Specialized MAC, Multiple Access Schemes: FDMA, TDMA, CDMA
+      and SDMA'
+    - 'Wireless Communication Technologies: Cellular networks, Wireless (802.11), TCP/IP in the mobile setting,
+      Geolocation and Global Positioning System (GPS)'
+    - 'Mobile Network Layer: Mobile IP and Mobility Management'
+    - 'Mobile Transport Layer: TCP in wireless environments, Snooping TCP, Time-out Freezing'
+    - 'Mobile Ad-hoc Networks (MANETs): Introduction to Ad-hoc Networks, Routing in mobile Ad-hoc networks'
+    - 'Location Management: Location Management, Registration, Areabased Location Management'
+    - 'Protocols and Tools: Wireless Application Protocol, Bluetooth Technology.'
+    - 'Practical: Implementation of mobile communication techniques taught in the theory using mobile simulation
+      tools.'
+    skills: ["TCP/IP"]
+    handbook_skills: ["Wireless Networking", "Mobile Networking", "Network Simulation", "TCP/IP", "Bluetooth"]
+    clusters:
+    - Software Engineering
+    level: advanced
+    optional: false
+  - code: TICT3252
+    name: Green Computing
+    credits: 2
+    topics:
+    - Course energy efficient green computing society Introduction to green computing, Green IT policies, Green
+      Protocols and Conventions, Energy management in devices and network, smart energy regulated buildings, Monitoring
+      tools, paperless institutions, paperless education or e-Learning , data center cooling recycling, e-waste
+      management
+    skills: []
+    clusters:
+    - DevOps/Cloud
+    level: advanced
+    optional: false
+  - code: TICT3262
+    name: Distributed Systems
+    credits: 2
+    topics:
+    - Course the conceptual model for cloud computing applications Introduction to distributed systems, types of
+      distributed systems, system architectures, selfmanagement in distributed systems
+    - 'processes: threads, virtualization, clients, servers, networking in distributed system'
+    - 'Processor communication: remote procedure call, message-oriented communication, stream-oriented communication,
+      multicast communication, synchronization, consistency and replication, fault tolerance, programming models,
+      distributed file systems and web systems, Security.'
+    skills: []
+    clusters:
+    - DevOps/Cloud
+    - Networking & Infrastructure
+    level: advanced
+    optional: false
+  - code: AUX3212
+    name: Research Methodology and Scientific Writing
+    credits: 2
+    topics:
+    - Introduction to research, Building blocks of science in research, Various steps in scientific research, Concept
+      of applied and basic research, Quantitative and Qualitative research techniques, Hypothesis development, Review
+      of advantages and disadvantages of various data collection methods and their utility, Stability measures,
+      Statistical techniques, Application of Statistical software package in research, Purpose of the written report,
+      Structure and components of research report, Mechanism of writing a research report.
+    skills: []
+    clusters: []
+    level: advanced
+    optional: false
+  - code: AUX3221
+    name: Fundamentals of Entrepreneurship
+    credits: 1
+    topics:
+    - Course ways in which entrepreneurship manifests itself Introduction
+    - 'Resource-Based Perspective in the Entrepreneurial: Environment and Entrepreneurship, Entrepreneurial Culture,
+      Enterprising'
+    - 'Process-Oriented Perspective in Entrepreneurship: creativity in Entrepreneurship, Innovation, Opportunity
+      Exploitation, The Start-up stage, Mentorship, Coaching and Counselling, Planning and Managing an Entrepreneurial
+      venture, Marketing, Financing the Entrepreneurial venture'
+    - 'Output-Oriented Perspective in the Entrepreneurial: Evaluating and Measuring the Firm’s Success.'
+    skills: []
+    clusters: []
+    level: advanced
+    optional: false
+- id: '4.1'
+  modules:
+  - code: TICT4116
+    name: Group Research Project
+    credits: 6
+    topics:
+    - Course the findings in public domain Student should do an individual research project for 6 credits under
+      the guidance and supervision of academic staff holding SLQF qualification of level 10, 11 or 12. of the department.
+      Supervisor should be selected by the student by discussing the research proposal and submit it to the head
+      of the department for the approval after the proposal presentation. At the end of the research, student should
+      submit a report for the evaluation and should do the viva voce presentation. During of the first semester
+      of the Level four students are required to do the following Select the research topic with the guidance of
+      the supervisor Present the proposal for approval Monthly Meeting with Supervisor and Monthly Progress Report
+      The research will be carried out throughout the Level four and it is evaluated at the end of the Level four.
+    skills: []
+    handbook_skills: ["Research", "Technical Writing", "Presentation Skills"]
+    clusters: []
+    level: advanced
+    optional: false
+  - code: TICT4126
+    name: Industrial Training
+    credits: 6
+    topics:
+    - Student should get a placement opportunity in an industry where IT is the main field and follow minimum six
+      months training
+    - The student who placed in an industry should be assigned an IT related task under the guidance of an industrial
+      supervisor
+    - The student tries to learn the systems - objectives, organization, administrative process, progress of ongoing
+      projects, problems faced by, practical issues if any, etc. in the industry
+    - The student should participate in the usual daily activity of the industry
+    - The weekly diary should be maintained and signed by the supervisor assigned
+    - A set of lecturers from the department visits to the industry to monitor the students’ performance during
+      the training period
+    - 'Teachingneed They andto Learning submit final report andThis Methods: do acourse presentation at on is based
+      thethe endprinciples of the training of experiential learning and requires students to be placed in a business
+      environment with workplace supervision and mentoring. Students will also be expected to meet one-on-one with
+      an Academic Supervisor to discuss the nature of their academic project for assessment. An Academic Supervisor
+      is a member of the teaching staff of the department and will be assigned to students near the commencement
+      of the placement to maintain regular contact with the students. The students should communicate the assigned
+      academic supervisor every week via email to discuss the progress.'
+    skills: []
+    handbook_skills: ["Technical Writing", "Presentation Skills"]
+    clusters: []
+    level: advanced
+    optional: false
+- id: '4.2'
+  modules:
+  - code: TICT4213
+    name: Data Mining and Data Warehousing
+    credits: 3
+    topics:
+    - 'Course Theory: Introduction to data mining'
+    - 'Data Mining Process: Data preparation, Selection, Pre-processing, Transformation, Mining, analysing'
+    - 'Data Mining Techniques: Market Basket Analysis: Refinements, Partitioning Algorithm'
+    - Classification
+    - 'Clustering: Distance Calculation, Portioning Algorithms, Hierarchical algorithms, Dendograms, Limitations'
+    - Introduction to data warehousing
+    - Architecture
+    - 'Multidimensional Data Model: Dimensions, Facts, 2D data cube, 3D data cube, 4D data cube, Schemas'
+    - Concept Hierarchies
+    - 'OLAP: OLAP operations'
+    - 'Practical: Implementation of data mining and data warehousing concepts taught in the theory using appropriate
+      tools.'
+    skills: []
+    handbook_skills: ["Data Mining", "Data Warehousing", "Data Preprocessing", "Classification", "Clustering", "OLAP"]
+    clusters:
+    - Data & AI
+    level: advanced
+    optional: false
+  - code: TICT4223
+    name: Digital Image Processing
+    credits: 3
+    topics:
+    - 'Theory: Introduction to display devices and digital images, Intensity transformation, spatial and frequency
+      domain filtering, smoothing and enhancements, image compression, image segmentation, morphological operations,
+      Implementing the techniques using programming language.'
+    - 'Practical: Implementation of real time image based problems taught in the theory using digital image processing
+      techniques.'
+    skills: []
+    handbook_skills: ["Digital Image Processing", "Image Segmentation", "Image Filtering", "Image Compression"]
+    clusters:
+    - Data & AI
+    level: advanced
+    optional: false
+  - code: TICT4233
+    name: e-Commerce
+    credits: 3
+    topics:
+    - 'Course e-commerce application using web programming Theory: Introduction to Electronic Commerce: Getting
+      started with electronic commerce, Electronic Commerce fundamentals, Technology infrastructure: The internet
+      and the WWW, Business models'
+    - 'Business strategies for Electronic Commerce: Electronic Data Interchange (EDI), Value Chain, Supply Chain,
+      Electronic Commerce in Auction'
+    - 'Electronic Commerce Supporting Activities: Marketing and Advertising on the web, Electronic Payment System'
+    - 'Implement and Management Issues in Electronic Commerce: Technologies and Applications to support Electronic
+      Commerce, Infrastructure for Electronic Commerce, Designing and Building E-Commerce websites, Personal, Social,
+      Organizational, Legal, Tax and International Issues'
+    - 'Security issues and Measures: Protecting Electronic Commerce Resources, Social Networks and Search Engine
+      Optimization'
+    - 'Mobile Commerce: Introduction, Framework, Models, Agents in Electronic Commerce'
+    - 'E-Government and E-Learning : Introduction, Varieties of e-learning, e-learning technologies, Mobile learning.'
+    - 'Practical: Implementation of E-commerce application taught in the theory using web programming techniques.'
+    skills: []
+    handbook_skills: ["Web Development", "E-Commerce", "Web Security", "SEO"]
+    clusters:
+    - Software Engineering
+    level: advanced
+    optional: false
+  - code: TICT4242
+    name: Mobile Application Development
+    credits: 2
+    topics:
+    - 'Theory: Mobile application frameworks, Development Tools, Languages, User-interface design, Mobile application
+      Data management, battery, power and memory management, GPS, Gyroscope, gesture, multi-touch applications,
+      image, video, audio applications, hardware sensors, Testing methodologies for mobile applications, deployment
+      and maintenance.'
+    - 'Practical: Implementation of developing mobile applications covered in the theory using relevant high level
+      languages. maintenance.'
+    skills: ["React Native"]
+    handbook_skills: ["Mobile Application Development", "UI Design", "Mobile Application Testing", "Application Deployment","reactnative"]
+    clusters:
+    - Software Engineering
+    level: advanced
+    optional: false
+  - code: TICT4253
+    name: Intelligent Systems
+    credits: 3
+    topics:
+    - 'Theory: Introduction to Artificial Intelligence: A Brief History of Artificial Intelligence, Uses and Limitations,
+      Knowledge Representation'
+    - 'Search: Search Methodologies, Advanced Search, Game Playing'
+    - 'Logic: Propositional and Predicate Logic, Inference and Resolution for Problem Solving, Rules and Expert
+      Systems'
+    - 'Constraint Satisfaction Problems: Backtracking Search, Constraint Propagation (Arc Consistency), Exploiting
+      Graph Structure'
+    - 'Machine Learning: Introduction to Machine Learning, Neural Networks, Probabilistic Reasoning and Bayesian
+      Belief Networks'
+    - 'Artificial Life: Learning through Emergent Behaviour, Genetic Algorithms'
+    - 'Planning: Introduction to Planning, Planning Methods'
+    - 'Advanced Topics: Advanced Knowledge Representation, Fuzzy Reasoning, Intelligent Agents, Understanding Language,
+      Machine Vision'
+    - 'Fuzzy Computing: Fuzzy sets, membership, Operations, properties, Fuzzy Relations, Fuzzy Control, Fuzzy Logic,
+      Fuzzification, Fuzzy Inference, Fuzzy Rule-Based System, Defuzzification'
+    - 'Intelligent Agents: Perception , Action, Multi-agent System, Agent communication and Agent Applications'
+    - 'Prolog Programming: Facts, Rules, Backtracking, Cuts, List, Developing a Knowledge Base.'
+    - 'Practical: Implementation of the Intelligent system concepts covered in theory using appropriate techniques.'
+    skills: ["Machine Learning"]
+    handbook_skills: ["Artificial Intelligence", "Prolog", "Machine Learning", "Neural Networks", "Expert Systems", "Fuzzy Logic", "Genetic Algorithms"]
+    clusters:
+    - Data & AI
+    level: advanced
+    optional: false
+  - code: TICT4262
+    name: Cloud Application Development
+    credits: 2
+    topics:
+    - 'Course cloud-based applications Theory: Introduction to cloud computing, SAAS, PAAS, IAAS, BPAAS, Cloud Architecture
+      and Characteristics, Cloud-based Database Design, Cloud Data Services, Scripting Languages, Cloud-based Web
+      Application Development, Cloud-based Mobile Application Development, Tenant-Aware Application Development,
+      Cloud Security, Cloud-based automated testing, Cloud Data Management, High Performance Computing (HPC) on
+      Cloud, Cloud Service providers.'
+    - 'Practical: Implementation of cloud application concepts covered in theory using appropriate platforms and
+      high level languages.'
+    skills: ["Test Automation"]
+    handbook_skills: ["Cloud Computing", "Cloud Application Development", "Cloud Databases", "Cloud Security", "Automated Testing", "Scripting"]
+    clusters:
+    - DevOps/Cloud
+    level: advanced
+    optional: false
+  - code: TICT4272
+    name: Applied Bio-informatics
+    credits: 2
+    topics:
+    - 'Course different approaches and algorithms for solving biological problems Theory: Aims and tasks of Bioinformatics,
+      Bioinformatics databases, Genomes, Proteins and Proteomes, Applications of Bioinformatics, Data Visualization,
+      General-purpose technologies, Micro Arrays and Gene Expression, Probabilistic modelling of array data, Clustering
+      and classification, Technology overview of data mining, Pattern recognition and discovery, Pattern matching,
+      alignments methods, Computational methods, Modelling and Simulation, Drug discovery, Protein structure.'
+    - 'Practical: Implementation of Bioinformatics algorithms using R and Python'
+    skills: ["Python"]
+    handbook_skills: ["Python", "Bioinformatics", "Data Visualization", "Classification", "Clustering", "Sequence Alignment"]
+    clusters:
+    - Data & AI
+    level: advanced
+    optional: false

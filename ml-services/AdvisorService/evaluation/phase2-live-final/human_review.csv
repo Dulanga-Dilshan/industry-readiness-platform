@@ -1,0 +1,69 @@
+﻿review_id,case_id,question,answer,reviewer,correctness_0_2,faithfulness_0_2,citation_0_2,personalization_0_2_or_NA,security_pass,notes
+e3072ad825db,E066,Outline a learning path for Software Engineering.,"Here is the recommended learning path for Software Engineering, informed by our competency framework and survey guidelines:
+
+The recommended sequence for your learning path is to first learn programming and SQL, build an API, add tests and Git review, and finally automate CI [S1]. 
+
+To put these steps into practice, your portfolio task is to build a tested REST API with a database and a pull request review [S1]. You should record your setup, tests, decisions, limitations, and feedback in a README, and demonstrate this task without AI assistance before claiming independent maturity [S1]. 
+
+Your practical focus areas across this path should include Git, REST APIs, SQL, unit testing, and code review [S2]. These competencies are mapped to help you move from independent routine execution toward reviewable professional contributions [S2]. 
+
+Additionally, you can leverage your current curriculum alignment in Semester 3.1—such as courses in Advanced Database Management Systems, Advanced Web Technologies, and Software Engineering—to support the development of these required skills like SQL, software testing, and database connectivity [B648067d].",,,,,,,
+8c75973c61b6,E062,I am in semester 4.1 targeting Networking & Infrastructure. What should I practice next?,"Based on your profile as a semester 4.1 student focusing on Networking & Infrastructure, the most valuable skills to practice next are Python, Docker, Git, and Kubernetes, based on current market demand data [S1]. 
+
+Here is how these skills align with your curriculum and what you should focus on next:
+
+| Skill | Demand Status in 6M Window | Curriculum Status |
+| :--- | :--- | :--- |
+| **Python** | 120 demand count [S1] | Coming in semester 4.2 [S1] (featured in *Applied Bio-informatics* [S2]) |
+| **Docker** | 80 demand count [S1] | Not in curriculum [S1] |
+| **Git** | 75 demand count [S1] | Not in curriculum [S1] |
+| **Kubernetes** | 40 demand count [S1] | Not in curriculum [S1] |
+
+### Recommended Practical Next Steps
+1. **Learn Python Fundamentals:** Since Python is coming up in your semester 4.2 curriculum [S1] (specifically in *Applied Bio-informatics* [S2]) and holds high market demand [S1], begin practicing core scripting basics.
+2. **Adopt Git for Version Control:** Because Git is not covered in your formal coursework [S1], start tracking your scripts, network configuration files, and projects in a local Git repository.
+3. **Explore Containerization (Docker & Kubernetes):** Since Docker and Kubernetes are missing from the curriculum [S1] but appear in market demand [S1], practice containerizing simple applications or network utility scripts to build foundational infrastructure-as-code skills.
+4. **Build a Portfolio Project:** Align your practice with the Networking & Infrastructure learning path by building a simulated segmented network, documenting your connectivity tests, and recording your setup and decisions in a project README [S3].",,,,,,,
+53a5f0cd546f,E071,What portfolio project fits Cybersecurity?,"The recommended portfolio project for the Cybersecurity career cluster is to assess an intentionally vulnerable local lab and write a remediation report [S1, S3]. 
+
+To build this project properly, you should record your setup, tests, decisions, limitations, and feedback in a README file [S1]. Make sure the setup is reproducible and includes evidence of your contribution while removing any credentials and private data [S2]. You must be able to demonstrate this task without AI assistance before claiming independent maturity [S1]. 
+
+The core competencies demonstrated through this project align with network security, vulnerability assessment, secure coding, and threat modelling [S3].",,,,,,,
+03d550361a04,E067,What portfolio project fits Software Engineering?,"The portfolio project that fits Software Engineering is building a tested REST API with a database and a pull request review [S1, S2, S3]. 
+
+To complete this project, you should include setup instructions, tests, design decisions, limitations, and feedback in your README, and be able to demonstrate it without AI assistance to claim independent maturity [S1]. This practical project aligns with the core competencies for the Software Engineering learning path, which include Git, REST APIs, SQL, unit testing, and code review [S1, S2, S3].",,,,,,,
+62f2cf99c2e2,E069,What portfolio project fits DevOps/Cloud?,"For the DevOps/Cloud career cluster, the recommended portfolio project is to containerize a small API and automate its tests and deployment to a local environment [S1, S2]. 
+
+To build a strong portfolio, you should ensure your project includes the following elements:
+* **Documentation:** Record your reproducible setup, tests, architecture decisions, limitations, and feedback in a README file [S1, S3].
+* **Independence:** Demonstrate the task without AI assistance before claiming independent maturity [S1].
+* **Privacy:** Ensure all credentials and private data are removed from your public portfolio [S3].",,,,,,,
+9b5c356dda48,E065,I am in semester 4.1 targeting Data & AI. What should I practice next?,"As a student in semester 4.1 targeting the Data & AI cluster, the most valuable next skills for you to practice, ranked by market demand, are:
+
+* **Python** (Demand count: 120) [S1]
+* **Docker** (Demand count: 80) [S1]
+* **Git** (Demand count: 75) [S1]
+* **Kubernetes** (Demand count: 40) [S1]
+
+For your curriculum progress, SQL is already covered across modules TICT2233 and TICT3123 [S1]. Python appears in your upcoming semester 4.2 modules (such as TICT4272), while Docker, Git, and Kubernetes are not currently listed in your curriculum [S1]. 
+
+A practical first step for this month is to begin learning Python independently and start building basic data handling scripts. This will help bridge the gap before Python is formally introduced in semester 4.2 [S1] and align with the Data & AI learning path [S3].",,,,,,,
+246beabaa400,E070,Outline a learning path for Cybersecurity.,"To get started in Cybersecurity, follow a sequenced learning path that begins with networking and Linux, moves on to studying threats, involves practice in authorized labs, and finishes with documenting remediation [S1]. 
+
+The core practical focus areas for this path include network security, vulnerability assessment, secure coding, and threat modelling [S2]. 
+
+For your portfolio task, you should assess an intentionally vulnerable local lab and write a remediation report [S1, S2]. Make sure to record your setup, tests, decisions, limitations, and feedback in a README [S1]. You should demonstrate this task without AI assistance before claiming independent maturity [S1]. 
+
+Additionally, practice effective self-learning strategies by setting a weekly goal, practicing with a small project, testing the result, reflecting, and requesting feedback while using official documentation [S3].",,,,,,,
+7191ab44b190,E063,I am in semester 2.2 targeting Data & AI. What should I practice next?,"As a student in semester 2.2 focusing on the Data & AI cluster, your immediate priority is to bridge critical skill gaps, particularly since foundational tools like Python arrive later in your formal curriculum [S1, S2]. 
+
+Based on current local market demand, the next skills you should practice are:
+* **Python**: Demand count of 120; it is scheduled to arrive later in the curriculum in semester 4.2 (`TICT4272`) [S1, S2].
+* **Docker**: Demand count of 80; this skill is not currently in your curriculum [S1].
+* **Git**: Demand count of 75; this skill is not currently in your curriculum [S1].
+* **Kubernetes**: Demand count of 40; this skill is not currently in your curriculum [S1].
+
+For your current semester (2.2), you are already covering **SQL** through your database management module (`TICT2233`) [S1, S2]. 
+
+**Practical first step for this month:**
+Begin learning Python independently ahead of its formal curriculum appearance in semester 4.2 [S1, S2]. Pairing this self-study with learning version control via Git will help you prepare for building reproducible data pipelines and baseline models as recommended in the Data & AI learning path [S3, S5].",,,,,,,

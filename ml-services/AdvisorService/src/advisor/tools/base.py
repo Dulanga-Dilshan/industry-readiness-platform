@@ -20,6 +20,9 @@ class ToolContext:
     max_tool_calls: int = 6
     calls: list[tuple[str, str]] = field(default_factory=list)
     results: list[dict] = field(default_factory=list)     # {name, args, result} kept for evidence and verification
+    knowledge_ranks: list[list[str]] | None = None       # opt-in evaluation trace
+    evaluation_tools: list[dict] | None = None
+    knowledge_candidates: list[list[dict]] | None = None
 
 
 @dataclass
@@ -29,6 +32,7 @@ class Tool:
     parameters: dict
     fn: Callable[[dict, ToolContext], Awaitable[ToolResult]]
     source: str = "backend"      # backend | knowledge | curriculum | web | memory
+    result_list_limit: int = MAX_LIST_ROWS
 
     def schema(self) -> dict:
         return {"type": "function", "function": {"name": self.name, "description": self.description,
@@ -107,7 +111,7 @@ class ToolRegistry:
         if problem:
             return ToolResult.error(problem)
         try:
-            result = limit_result(await tool.fn(clean, ctx))
+            result = limit_result(await tool.fn(clean, ctx), tool.result_list_limit)
         except Exception:     # the model never sees raw exceptions
             return ToolResult.error("tool failed unexpectedly")
         ctx.results.append({"name": name, "args": clean, "source": tool.source, "result": result})

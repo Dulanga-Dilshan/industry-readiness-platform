@@ -1,6 +1,8 @@
 import os
+from pathlib import Path
 
 import pytest
+import yaml
 
 from advisor.curriculum.tools import CurriculumTools
 from advisor.curriculum.validator import load_curriculum, load_glossary
@@ -37,8 +39,12 @@ def test_missing_file_is_unavailable_not_fatal():
     assert r.status == "unavailable" and "not found" in r.reason
 
 
-def test_template_warns_about_example_data():
-    st = load_curriculum(os.path.join(os.path.dirname(__file__), "..", "curriculum", "curriculum.yaml"), GLOSS)
+def test_template_warns_about_example_data(tmp_path):
+    data = yaml.safe_load(Path(FX, "curriculum_ok.yaml").read_text(encoding="utf-8"))
+    data["program"]["id"] = "EXAMPLE-PROGRAM"
+    fixture = tmp_path / "example.yaml"
+    fixture.write_text(yaml.safe_dump(data), encoding="utf-8")
+    st = load_curriculum(str(fixture), GLOSS)
     assert st.status == "ok"
     assert any("template" in i.message for i in st.issues)
 
@@ -99,3 +105,49 @@ async def test_gaps_without_demand_data_still_returns_curriculum_part():
 async def test_gaps_skill_matching_is_case_insensitive():
     r = await tools().get_skill_gaps("3.1", "x", await top([{"skill": "python", "count": 5}]))
     assert r.data["covered"][0]["modules"] == ["T-101"]
+
+
+async def test_university_curriculum_progress_and_skill_gaps_for_all_semesters():
+    curriculum = Path(__file__).resolve().parents[1] / "curriculum" / "curriculum.yaml"
+    state = load_curriculum(str(curriculum), GLOSS)
+    assert state.status == "ok" and not state.issues
+    assert state.curriculum.competency_mapping_status == "provisional"
+    ct = CurriculumTools(state)
+    assert [(s.id, len(s.modules)) for s in state.curriculum.semesters] == [
+        ("1.1", 6), ("1.2", 7), ("2.1", 6), ("2.2", 7), ("3.1", 7), ("3.2", 8), ("4.1", 2), ("4.2", 7)
+    ]
+    assert sum(m.credits for s in state.curriculum.semesters for m in s.modules) == 135
+    assert len({label.casefold() for s in state.curriculum.semesters for m in s.modules for label in m.handbook_skills}) == 126
+    assert sum(bool(m.handbook_skills) for s in state.curriculum.semesters for m in s.modules) == 28
+    for semester in state.curriculum.semesters:
+        result = ct.get_curriculum_progress(semester.id)
+        assert result.status == "ok"
+        assert {m["code"] for m in result.data["current"]} == {m.code for m in semester.modules}
+        assert sum(len(result.data[key]) for key in ("current", "completed", "upcoming")) == 50
+        assert result.data["program"]["competency_mapping_status"] == "provisional"
+        gaps = await ct.get_skill_gaps(semester.id, "Networking & Infrastructure", await top(
+            [{"skill": "VLAN", "count": 10}, {"skill": "ETL", "count": 5}]))
+        assert gaps.status == "ok" and gaps.data["not_in_curriculum"] == ["ETL"]
+        if semester.id < "3.2":
+            assert next(g for g in gaps.data["gaps"] if g["skill"] == "VLAN")["coming_in"] == "3.2"
+        else:
+            assert next(g for g in gaps.data["covered"] if g["skill"] == "VLAN")["modules"] == ["TICT3214"]
+    modules = {semester.id: {m.code: m.name for m in semester.modules} for semester in state.curriculum.semesters}
+    assert modules["1.2"]["TICT1212"] == "Discrete Structures"
+    assert modules["2.1"]["TICT2113"] == "Data Structures and Algorithms"
+
+
+def test_provisional_curriculum_cannot_claim_coverage_from_an_unmatched_label(tmp_path):
+    data = yaml.safe_load(Path(FX, "curriculum_ok.yaml").read_text(encoding="utf-8"))
+    data["competency_mapping_status"] = "provisional"
+    for semester in data["semesters"]:
+        for module in semester["modules"]:
+            module["handbook_skills"] = list(module.get("skills", ()))
+    module = data["semesters"][0]["modules"][0]
+    module["handbook_skills"] = ["Programming"]
+    module["skills"] = ["Python"]
+    fixture = tmp_path / "curriculum.yaml"
+    fixture.write_text(yaml.safe_dump(data), encoding="utf-8")
+    state = load_curriculum(str(fixture), GLOSS)
+    assert state.status == "unavailable"
+    assert any("skills must match the canonical handbook mapping" in issue.message for issue in state.issues)

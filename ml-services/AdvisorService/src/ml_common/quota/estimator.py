@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import time
+from dataclasses import replace
 from typing import Callable
 
 from .headers import Remaining, parse_ratelimit_headers
@@ -41,11 +42,12 @@ class QuotaTracker:
         if not item:
             return None
         ts, r = item
-        # reported numbers go stale once their reset time passed
-        reset = max(r.reset_tokens_s or 0, r.reset_requests_s or 0)
-        if reset and self.clock() - ts > reset:
+        elapsed = self.clock() - ts
+        requests = r.requests_remaining if not r.reset_requests_s or elapsed < r.reset_requests_s else None
+        tokens = r.tokens_remaining if not r.reset_tokens_s or elapsed < r.reset_tokens_s else None
+        if requests is None and tokens is None:
             return None
-        return r
+        return replace(r, requests_remaining=requests, tokens_remaining=tokens)
 
     def is_low(self, provider: str, est_tokens: int = 0) -> bool:
         lim = self.limits.get(provider, {})
@@ -56,10 +58,10 @@ class QuotaTracker:
             if r.tokens_remaining is not None and r.tokens_remaining < est_tokens:
                 return True
         tpm = lim.get("tpm")
-        if tpm and self.ledger.tokens_last_minute(provider) + est_tokens > tpm:
+        if tpm and (not r or r.tokens_remaining is None) and self.ledger.tokens_last_minute(provider) + est_tokens > tpm:
             return True
         rpd = lim.get("rpd")
-        if rpd and self.ledger.window(provider, 86400)["requests"] >= rpd:
+        if rpd and (not r or r.requests_remaining is None) and self.ledger.window(provider, 86400)["requests"] >= rpd:
             return True
         rpm = lim.get("rpm")
         if rpm and self.ledger.window(provider, 60)["requests"] >= rpm:

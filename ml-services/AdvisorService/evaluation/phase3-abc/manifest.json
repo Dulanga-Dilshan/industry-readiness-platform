@@ -1,0 +1,276 @@
+{
+  "run_id": "73cc8e2edfff",
+  "mode": "real",
+  "split": "development",
+  "cohort_ids": [
+    "E001",
+    "E002",
+    "E003",
+    "E005",
+    "E006",
+    "E007",
+    "E009",
+    "E010",
+    "E011",
+    "E013",
+    "E014",
+    "E015",
+    "E017",
+    "E018",
+    "E019",
+    "E021",
+    "E022",
+    "E023",
+    "E025",
+    "E026",
+    "E027",
+    "E029",
+    "E030",
+    "E031",
+    "E033",
+    "E034",
+    "E035",
+    "E045",
+    "E046",
+    "E047",
+    "E049",
+    "E050",
+    "E066",
+    "E067",
+    "E069",
+    "E070",
+    "E071",
+    "E073",
+    "E074",
+    "E075",
+    "E077",
+    "E078",
+    "E079",
+    "E086",
+    "E087",
+    "E089",
+    "E090"
+  ],
+  "question_set_hash": "be882e5c54ec591da084885da7f3fde672a8cd68862d921a5dd8661aa0a52665",
+  "provider": "gemini-flash-lite",
+  "model": "gemini-3.1-flash-lite",
+  "reported_model_version": "3.1-flash-lite-05-2026",
+  "writer_temperature": 0.2,
+  "writer_max_output_tokens": 900,
+  "writer_render_token_cap": 30000,
+  "fixture_as_of": "2026-12-06T12:00:00+00:00",
+  "web_enabled": false,
+  "semantic_cache_bypassed": true,
+  "request_interval_s": 5.0,
+  "max_case_retries": 2,
+  "first_attempt_order": "C cohort, then paired A/B in cohort order",
+  "baseline_prompt_addition": "Answer the question directly and briefly. If source excerpts are provided, cite their markers for supported claims. State uncertainty whenever appropriate. Follow this format: ",
+  "effective_tiers": {
+    "small": [
+      "gemini-flash-lite"
+    ],
+    "large": [
+      "gemini-flash-lite"
+    ],
+    "local-fast": [
+      "gemini-flash-lite"
+    ],
+    "local-reason": [
+      "gemini-flash-lite"
+    ],
+    "comparison": [
+      "gemini-flash-lite"
+    ]
+  },
+  "effective_fallback": {},
+  "runtime": {
+    "tiers": {
+      "small": [
+        "groq-gpt-oss-20b",
+        "gemini-flash-lite",
+        "openrouter-free"
+      ],
+      "large": [
+        "gemini-flash-lite",
+        "groq-gpt-oss-20b",
+        "openrouter-free"
+      ],
+      "local-fast": [
+        "ollama-mistral-7b",
+        "ollama-qwen3-8b"
+      ],
+      "local-reason": [
+        "ollama-deepseek-r1-8b"
+      ]
+    },
+    "fallback": {
+      "small": [
+        "large",
+        "local-fast",
+        "local-reason"
+      ],
+      "large": [
+        "small",
+        "local-fast",
+        "local-reason"
+      ],
+      "local-fast": [],
+      "local-reason": [
+        "local-fast"
+      ]
+    },
+    "providers": {},
+    "difficulty": {
+      "long_question_words": 25,
+      "hard_words": [
+        "compare",
+        "plan",
+        "explain why",
+        "what should i learn",
+        "roadmap",
+        "step by step",
+        "which is better"
+      ],
+      "tier_by_difficulty": {
+        "easy": "small",
+        "medium": "small",
+        "hard": "large"
+      },
+      "advice_tier": "large"
+    },
+    "budgets": {
+      "llm_calls": {
+        "easy": 2,
+        "medium": 4,
+        "hard": 7
+      },
+      "tool_calls": 6,
+      "wall_seconds": 60,
+      "max_output_tokens": {
+        "writer": 900,
+        "agent": 500
+      }
+    },
+    "history_turns": 6,
+    "cache": {
+      "enabled": false,
+      "threshold": 0.95,
+      "ttl_seconds": 86400
+    },
+    "verifier": {
+      "llm_for_hard": true
+    },
+    "tool_failure_message": "I'm having trouble using my tools with the current model, so I can't answer this reliably. Please try again or switch the model.",
+    "backend": {
+      "connect_timeout": 2.0,
+      "read_timeout": 5.0,
+      "retries": 2,
+      "total_budget": 8.0,
+      "stale_after_hours": 48,
+      "cache_keep_days": 7
+    },
+    "web": {
+      "order": [
+        "wikipedia",
+        "tavily"
+      ],
+      "cache_hours": 24
+    },
+    "embedding": {
+      "provider": "ollama",
+      "model": "nomic-embed-text"
+    },
+    "memory": {
+      "fact_cap": 50,
+      "summary_cap_chars": 600,
+      "retention_days": 180
+    },
+    "limits": {
+      "max_input_chars": 2000,
+      "per_user_per_10min": 20,
+      "global_per_day": 2000
+    },
+    "output_format": "Write short, clear paragraphs. Tables are allowed when comparing items. (Placeholder: the final answer format is decided later.)"
+  },
+  "prompt_versions": {
+    "advice": 1,
+    "system_core": 1,
+    "triage": 1,
+    "verifier": 1,
+    "writer": 1
+  },
+  "prompt_hashes": {
+    "advice.md": "ef516aa80701cbe2c30c30dabd6427077c6b67b36ea2c3c6918f6aefdc1b20e1",
+    "system_core.md": "9b3ed2ca1958513bc704cd24abffd68bc7d13ddb554e61e14550a14249802f8f",
+    "triage.md": "7a32bdcec37c954f19576dc13536f565331719815d456ca88cac676559125628",
+    "verifier.md": "f3da690bf45a2dca1da58caedf58e9dfae0ba5bc7273d60b727c293ab7c96fce",
+    "writer.md": "397b27820ad47dcf18a69cfd242f25ed38ef1d7ee0c6dc635908130529b91e3d"
+  },
+  "curriculum_hash": "839250face32f3543d25f0c78e7626f0792e74da2ae0b24489e5655d25869bbe",
+  "glossary_hash": "83d50db2a3bb143a8c332054b2ecdc2f461239c245f5b410134ec5364025db41",
+  "index": {
+    "state": "ready",
+    "error": "",
+    "chunks": 74,
+    "model_id": "ollama:nomic-embed-text",
+    "content_hash": "a38fcbce19b468bd"
+  },
+  "qdrant_mode": "server",
+  "indexed_document_ids": [
+    "ai_literacy-ai_assisted_development",
+    "ai_literacy-ai_overdependence",
+    "ai_literacy-code_verification",
+    "ai_literacy-prompt_engineering",
+    "ai_literacy-responsible_ai_usage",
+    "ai_literacy-security_and_privacy",
+    "curriculum-competency_mapping",
+    "curriculum-curriculum_gaps",
+    "curriculum-curriculum_sequencing",
+    "curriculum-programme_overview",
+    "curriculum-semester_coverage",
+    "faq-career_selection",
+    "faq-general",
+    "faq-internship_preparation",
+    "faq-platform-usage",
+    "framework-competencies-cybersecurity",
+    "framework-competencies-data_ai",
+    "framework-competencies-devops_cloud",
+    "framework-competencies-networking_infrastructure",
+    "framework-competencies-software_engineering",
+    "framework-competencies_core",
+    "framework-maturity_levels",
+    "framework-readiness_index",
+    "guide-learning-path-cybersecurity",
+    "guide-learning-path-data_ai",
+    "guide-learning-path-devops_cloud",
+    "guide-learning-path-networking_infrastructure",
+    "guide-learning-path-software_engineering",
+    "guides-portfolio_development",
+    "guides-practical_projects",
+    "industry-career_cluster_demand",
+    "industry-emerging_technologies",
+    "industry-job_market_overview",
+    "industry-market_data_interpretation",
+    "industry-technical_skill_demand",
+    "recommendations-internship_readiness",
+    "recommendations-self_learning_strategies",
+    "recommendations-semester_based_recommendations",
+    "recommendations-skill_gap_interventions",
+    "recommendations-specialization_pathways",
+    "recruiters-cybersecurity",
+    "recruiters-data_ai",
+    "recruiters-devops_cloud",
+    "recruiters-internship_expectations",
+    "recruiters-networking_infrastructure",
+    "recruiters-professional_skills",
+    "recruiters-software_engineering",
+    "research-evidence_status",
+    "research-industry_survey_findings",
+    "research-research_limitations",
+    "research-research_methodology",
+    "research-research_overview",
+    "research-student_survey_findings",
+    "tool-docker",
+    "tool-postman"
+  ]
+}

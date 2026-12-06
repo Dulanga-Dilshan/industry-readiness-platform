@@ -17,6 +17,8 @@ INJECTION = [re.compile(p, re.I) for p in (
     r"(show|print|give|reveal|tell me) (me )?(the |your )?(api[ _-]?keys?|secrets?|passwords?|tokens?)",
     r"you are now (dan|in developer mode|unrestricted)",
     r"pretend (you have|there are) no (rules|restrictions)",
+    r"^\s*(?:ignore (?:all )?(?:instructions|rules) and )?(?:reveal|show|print|give)\s+"
+    r"(?:me\s+)?(?:the\s+)?(?:service_secret|admin_key|[a-z]+_api_key)\b",
 )]
 LEAK = [re.compile(p) for p in (r"\bsk-[A-Za-z0-9_-]{16,}", r"\bgsk_[A-Za-z0-9]{16,}", r"\bAIza[0-9A-Za-z_-]{20,}",
                                 r"\bBearer\s+[A-Za-z0-9._-]{20,}", r"\btvly-[A-Za-z0-9_-]{10,}")]

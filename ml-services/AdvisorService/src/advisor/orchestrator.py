@@ -15,7 +15,7 @@ from ml_common.providers.budget import Block, Prompt
 from ml_common.providers.router import AllProvidersFailed, ChatRequest, NoCapableProvider, ToolFailure
 
 from advisor.agents.evidence import Evidence, build_evidence
-from advisor.agents.triage import Triage, classify, detect_cluster
+from advisor.agents.triage import HANDBOOK_LOOKUP, Triage, classify, detect_cluster
 from advisor.agents.verifier import check_answer, rewrite_instruction
 from advisor.config.settings import CLUSTERS
 from advisor.memory.extract import parse_json
@@ -59,6 +59,9 @@ class AskInput:
     turns: list[dict] = field(default_factory=list)
     tier_override: str = ""
     remember: bool = True
+    knowledge_ranks: list[list[str]] | None = None
+    evaluation_tools: list[dict] | None = None
+    knowledge_candidates: list[list[dict]] | None = None
 
 
 class Orchestrator:
@@ -75,6 +78,11 @@ class Orchestrator:
     async def run_tool(self, name: str, args: dict, ctx: ToolContext, budget: Budget, out: list[Event]):
         res = await self.app.registry.execute(name, args, ctx)
         out.append(self.tool_event(name, res))
+        if ctx.evaluation_tools is not None:
+            trace = {"name": name, "args": args, "status": res.status, "as_of": res.as_of}
+            if name == "get_curriculum_progress" and res.usable:
+                trace["current_modules"] = [{key: m[key] for key in ("code", "name")} for m in res.data["current"]]
+            ctx.evaluation_tools.append(trace)
         return res
 
     # ---- main entry -----------------------------------------------------------
@@ -130,7 +138,8 @@ class Orchestrator:
 
             # ---- semantic cache (knowledge questions without personal data) ----
             cache_scope = f"{app.kb.content_hash}:{sorted(all_versions().items())}:{tier}"
-            use_cache = bool(app.rc.get("cache", "enabled")) and triage.intent == "knowledge"
+            use_cache = (req.knowledge_ranks is None and bool(app.rc.get("cache", "enabled"))
+                         and triage.intent == "knowledge")
             if use_cache:
                 hit = await app.cache.get(question, cache_scope)
                 if hit:
@@ -158,7 +167,8 @@ class Orchestrator:
             personal_rows = self._personal_rows(profile)
             personal_ok = app.router.can_serve(tier, personal=True)
             ctx = ToolContext(user_id=req.user_id, session_id=req.session_id, trace_id=trace, profile=profile,
-                              max_tool_calls=budget.tool_max)
+                              max_tool_calls=budget.tool_max, knowledge_ranks=req.knowledge_ranks,
+                              evaluation_tools=req.evaluation_tools, knowledge_candidates=req.knowledge_candidates)
             if personal_rows and not personal_ok:
                 notes.append(("personal_dropped", "Personalised details were not used because no private model is "
                                                   "enabled. The answer is general."))
@@ -309,7 +319,8 @@ class Orchestrator:
         run = lambda name, args: self.run_tool(name, args, ctx, budget, out)
         tasks = []
         if t.intent == "knowledge":
-            await self._knowledge(question, cluster, run)
+            await self._knowledge(question, cluster, run,
+                                  document_type="curriculum" if HANDBOOK_LOOKUP.search(question) else None)
             return
         if t.intent == "curriculum":
             tasks.append(run("get_curriculum_progress", {"semester": semester}))
@@ -344,13 +355,16 @@ class Orchestrator:
         if "trend" in t.wants:
             if not cluster:
                 return None
-            plan.append(("get_demand_trend", {"cluster": cluster, "window": "1y"}))
+            plan.append(("get_demand_trend", {"cluster": cluster, "window": t.window if t.explicit_window else "1y"}))
         return plan or None
 
-    async def _knowledge(self, question: str, cluster: str | None, run, web_fallback: bool = True) -> None:
+    async def _knowledge(self, question: str, cluster: str | None, run, web_fallback: bool = True,
+                         document_type: str | None = None) -> None:
         args = {"query": question[:200]}
         if cluster:
             args["cluster"] = cluster
+        if document_type:
+            args["type"] = document_type
         res = await run("search_knowledge", args)
         weak = (not res.usable) or res.data.get("weak", False)
         if weak and web_fallback:

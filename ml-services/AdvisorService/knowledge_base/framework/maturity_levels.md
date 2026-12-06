@@ -1,13 +1,16 @@
 ---
 id: framework-maturity_levels
-title: "Readiness maturity levels"
+title: Readiness maturity levels
 type: framework
 cluster: core
-status: draft
-last_reviewed: 2026-11-13
+status: approved
+last_reviewed: '2026-12-06'
 ---
-## Overview
-TODO(user): add the research framework content for "Readiness maturity levels". Nothing has been invented here.
+# Four maturity levels
 
-## Details
-TODO(user): define levels, criteria and evidence from the project's research data.
+- Level 1: Conceptual awareness.
+- Level 2: Working knowledge with guidance.
+- Level 3: Independent application on routine tasks.
+- Level 4: Entry-level professional contribution.
+
+Assess demonstrated performance, not course attendance. Not learned and not relevant are separate from the four levels. Example: Git level 1 explains commits; level 2 commits with guidance; level 3 independently resolves routine conflicts; level 4 contributes reviewed changes with tests and documentation.

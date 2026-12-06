@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import asyncio
 import os
+from collections.abc import Callable
 from datetime import datetime, timedelta, timezone
 
 from fastapi import FastAPI, Header, HTTPException, Request
@@ -23,14 +24,15 @@ def _jobs():
              "link": f"https://example.com/jobs/mock-{i}"} for i in range(1, 6)]
 
 
-def create_app(secret: str | None = None, slow_seconds: float = 3.0, timeout_seconds: float = 30.0) -> FastAPI:
+def create_app(secret: str | None = None, slow_seconds: float = 3.0, timeout_seconds: float = 30.0,
+               *, clock: Callable[[], datetime] = lambda: datetime.now(timezone.utc)) -> FastAPI:
     app = FastAPI(title="mock backend")
     secret = secret or os.environ.get("MOCK_SECRET", "test-secret")
     state = {"mode": "ok"}
 
     def as_of() -> str:
         age = timedelta(days=10) if state["mode"] == "stale" else timedelta(0)
-        return (datetime.now(timezone.utc) - age).strftime("%Y-%m-%dT%H:%M:%SZ")
+        return (clock() - age).strftime("%Y-%m-%dT%H:%M:%SZ")
 
     async def gate(request: Request, secret_h: str | None):
         if secret_h != secret:

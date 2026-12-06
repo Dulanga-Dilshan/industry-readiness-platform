@@ -1,15 +1,15 @@
 ---
 id: faq-platform-usage
-title: "Using the platform"
+title: Using the platform
 type: faq
 cluster: all
-status: draft
-last_reviewed: 2026-11-13
+status: approved
+last_reviewed: '2026-12-06'
 ---
-> DRAFT. Describe the platform features here after they are built.
+# Using the platform
 
 ## What does the demand dashboard show?
-TODO(user): describe the dashboard once it exists. The advisor reads market numbers from the platform data and never invents them.
+Market performance shows posting counts and shares across the five career clusters for the selected time window. The focus-cluster filter changes the top-skills list. Select a cluster or skill to view the posting trend. Check the displayed data timestamp and any stale-data notice before interpreting the figures.
 
 ## How does the job board work?
-Job cards link to the original posting site, where the application is made.
+Open a job to review its details. The Apply button opens the external posting in a new tab. Follow the instructions on that site to apply.

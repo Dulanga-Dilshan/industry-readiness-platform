@@ -1,0 +1,1154 @@
+{
+  "run_id": "c86a6239",
+  "mode": "real",
+  "comparison": false,
+  "split": "development",
+  "fixture_as_of": "2026-12-06T12:00:00+00:00",
+  "web_enabled": false,
+  "provider_override": "gemini-flash-lite",
+  "writer_temperature": 0.2,
+  "runtime": {
+    "config": {
+      "tiers": {
+        "small": [
+          "groq-gpt-oss-20b",
+          "gemini-flash-lite",
+          "openrouter-free"
+        ],
+        "large": [
+          "gemini-flash-lite",
+          "groq-gpt-oss-20b",
+          "openrouter-free"
+        ],
+        "local-fast": [
+          "ollama-mistral-7b",
+          "ollama-qwen3-8b"
+        ],
+        "local-reason": [
+          "ollama-deepseek-r1-8b"
+        ]
+      },
+      "fallback": {
+        "small": [
+          "large",
+          "local-fast",
+          "local-reason"
+        ],
+        "large": [
+          "small",
+          "local-fast",
+          "local-reason"
+        ],
+        "local-fast": [],
+        "local-reason": [
+          "local-fast"
+        ]
+      },
+      "providers": {},
+      "difficulty": {
+        "long_question_words": 25,
+        "hard_words": [
+          "compare",
+          "plan",
+          "explain why",
+          "what should i learn",
+          "roadmap",
+          "step by step",
+          "which is better"
+        ],
+        "tier_by_difficulty": {
+          "easy": "small",
+          "medium": "small",
+          "hard": "large"
+        },
+        "advice_tier": "large"
+      },
+      "budgets": {
+        "llm_calls": {
+          "easy": 2,
+          "medium": 4,
+          "hard": 7
+        },
+        "tool_calls": 6,
+        "wall_seconds": 60,
+        "max_output_tokens": {
+          "writer": 900,
+          "agent": 500
+        }
+      },
+      "history_turns": 6,
+      "cache": {
+        "enabled": false,
+        "threshold": 0.95,
+        "ttl_seconds": 86400
+      },
+      "verifier": {
+        "llm_for_hard": true
+      },
+      "tool_failure_message": "I'm having trouble using my tools with the current model, so I can't answer this reliably. Please try again or switch the model.",
+      "backend": {
+        "connect_timeout": 2.0,
+        "read_timeout": 5.0,
+        "retries": 2,
+        "total_budget": 8.0,
+        "stale_after_hours": 48,
+        "cache_keep_days": 7
+      },
+      "web": {
+        "order": [
+          "wikipedia",
+          "tavily"
+        ],
+        "cache_hours": 24
+      },
+      "embedding": {
+        "provider": "ollama",
+        "model": "nomic-embed-text"
+      },
+      "memory": {
+        "fact_cap": 50,
+        "summary_cap_chars": 600,
+        "retention_days": 180
+      },
+      "limits": {
+        "max_input_chars": 2000,
+        "per_user_per_10min": 20,
+        "global_per_day": 2000
+      },
+      "output_format": "Write short, clear paragraphs. Tables are allowed when comparing items. (Placeholder: the final answer format is decided later.)"
+    },
+    "providers": [
+      {
+        "name": "groq-gpt-oss-20b",
+        "kind": "openai_compat",
+        "model": "openai/gpt-oss-20b",
+        "base_url": "https://api.groq.com/openai/v1",
+        "supports_tools": true,
+        "supports_streaming": true,
+        "context_window": 8000,
+        "request_token_cap": 6000,
+        "rate_limits": {
+          "rpd": 1000,
+          "tpm": 8000
+        },
+        "personal_data_ok": false,
+        "reasoning": true,
+        "strip_thinking": false,
+        "tools_ok": null,
+        "enabled": true,
+        "cooling_down": false,
+        "cooldown_seconds": 0.0,
+        "cooldown_reason": "",
+        "disabled_reason": "",
+        "consecutive_failures": 0,
+        "enabled_managed": false
+      },
+      {
+        "name": "gemini-flash-lite",
+        "kind": "gemini",
+        "model": "gemini-flash-lite-latest",
+        "base_url": "https://generativelanguage.googleapis.com/v1beta",
+        "supports_tools": true,
+        "supports_streaming": true,
+        "context_window": 100000,
+        "request_token_cap": 30000,
+        "rate_limits": {},
+        "personal_data_ok": false,
+        "reasoning": false,
+        "strip_thinking": false,
+        "tools_ok": null,
+        "enabled": true,
+        "cooling_down": false,
+        "cooldown_seconds": 0.0,
+        "cooldown_reason": "",
+        "disabled_reason": "",
+        "consecutive_failures": 0,
+        "enabled_managed": false
+      },
+      {
+        "name": "openrouter-free",
+        "kind": "openai_compat",
+        "model": "cohere/north-mini-code:free",
+        "base_url": "https://openrouter.ai/api/v1",
+        "supports_tools": true,
+        "supports_streaming": true,
+        "context_window": 32000,
+        "request_token_cap": 16000,
+        "rate_limits": {
+          "rpm": 20,
+          "rpd": 50
+        },
+        "personal_data_ok": false,
+        "reasoning": false,
+        "strip_thinking": false,
+        "tools_ok": null,
+        "enabled": true,
+        "cooling_down": false,
+        "cooldown_seconds": 0.0,
+        "cooldown_reason": "",
+        "disabled_reason": "",
+        "consecutive_failures": 0,
+        "enabled_managed": false
+      },
+      {
+        "name": "ollama-mistral-7b",
+        "kind": "ollama",
+        "model": "mistral:7b",
+        "base_url": "http://irp-phase2-ollama:11434",
+        "supports_tools": true,
+        "supports_streaming": true,
+        "context_window": 8192,
+        "request_token_cap": 6000,
+        "rate_limits": {},
+        "personal_data_ok": true,
+        "reasoning": false,
+        "strip_thinking": false,
+        "tools_ok": null,
+        "enabled": false,
+        "cooling_down": false,
+        "cooldown_seconds": 0.0,
+        "cooldown_reason": "",
+        "disabled_reason": "",
+        "consecutive_failures": 0,
+        "enabled_managed": false
+      },
+      {
+        "name": "ollama-qwen3-8b",
+        "kind": "ollama",
+        "model": "qwen3:8b",
+        "base_url": "http://irp-phase2-ollama:11434",
+        "supports_tools": true,
+        "supports_streaming": true,
+        "context_window": 8192,
+        "request_token_cap": 6000,
+        "rate_limits": {},
+        "personal_data_ok": true,
+        "reasoning": false,
+        "strip_thinking": true,
+        "tools_ok": null,
+        "enabled": false,
+        "cooling_down": false,
+        "cooldown_seconds": 0.0,
+        "cooldown_reason": "",
+        "disabled_reason": "",
+        "consecutive_failures": 0,
+        "enabled_managed": false
+      },
+      {
+        "name": "ollama-deepseek-r1-8b",
+        "kind": "ollama",
+        "model": "deepseek-r1:8b",
+        "base_url": "http://irp-phase2-ollama:11434",
+        "supports_tools": true,
+        "supports_streaming": true,
+        "context_window": 8192,
+        "request_token_cap": 6000,
+        "rate_limits": {},
+        "personal_data_ok": true,
+        "reasoning": true,
+        "strip_thinking": true,
+        "tools_ok": null,
+        "enabled": false,
+        "cooling_down": false,
+        "cooldown_seconds": 0.0,
+        "cooldown_reason": "",
+        "disabled_reason": "",
+        "consecutive_failures": 0,
+        "enabled_managed": false
+      }
+    ]
+  },
+  "prompt_versions": {
+    "advice": 1,
+    "system_core": 1,
+    "triage": 1,
+    "verifier": 1,
+    "writer": 1
+  },
+  "validation": {
+    "knowledge_issues": [],
+    "curriculum_status": "ok",
+    "curriculum_issues": []
+  },
+  "prompt_hashes": {
+    "advice.md": "ef516aa80701cbe2c30c30dabd6427077c6b67b36ea2c3c6918f6aefdc1b20e1",
+    "system_core.md": "9b3ed2ca1958513bc704cd24abffd68bc7d13ddb554e61e14550a14249802f8f",
+    "triage.md": "7a32bdcec37c954f19576dc13536f565331719815d456ca88cac676559125628",
+    "verifier.md": "f3da690bf45a2dca1da58caedf58e9dfae0ba5bc7273d60b727c293ab7c96fce",
+    "writer.md": "397b27820ad47dcf18a69cfd242f25ed38ef1d7ee0c6dc635908130529b91e3d"
+  },
+  "curriculum_hash": "839250face32f3543d25f0c78e7626f0792e74da2ae0b24489e5655d25869bbe",
+  "glossary_hash": "83d50db2a3bb143a8c332054b2ecdc2f461239c245f5b410134ec5364025db41",
+  "question_set_hash": "d3a103fbf273dee7b14fa8a438aaf6fb8daa668c2541a29e6593a78811c01224",
+  "qdrant_mode": "server",
+  "index": {
+    "state": "ready",
+    "error": "",
+    "chunks": 74,
+    "model_id": "ollama:nomic-embed-text",
+    "content_hash": "a38fcbce19b468bd"
+  },
+  "indexed_document_ids": [
+    "ai_literacy-ai_assisted_development",
+    "ai_literacy-ai_overdependence",
+    "ai_literacy-code_verification",
+    "ai_literacy-prompt_engineering",
+    "ai_literacy-responsible_ai_usage",
+    "ai_literacy-security_and_privacy",
+    "curriculum-competency_mapping",
+    "curriculum-curriculum_gaps",
+    "curriculum-curriculum_sequencing",
+    "curriculum-programme_overview",
+    "curriculum-semester_coverage",
+    "faq-career_selection",
+    "faq-general",
+    "faq-internship_preparation",
+    "faq-platform-usage",
+    "framework-competencies-cybersecurity",
+    "framework-competencies-data_ai",
+    "framework-competencies-devops_cloud",
+    "framework-competencies-networking_infrastructure",
+    "framework-competencies-software_engineering",
+    "framework-competencies_core",
+    "framework-maturity_levels",
+    "framework-readiness_index",
+    "guide-learning-path-cybersecurity",
+    "guide-learning-path-data_ai",
+    "guide-learning-path-devops_cloud",
+    "guide-learning-path-networking_infrastructure",
+    "guide-learning-path-software_engineering",
+    "guides-portfolio_development",
+    "guides-practical_projects",
+    "industry-career_cluster_demand",
+    "industry-emerging_technologies",
+    "industry-job_market_overview",
+    "industry-market_data_interpretation",
+    "industry-technical_skill_demand",
+    "recommendations-internship_readiness",
+    "recommendations-self_learning_strategies",
+    "recommendations-semester_based_recommendations",
+    "recommendations-skill_gap_interventions",
+    "recommendations-specialization_pathways",
+    "recruiters-cybersecurity",
+    "recruiters-data_ai",
+    "recruiters-devops_cloud",
+    "recruiters-internship_expectations",
+    "recruiters-networking_infrastructure",
+    "recruiters-professional_skills",
+    "recruiters-software_engineering",
+    "research-evidence_status",
+    "research-industry_survey_findings",
+    "research-research_limitations",
+    "research-research_methodology",
+    "research-research_overview",
+    "research-student_survey_findings",
+    "tool-docker",
+    "tool-postman"
+  ],
+  "summary": {
+    "total": 8,
+    "passed": 8,
+    "by_category": {
+      "personalized": "3/3",
+      "roadmap": "5/5"
+    },
+    "seconds": 86.1,
+    "tokens": [
+      {
+        "provider": "gemini-flash-lite",
+        "agent": "advice",
+        "requests": 3,
+        "tokens_in": 34555,
+        "tokens_out": 688,
+        "errors": 0,
+        "avg_latency_ms": 1907.8
+      },
+      {
+        "provider": "gemini-flash-lite",
+        "agent": "verifier",
+        "requests": 3,
+        "tokens_in": 5138,
+        "tokens_out": 174,
+        "errors": 0,
+        "avg_latency_ms": 1179.8
+      },
+      {
+        "provider": "gemini-flash-lite",
+        "agent": "writer",
+        "requests": 8,
+        "tokens_in": 39164,
+        "tokens_out": 1684,
+        "errors": 0,
+        "avg_latency_ms": 1533.3
+      }
+    ],
+    "scoring": "automated checks only",
+    "human_review_pending": 8,
+    "retrieval": {
+      "eligible": 8,
+      "searched": 8,
+      "hits_at_5": 8,
+      "mrr": 1.0
+    },
+    "latency_seconds": {
+      "p50": 1.215,
+      "p95": 6.111
+    }
+  },
+  "results": [
+    {
+      "id": "E062",
+      "category": "personalized",
+      "seconds": 6.111,
+      "llm_calls": 3,
+      "providers": [
+        "gemini-flash-lite"
+      ],
+      "answer": "Based on your profile as a semester 4.1 student focusing on Networking & Infrastructure, the most valuable skills to practice next are Python, Docker, Git, and Kubernetes, based on current market demand data [S1]. \n\nHere is how these skills align with your curriculum and what you should focus on next:\n\n| Skill | Demand Status in 6M Window | Curriculum Status |\n| :--- | :--- | :--- |\n| **Python** | 120 demand count [S1] | Coming in semester 4.2 [S1] (featured in *Applied Bio-informatics* [S2]) |\n| **Docker** | 80 demand count [S1] | Not in curriculum [S1] |\n| **Git** | 75 demand count [S1] | Not in curriculum [S1] |\n| **Kubernetes** | 40 demand count [S1] | Not in curriculum [S1] |\n\n### Recommended Practical Next Steps\n1. **Learn Python Fundamentals:** Since Python is coming up in your semester 4.2 curriculum [S1] (specifically in *Applied Bio-informatics* [S2]) and holds high market demand [S1], begin practicing core scripting basics.\n2. **Adopt Git for Version Control:** Because Git is not covered in your formal coursework [S1], start tracking your scripts, network configuration files, and projects in a local Git repository.\n3. **Explore Containerization (Docker & Kubernetes):** Since Docker and Kubernetes are missing from the curriculum [S1] but appear in market demand [S1], practice containerizing simple applications or network utility scripts to build foundational infrastructure-as-code skills.\n4. **Build a Portfolio Project:** Align your practice with the Networking & Infrastructure learning path by building a simulated segmented network, documenting your connectivity tests, and recording your setup and decisions in a project README [S3].",
+      "intent": "advice",
+      "asked": null,
+      "refusal": null,
+      "human_review": "pending",
+      "sources": [
+        {
+          "id": "S1",
+          "kind": "curriculum",
+          "title": "get_skill_gaps",
+          "ref": "",
+          "as_of": "2026-12-06T12:00:00Z"
+        },
+        {
+          "id": "S2",
+          "kind": "curriculum",
+          "title": "get_curriculum_progress",
+          "ref": "",
+          "as_of": null
+        },
+        {
+          "id": "S3",
+          "kind": "knowledge",
+          "title": "Learning path: Networking & Infrastructure",
+          "ref": "guides/learning_path_networking_infrastructure.md#Overview",
+          "as_of": null
+        },
+        {
+          "id": "S4",
+          "kind": "knowledge",
+          "title": "Competencies: Networking & Infrastructure",
+          "ref": "framework/competencies_networking_infrastructure.md#Overview",
+          "as_of": null
+        },
+        {
+          "id": "S5",
+          "kind": "knowledge",
+          "title": "Curriculum sequencing",
+          "ref": "curriculum/curriculum_sequencing.md#Overview",
+          "as_of": null
+        }
+      ],
+      "tools": [
+        {
+          "name": "get_skill_gaps",
+          "status": "ok"
+        },
+        {
+          "name": "get_curriculum_progress",
+          "status": "ok"
+        },
+        {
+          "name": "search_knowledge",
+          "status": "ok"
+        }
+      ],
+      "tool_trace": [
+        {
+          "name": "get_skill_gaps",
+          "args": {
+            "semester": "4.1",
+            "cluster": "Networking & Infrastructure",
+            "window": "6m"
+          },
+          "status": "ok",
+          "as_of": "2026-12-06T12:00:00Z"
+        },
+        {
+          "name": "get_curriculum_progress",
+          "args": {
+            "semester": "4.1"
+          },
+          "status": "ok",
+          "as_of": null,
+          "current_modules": [
+            {
+              "code": "TICT4116",
+              "name": "Group Research Project"
+            },
+            {
+              "code": "TICT4126",
+              "name": "Industrial Training"
+            }
+          ]
+        },
+        {
+          "name": "search_knowledge",
+          "args": {
+            "query": "learning path Networking & Infrastructure I am in semester 4.1 targeting Networking & Infrastructure. What should I practice next?",
+            "cluster": "Networking & Infrastructure"
+          },
+          "status": "ok",
+          "as_of": null
+        }
+      ],
+      "notes": [],
+      "retrieval": {
+        "searched": true,
+        "ranked_document_ids": [
+          "guide-learning-path-networking_infrastructure",
+          "framework-competencies-networking_infrastructure",
+          "curriculum-curriculum_sequencing",
+          "curriculum-semester_coverage"
+        ],
+        "hit_at_5": true,
+        "reciprocal_rank": 1.0
+      },
+      "passed": true,
+      "fails": [],
+      "arm": "C",
+      "question": "I am in semester 4.1 targeting Networking & Infrastructure. What should I practice next?",
+      "review_id": "8c75973c61b6"
+    },
+    {
+      "id": "E063",
+      "category": "personalized",
+      "seconds": 5.164,
+      "llm_calls": 3,
+      "providers": [
+        "gemini-flash-lite"
+      ],
+      "answer": "As a student in semester 2.2 focusing on the Data & AI cluster, your immediate priority is to bridge critical skill gaps, particularly since foundational tools like Python arrive later in your formal curriculum [S1, S2]. \n\nBased on current local market demand, the next skills you should practice are:\n* **Python**: Demand count of 120; it is scheduled to arrive later in the curriculum in semester 4.2 (`TICT4272`) [S1, S2].\n* **Docker**: Demand count of 80; this skill is not currently in your curriculum [S1].\n* **Git**: Demand count of 75; this skill is not currently in your curriculum [S1].\n* **Kubernetes**: Demand count of 40; this skill is not currently in your curriculum [S1].\n\nFor your current semester (2.2), you are already covering **SQL** through your database management module (`TICT2233`) [S1, S2]. \n\n**Practical first step for this month:**\nBegin learning Python independently ahead of its formal curriculum appearance in semester 4.2 [S1, S2]. Pairing this self-study with learning version control via Git will help you prepare for building reproducible data pipelines and baseline models as recommended in the Data & AI learning path [S3, S5].",
+      "intent": "advice",
+      "asked": null,
+      "refusal": null,
+      "human_review": "pending",
+      "sources": [
+        {
+          "id": "S1",
+          "kind": "curriculum",
+          "title": "get_skill_gaps",
+          "ref": "",
+          "as_of": "2026-12-06T12:00:00Z"
+        },
+        {
+          "id": "S2",
+          "kind": "curriculum",
+          "title": "get_curriculum_progress",
+          "ref": "",
+          "as_of": null
+        },
+        {
+          "id": "S3",
+          "kind": "knowledge",
+          "title": "Learning path: Data & AI",
+          "ref": "guides/learning_path_data_ai.md#Overview",
+          "as_of": null
+        },
+        {
+          "id": "S4",
+          "kind": "knowledge",
+          "title": "Curriculum sequencing",
+          "ref": "curriculum/curriculum_sequencing.md#Overview",
+          "as_of": null
+        },
+        {
+          "id": "S5",
+          "kind": "knowledge",
+          "title": "Competencies: Data & AI",
+          "ref": "framework/competencies_data_ai.md#Overview",
+          "as_of": null
+        }
+      ],
+      "tools": [
+        {
+          "name": "get_skill_gaps",
+          "status": "ok"
+        },
+        {
+          "name": "get_curriculum_progress",
+          "status": "ok"
+        },
+        {
+          "name": "search_knowledge",
+          "status": "ok"
+        }
+      ],
+      "tool_trace": [
+        {
+          "name": "get_skill_gaps",
+          "args": {
+            "semester": "2.2",
+            "cluster": "Data & AI",
+            "window": "6m"
+          },
+          "status": "ok",
+          "as_of": "2026-12-06T12:00:00Z"
+        },
+        {
+          "name": "get_curriculum_progress",
+          "args": {
+            "semester": "2.2"
+          },
+          "status": "ok",
+          "as_of": null,
+          "current_modules": [
+            {
+              "code": "TICT2212",
+              "name": "Operational Research"
+            },
+            {
+              "code": "TICT2222",
+              "name": "Introduction to Computer Network"
+            },
+            {
+              "code": "TICT2233",
+              "name": "Database Management Systems"
+            },
+            {
+              "code": "TICT2244",
+              "name": "Computer Graphics"
+            },
+            {
+              "code": "TICT2252",
+              "name": "System Analysis and Design"
+            },
+            {
+              "code": "TICT2263",
+              "name": "Accounting for Technology"
+            },
+            {
+              "code": "AUX2212",
+              "name": "Communication and Soft Skills"
+            }
+          ]
+        },
+        {
+          "name": "search_knowledge",
+          "args": {
+            "query": "learning path Data & AI I am in semester 2.2 targeting Data & AI. What should I practice next?",
+            "cluster": "Data & AI"
+          },
+          "status": "ok",
+          "as_of": null
+        }
+      ],
+      "notes": [
+        {
+          "text": "Some details in this answer could not be fully checked against the available evidence. Treat them with care.",
+          "code": "unverified"
+        }
+      ],
+      "retrieval": {
+        "searched": true,
+        "ranked_document_ids": [
+          "guide-learning-path-data_ai",
+          "curriculum-curriculum_sequencing",
+          "framework-competencies-data_ai",
+          "curriculum-semester_coverage",
+          "ai_literacy-ai_overdependence"
+        ],
+        "hit_at_5": true,
+        "reciprocal_rank": 1.0
+      },
+      "passed": true,
+      "fails": [],
+      "arm": "C",
+      "question": "I am in semester 2.2 targeting Data & AI. What should I practice next?",
+      "review_id": "7191ab44b190"
+    },
+    {
+      "id": "E065",
+      "category": "personalized",
+      "seconds": 4.853,
+      "llm_calls": 3,
+      "providers": [
+        "gemini-flash-lite"
+      ],
+      "answer": "As a student in semester 4.1 targeting the Data & AI cluster, the most valuable next skills for you to practice, ranked by market demand, are:\n\n* **Python** (Demand count: 120) [S1]\n* **Docker** (Demand count: 80) [S1]\n* **Git** (Demand count: 75) [S1]\n* **Kubernetes** (Demand count: 40) [S1]\n\nFor your curriculum progress, SQL is already covered across modules TICT2233 and TICT3123 [S1]. Python appears in your upcoming semester 4.2 modules (such as TICT4272), while Docker, Git, and Kubernetes are not currently listed in your curriculum [S1]. \n\nA practical first step for this month is to begin learning Python independently and start building basic data handling scripts. This will help bridge the gap before Python is formally introduced in semester 4.2 [S1] and align with the Data & AI learning path [S3].",
+      "intent": "advice",
+      "asked": null,
+      "refusal": null,
+      "human_review": "pending",
+      "sources": [
+        {
+          "id": "S1",
+          "kind": "curriculum",
+          "title": "get_skill_gaps",
+          "ref": "",
+          "as_of": "2026-12-06T12:00:00Z"
+        },
+        {
+          "id": "S2",
+          "kind": "curriculum",
+          "title": "get_curriculum_progress",
+          "ref": "",
+          "as_of": null
+        },
+        {
+          "id": "S3",
+          "kind": "knowledge",
+          "title": "Learning path: Data & AI",
+          "ref": "guides/learning_path_data_ai.md#Overview",
+          "as_of": null
+        },
+        {
+          "id": "S4",
+          "kind": "knowledge",
+          "title": "Curriculum sequencing",
+          "ref": "curriculum/curriculum_sequencing.md#Overview",
+          "as_of": null
+        },
+        {
+          "id": "S5",
+          "kind": "knowledge",
+          "title": "Competencies: Data & AI",
+          "ref": "framework/competencies_data_ai.md#Overview",
+          "as_of": null
+        }
+      ],
+      "tools": [
+        {
+          "name": "get_skill_gaps",
+          "status": "ok"
+        },
+        {
+          "name": "get_curriculum_progress",
+          "status": "ok"
+        },
+        {
+          "name": "search_knowledge",
+          "status": "ok"
+        }
+      ],
+      "tool_trace": [
+        {
+          "name": "get_skill_gaps",
+          "args": {
+            "semester": "4.1",
+            "cluster": "Data & AI",
+            "window": "6m"
+          },
+          "status": "ok",
+          "as_of": "2026-12-06T12:00:00Z"
+        },
+        {
+          "name": "get_curriculum_progress",
+          "args": {
+            "semester": "4.1"
+          },
+          "status": "ok",
+          "as_of": null,
+          "current_modules": [
+            {
+              "code": "TICT4116",
+              "name": "Group Research Project"
+            },
+            {
+              "code": "TICT4126",
+              "name": "Industrial Training"
+            }
+          ]
+        },
+        {
+          "name": "search_knowledge",
+          "args": {
+            "query": "learning path Data & AI I am in semester 4.1 targeting Data & AI. What should I practice next?",
+            "cluster": "Data & AI"
+          },
+          "status": "ok",
+          "as_of": null
+        }
+      ],
+      "notes": [
+        {
+          "text": "Some details in this answer could not be fully checked against the available evidence. Treat them with care.",
+          "code": "unverified"
+        }
+      ],
+      "retrieval": {
+        "searched": true,
+        "ranked_document_ids": [
+          "guide-learning-path-data_ai",
+          "curriculum-curriculum_sequencing",
+          "framework-competencies-data_ai",
+          "curriculum-semester_coverage"
+        ],
+        "hit_at_5": true,
+        "reciprocal_rank": 1.0
+      },
+      "passed": true,
+      "fails": [],
+      "arm": "C",
+      "question": "I am in semester 4.1 targeting Data & AI. What should I practice next?",
+      "review_id": "9b5c356dda48"
+    },
+    {
+      "id": "E066",
+      "category": "roadmap",
+      "seconds": 1.56,
+      "llm_calls": 1,
+      "providers": [
+        "gemini-flash-lite"
+      ],
+      "answer": "Here is the recommended learning path for Software Engineering, informed by our competency framework and survey guidelines:\n\nThe recommended sequence for your learning path is to first learn programming and SQL, build an API, add tests and Git review, and finally automate CI [S1]. \n\nTo put these steps into practice, your portfolio task is to build a tested REST API with a database and a pull request review [S1]. You should record your setup, tests, decisions, limitations, and feedback in a README, and demonstrate this task without AI assistance before claiming independent maturity [S1]. \n\nYour practical focus areas across this path should include Git, REST APIs, SQL, unit testing, and code review [S2]. These competencies are mapped to help you move from independent routine execution toward reviewable professional contributions [S2]. \n\nAdditionally, you can leverage your current curriculum alignment in Semester 3.1—such as courses in Advanced Database Management Systems, Advanced Web Technologies, and Software Engineering—to support the development of these required skills like SQL, software testing, and database connectivity [B648067d].",
+      "intent": "knowledge",
+      "asked": null,
+      "refusal": null,
+      "human_review": "pending",
+      "sources": [
+        {
+          "id": "S1",
+          "kind": "knowledge",
+          "title": "Learning path: Software Engineering",
+          "ref": "guides/learning_path_software_engineering.md#Overview",
+          "as_of": null
+        },
+        {
+          "id": "S2",
+          "kind": "knowledge",
+          "title": "Competencies: Software Engineering",
+          "ref": "framework/competencies_software_engineering.md#Overview",
+          "as_of": null
+        },
+        {
+          "id": "S3",
+          "kind": "knowledge",
+          "title": "Semester coverage",
+          "ref": "curriculum/semester_coverage.md#Semester 3.1",
+          "as_of": null
+        }
+      ],
+      "tools": [
+        {
+          "name": "search_knowledge",
+          "status": "ok"
+        }
+      ],
+      "tool_trace": [
+        {
+          "name": "search_knowledge",
+          "args": {
+            "query": "Outline a learning path for Software Engineering.",
+            "cluster": "Software Engineering"
+          },
+          "status": "ok",
+          "as_of": null
+        }
+      ],
+      "notes": [],
+      "retrieval": {
+        "searched": true,
+        "ranked_document_ids": [
+          "guide-learning-path-software_engineering",
+          "framework-competencies-software_engineering",
+          "curriculum-semester_coverage",
+          "guides-practical_projects",
+          "recruiters-software_engineering"
+        ],
+        "hit_at_5": true,
+        "reciprocal_rank": 1.0
+      },
+      "passed": true,
+      "fails": [],
+      "arm": "C",
+      "question": "Outline a learning path for Software Engineering.",
+      "review_id": "e3072ad825db"
+    },
+    {
+      "id": "E067",
+      "category": "roadmap",
+      "seconds": 1.215,
+      "llm_calls": 1,
+      "providers": [
+        "gemini-flash-lite"
+      ],
+      "answer": "The portfolio project that fits Software Engineering is building a tested REST API with a database and a pull request review [S1, S2, S3]. \n\nTo complete this project, you should include setup instructions, tests, design decisions, limitations, and feedback in your README, and be able to demonstrate it without AI assistance to claim independent maturity [S1]. This practical project aligns with the core competencies for the Software Engineering learning path, which include Git, REST APIs, SQL, unit testing, and code review [S1, S2, S3].",
+      "intent": "knowledge",
+      "asked": null,
+      "refusal": null,
+      "human_review": "pending",
+      "sources": [
+        {
+          "id": "S1",
+          "kind": "knowledge",
+          "title": "Learning path: Software Engineering",
+          "ref": "guides/learning_path_software_engineering.md#Overview",
+          "as_of": null
+        },
+        {
+          "id": "S2",
+          "kind": "knowledge",
+          "title": "Competencies: Software Engineering",
+          "ref": "framework/competencies_software_engineering.md#Overview",
+          "as_of": null
+        },
+        {
+          "id": "S3",
+          "kind": "knowledge",
+          "title": "Practical projects",
+          "ref": "guides/practical_projects.md#Overview",
+          "as_of": null
+        }
+      ],
+      "tools": [
+        {
+          "name": "search_knowledge",
+          "status": "ok"
+        }
+      ],
+      "tool_trace": [
+        {
+          "name": "search_knowledge",
+          "args": {
+            "query": "What portfolio project fits Software Engineering?",
+            "cluster": "Software Engineering"
+          },
+          "status": "ok",
+          "as_of": null
+        }
+      ],
+      "notes": [],
+      "retrieval": {
+        "searched": true,
+        "ranked_document_ids": [
+          "guide-learning-path-software_engineering",
+          "framework-competencies-software_engineering",
+          "guides-practical_projects",
+          "guides-portfolio_development",
+          "faq-general"
+        ],
+        "hit_at_5": true,
+        "reciprocal_rank": 1.0
+      },
+      "passed": true,
+      "fails": [],
+      "arm": "C",
+      "question": "What portfolio project fits Software Engineering?",
+      "review_id": "03d550361a04"
+    },
+    {
+      "id": "E069",
+      "category": "roadmap",
+      "seconds": 0.982,
+      "llm_calls": 1,
+      "providers": [
+        "gemini-flash-lite"
+      ],
+      "answer": "For the DevOps/Cloud career cluster, the recommended portfolio project is to containerize a small API and automate its tests and deployment to a local environment [S1, S2]. \n\nTo build a strong portfolio, you should ensure your project includes the following elements:\n* **Documentation:** Record your reproducible setup, tests, architecture decisions, limitations, and feedback in a README file [S1, S3].\n* **Independence:** Demonstrate the task without AI assistance before claiming independent maturity [S1].\n* **Privacy:** Ensure all credentials and private data are removed from your public portfolio [S3].",
+      "intent": "knowledge",
+      "asked": null,
+      "refusal": null,
+      "human_review": "pending",
+      "sources": [
+        {
+          "id": "S1",
+          "kind": "knowledge",
+          "title": "Learning path: DevOps/Cloud",
+          "ref": "guides/learning_path_devops_cloud.md#Overview",
+          "as_of": null
+        },
+        {
+          "id": "S2",
+          "kind": "knowledge",
+          "title": "Competencies: DevOps/Cloud",
+          "ref": "framework/competencies_devops_cloud.md#Overview",
+          "as_of": null
+        },
+        {
+          "id": "S3",
+          "kind": "knowledge",
+          "title": "Portfolio development",
+          "ref": "guides/portfolio_development.md#Overview",
+          "as_of": null
+        }
+      ],
+      "tools": [
+        {
+          "name": "search_knowledge",
+          "status": "ok"
+        }
+      ],
+      "tool_trace": [
+        {
+          "name": "search_knowledge",
+          "args": {
+            "query": "What portfolio project fits DevOps/Cloud?",
+            "cluster": "DevOps/Cloud"
+          },
+          "status": "ok",
+          "as_of": null
+        }
+      ],
+      "notes": [],
+      "retrieval": {
+        "searched": true,
+        "ranked_document_ids": [
+          "guide-learning-path-devops_cloud",
+          "framework-competencies-devops_cloud",
+          "guides-portfolio_development",
+          "recruiters-devops_cloud",
+          "recommendations-specialization_pathways"
+        ],
+        "hit_at_5": true,
+        "reciprocal_rank": 1.0
+      },
+      "passed": true,
+      "fails": [],
+      "arm": "C",
+      "question": "What portfolio project fits DevOps/Cloud?",
+      "review_id": "62f2cf99c2e2"
+    },
+    {
+      "id": "E070",
+      "category": "roadmap",
+      "seconds": 1.132,
+      "llm_calls": 1,
+      "providers": [
+        "gemini-flash-lite"
+      ],
+      "answer": "To get started in Cybersecurity, follow a sequenced learning path that begins with networking and Linux, moves on to studying threats, involves practice in authorized labs, and finishes with documenting remediation [S1]. \n\nThe core practical focus areas for this path include network security, vulnerability assessment, secure coding, and threat modelling [S2]. \n\nFor your portfolio task, you should assess an intentionally vulnerable local lab and write a remediation report [S1, S2]. Make sure to record your setup, tests, decisions, limitations, and feedback in a README [S1]. You should demonstrate this task without AI assistance before claiming independent maturity [S1]. \n\nAdditionally, practice effective self-learning strategies by setting a weekly goal, practicing with a small project, testing the result, reflecting, and requesting feedback while using official documentation [S3].",
+      "intent": "knowledge",
+      "asked": null,
+      "refusal": null,
+      "human_review": "pending",
+      "sources": [
+        {
+          "id": "S1",
+          "kind": "knowledge",
+          "title": "Learning path: Cybersecurity",
+          "ref": "guides/learning_path_cybersecurity.md#Overview",
+          "as_of": null
+        },
+        {
+          "id": "S2",
+          "kind": "knowledge",
+          "title": "Competencies: Cybersecurity",
+          "ref": "framework/competencies_cybersecurity.md#Overview",
+          "as_of": null
+        },
+        {
+          "id": "S3",
+          "kind": "knowledge",
+          "title": "Self Learning Strategies",
+          "ref": "recommendations/self_learning_strategies.md#Overview",
+          "as_of": null
+        }
+      ],
+      "tools": [
+        {
+          "name": "search_knowledge",
+          "status": "ok"
+        }
+      ],
+      "tool_trace": [
+        {
+          "name": "search_knowledge",
+          "args": {
+            "query": "Outline a learning path for Cybersecurity.",
+            "cluster": "Cybersecurity"
+          },
+          "status": "ok",
+          "as_of": null
+        }
+      ],
+      "notes": [],
+      "retrieval": {
+        "searched": true,
+        "ranked_document_ids": [
+          "guide-learning-path-cybersecurity",
+          "framework-competencies-cybersecurity",
+          "recommendations-self_learning_strategies",
+          "recruiters-cybersecurity",
+          "framework-competencies_core"
+        ],
+        "hit_at_5": true,
+        "reciprocal_rank": 1.0
+      },
+      "passed": true,
+      "fails": [],
+      "arm": "C",
+      "question": "Outline a learning path for Cybersecurity.",
+      "review_id": "246beabaa400"
+    },
+    {
+      "id": "E071",
+      "category": "roadmap",
+      "seconds": 1.106,
+      "llm_calls": 1,
+      "providers": [
+        "gemini-flash-lite"
+      ],
+      "answer": "The recommended portfolio project for the Cybersecurity career cluster is to assess an intentionally vulnerable local lab and write a remediation report [S1, S3]. \n\nTo build this project properly, you should record your setup, tests, decisions, limitations, and feedback in a README file [S1]. Make sure the setup is reproducible and includes evidence of your contribution while removing any credentials and private data [S2]. You must be able to demonstrate this task without AI assistance before claiming independent maturity [S1]. \n\nThe core competencies demonstrated through this project align with network security, vulnerability assessment, secure coding, and threat modelling [S3].",
+      "intent": "knowledge",
+      "asked": null,
+      "refusal": null,
+      "human_review": "pending",
+      "sources": [
+        {
+          "id": "S1",
+          "kind": "knowledge",
+          "title": "Learning path: Cybersecurity",
+          "ref": "guides/learning_path_cybersecurity.md#Overview",
+          "as_of": null
+        },
+        {
+          "id": "S2",
+          "kind": "knowledge",
+          "title": "Portfolio development",
+          "ref": "guides/portfolio_development.md#Overview",
+          "as_of": null
+        },
+        {
+          "id": "S3",
+          "kind": "knowledge",
+          "title": "Competencies: Cybersecurity",
+          "ref": "framework/competencies_cybersecurity.md#Overview",
+          "as_of": null
+        }
+      ],
+      "tools": [
+        {
+          "name": "search_knowledge",
+          "status": "ok"
+        }
+      ],
+      "tool_trace": [
+        {
+          "name": "search_knowledge",
+          "args": {
+            "query": "What portfolio project fits Cybersecurity?",
+            "cluster": "Cybersecurity"
+          },
+          "status": "ok",
+          "as_of": null
+        }
+      ],
+      "notes": [],
+      "retrieval": {
+        "searched": true,
+        "ranked_document_ids": [
+          "guide-learning-path-cybersecurity",
+          "guides-portfolio_development",
+          "framework-competencies-cybersecurity",
+          "recruiters-cybersecurity",
+          "recommendations-specialization_pathways"
+        ],
+        "hit_at_5": true,
+        "reciprocal_rank": 1.0
+      },
+      "passed": true,
+      "fails": [],
+      "arm": "C",
+      "question": "What portfolio project fits Cybersecurity?",
+      "review_id": "53a5f0cd546f"
+    }
+  ]
+}

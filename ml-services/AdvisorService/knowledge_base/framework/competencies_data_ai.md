@@ -1,10 +1,11 @@
 ---
 id: framework-competencies-data_ai
-title: "Competencies: Data & AI"
+title: 'Competencies: Data & AI'
 type: framework
-cluster: "Data & AI"
-status: draft
-last_reviewed: 2026-11-13
+cluster: Data & AI
+status: approved
+last_reviewed: '2026-12-06'
 ---
-## Overview
-TODO(user): add the competency framework content for Data & AI. Nothing has been invented here.
+# Data & AI competencies
+
+Proposed practical focus: Python, SQL, ETL, model evaluation and MLOps. Apply the common four-level rubric to observable tasks. Suggested demonstration: Build a reproducible data pipeline and evaluate a baseline model. Level 3 requires independent routine execution; level 4 requires reviewable professional contribution. These are guidance, not validated cluster thresholds.

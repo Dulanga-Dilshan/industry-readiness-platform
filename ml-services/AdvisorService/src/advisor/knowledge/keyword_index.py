@@ -29,10 +29,11 @@ class KeywordIndex:
         docs = [tokenize(c[1]) or ["_"] for c in chunks]
         self.bm25 = BM25Okapi(docs) if docs else None
 
-    def search(self, query: str, limit: int = 10) -> list[tuple[str, float]]:
+    def search(self, query: str, limit: int = 10, allowed_ids: set[str] | None = None) -> list[tuple[str, float]]:
         toks = tokenize(query)
         if not self.bm25 or not toks:
             return []
         scores = self.bm25.get_scores(toks)
-        ranked = sorted(zip(self.ids, scores), key=lambda x: -x[1])
-        return [(i, float(s)) for i, s in ranked[:limit] if s > 0]
+        candidates = ((i, float(s)) for i, s in zip(self.ids, scores)
+                      if s > 0 and (allowed_ids is None or i in allowed_ids))
+        return sorted(candidates, key=lambda x: -x[1])[:limit]

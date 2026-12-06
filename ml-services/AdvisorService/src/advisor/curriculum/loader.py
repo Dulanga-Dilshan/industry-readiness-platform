@@ -18,6 +18,7 @@ class Module:
     clusters: list[str]
     level: str
     optional: bool = False
+    handbook_skills: list[str] = field(default_factory=list)
 
 
 @dataclass
@@ -32,6 +33,8 @@ class Curriculum:
     program_name: str
     version: str
     semesters: list[Semester]
+    competency_mapping_status: str = ""
+    skill_aliases: dict[str, str] = field(default_factory=dict)
 
     def index_of(self, semester_id: str) -> int | None:
         for i, s in enumerate(self.semesters):
@@ -85,6 +88,9 @@ def build_curriculum(data: dict) -> Curriculum:
         mods = [Module(code=str(m.get("code", "")), name=str(m.get("name", "")), credits=float(m.get("credits") or 0),
                        topics=list(m.get("topics") or []), skills=list(m.get("skills") or []),
                        clusters=list(m.get("clusters") or []), level=str(m.get("level", "")),
-                       optional=bool(m.get("optional", False))) for m in (s.get("modules") or [])]
+                       optional=bool(m.get("optional", False)), handbook_skills=list(m.get("handbook_skills") or []))
+                for m in (s.get("modules") or [])]
         sems.append(Semester(str(s.get("id", "")), mods))
-    return Curriculum(str(prog.get("id", "")), str(prog.get("name", "")), str(prog.get("version", "")), sems)
+    return Curriculum(str(prog.get("id", "")), str(prog.get("name", "")), str(prog.get("version", "")), sems,
+                      data.get("competency_mapping_status", ""),
+                      {alias.casefold(): skill for alias, skill in (data.get("skill_aliases") or {}).items()})

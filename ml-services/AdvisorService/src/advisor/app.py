@@ -34,7 +34,7 @@ from advisor.config.settings import OLLAMA_MODEL_FLAGS, Settings, default_provid
 from advisor.curriculum.tools import CurriculumTools
 from advisor.curriculum.validator import load_curriculum, load_glossary
 from advisor.knowledge.bootstrap import KnowledgeIndex
-from advisor.knowledge.loader import load_kb
+from advisor.knowledge.loader import TYPES, load_kb
 from advisor.knowledge.tools import search_knowledge, search_user_memory
 from advisor.memory.extract import (EXTRACT_SYSTEM, clean_summary, merge_facts, parse_json, validate_facts)
 from advisor.memory.profile_store import ProfileStore
@@ -149,7 +149,7 @@ class AdvisorApp:
         register_backend_tools(r, self.backend)
 
         async def sk(a, ctx):
-            return await search_knowledge(self.kb, a)
+            return await search_knowledge(self.kb, a, ctx.knowledge_ranks, ctx.knowledge_candidates)
 
         async def wsr(a, ctx):
             return await self.web.search(a["query"], a.get("kind", "general"), ctx.profile)
@@ -171,7 +171,7 @@ class AdvisorApp:
         s = lambda **kw: {"type": "string", **kw}
         r.register(Tool("search_knowledge", "Search the approved knowledge base.",
                         {"type": "object", "properties": {"query": s(maxLength=300), "cluster": s(enum=CLUSTERS),
-                                                          "type": s(enum=["framework", "guide", "tool", "recruiter", "faq"])},
+                                                          "type": s(enum=sorted(TYPES))},
                          "required": ["query"]}, sk, "knowledge"))
         r.register(Tool("web_search", "Search the web or Wikipedia.",
                         {"type": "object", "properties": {"query": s(maxLength=200), "kind": s(enum=["definition", "general"])},
@@ -179,7 +179,8 @@ class AdvisorApp:
         r.register(Tool("web_fetch", "Fetch a page returned by web_search.",
                         {"type": "object", "properties": {"url": s(maxLength=500)}, "required": ["url"]}, wf, "web"))
         r.register(Tool("get_curriculum_progress", "Completed, current and upcoming modules for a semester.",
-                        {"type": "object", "properties": {"semester": s(maxLength=8)}, "required": ["semester"]}, cp, "curriculum"))
+                        {"type": "object", "properties": {"semester": s(maxLength=8)}, "required": ["semester"]},
+                        cp, "curriculum", result_list_limit=128))
         r.register(Tool("get_skill_gaps", "Market-demanded skills not yet covered by the student's modules.",
                         {"type": "object", "properties": {"semester": s(maxLength=8), "cluster": s(enum=CLUSTERS),
                                                           "window": s(enum=WINDOWS)}, "required": ["semester", "cluster"]},

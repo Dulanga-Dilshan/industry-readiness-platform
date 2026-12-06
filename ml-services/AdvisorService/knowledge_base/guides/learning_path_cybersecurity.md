@@ -1,24 +1,13 @@
 ---
 id: guide-learning-path-cybersecurity
-title: "Learning path: Cybersecurity"
+title: 'Learning path: Cybersecurity'
 type: guide
-cluster: "Cybersecurity"
-status: draft
-last_reviewed: 2026-11-13
+cluster: Cybersecurity
+status: approved
+last_reviewed: '2026-12-06'
 ---
-> DRAFT generated from general knowledge. Review every claim before approving.
+# Cybersecurity learning path
 
-## Foundations
-Learn networking (TCP/IP, DNS, HTTP), Linux and one scripting language. Security work builds on understanding how normal systems behave.
+General learning guidance informed by the competency framework and survey. Sequence: Learn networking and Linux; study threats; practice in authorized labs; document remediation.
 
-## Core security concepts
-Study the CIA triad, authentication and authorisation, cryptography basics, common web vulnerabilities (OWASP Top 10) and secure coding.
-
-## Hands-on practice
-Use legal practice labs and capture-the-flag platforms. Learn a traffic analysis tool such as Wireshark and a vulnerability scanner. Only test systems you own or have written permission to test.
-
-## Defensive skills
-Learn log analysis, SIEM concepts, incident response steps and basic hardening of Linux and Windows systems.
-
-## Certifications
-Entry certifications can help structure study (for example Security+ or similar). (verify: current certification names, cost and local employer preference)
+Portfolio task: Assess an intentionally vulnerable local lab and write a remediation report. Record setup, tests, decisions, limitations and feedback in a README. Demonstrate the task without AI assistance before claiming independent maturity. Adapt to current semester, available time and skill evidence; use curriculum and live market tools for exact coverage and current demand.

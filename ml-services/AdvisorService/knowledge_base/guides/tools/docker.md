@@ -1,18 +1,15 @@
 ---
 id: tool-docker
-title: "Docker"
+title: Docker
 type: tool
-cluster: "DevOps/Cloud"
-status: draft
-last_reviewed: 2026-11-13
+cluster: DevOps/Cloud
+status: approved
+last_reviewed: '2026-12-06'
 ---
-> DRAFT generated from general knowledge. Review before approving.
+# Docker
 
 ## What it is
-Docker packages an application and its dependencies into a container image so it runs the same way on any machine with Docker.
+Docker builds images that package an application with its runtime and dependencies. A container is a running instance of an image. [Docker container guide](https://docs.docker.com/learn/content/what-is-a-container/)
 
 ## How to start
-Write a Dockerfile for a small app, build the image, run a container, then use docker compose to run the app together with a database. Learn images versus containers, volumes and port mapping.
-
-## Where it appears in jobs
-DevOps, cloud and backend roles commonly list it. (verify: frequency in the scraped postings)
+Write a Dockerfile for a small app, build an image, and run a container. Publish the app's port for a local smoke test. Use Compose when the app also needs a service such as a database. AdvisorService uses a Dockerfile for its image and Compose to run alongside Qdrant.

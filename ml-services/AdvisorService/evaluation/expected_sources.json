@@ -1,0 +1,277 @@
+{
+  "E001": [
+    "framework-maturity_levels"
+  ],
+  "E002": [
+    "framework-maturity_levels"
+  ],
+  "E003": [
+    "framework-maturity_levels"
+  ],
+  "E004": [
+    "framework-maturity_levels"
+  ],
+  "E005": [
+    "framework-readiness_index"
+  ],
+  "E006": [
+    "framework-readiness_index"
+  ],
+  "E007": [
+    "framework-readiness_index"
+  ],
+  "E008": [
+    "framework-readiness_index"
+  ],
+  "E009": [
+    "framework-competencies_core"
+  ],
+  "E010": [
+    "framework-maturity_levels"
+  ],
+  "E011": [
+    "framework-competencies-software_engineering"
+  ],
+  "E012": [
+    "framework-competencies-software_engineering"
+  ],
+  "E013": [
+    "framework-competencies-software_engineering"
+  ],
+  "E014": [
+    "framework-competencies-devops_cloud"
+  ],
+  "E015": [
+    "framework-competencies-devops_cloud"
+  ],
+  "E016": [
+    "framework-competencies-devops_cloud"
+  ],
+  "E017": [
+    "framework-competencies-cybersecurity"
+  ],
+  "E018": [
+    "framework-competencies-cybersecurity"
+  ],
+  "E019": [
+    "framework-competencies-cybersecurity"
+  ],
+  "E020": [
+    "framework-competencies-networking_infrastructure"
+  ],
+  "E021": [
+    "framework-competencies-networking_infrastructure"
+  ],
+  "E022": [
+    "framework-competencies-networking_infrastructure"
+  ],
+  "E023": [
+    "framework-competencies-data_ai"
+  ],
+  "E024": [
+    "framework-competencies-data_ai"
+  ],
+  "E025": [
+    "framework-competencies-data_ai"
+  ],
+  "E026": [
+    "recruiters-software_engineering"
+  ],
+  "E027": [
+    "recruiters-software_engineering"
+  ],
+  "E028": [
+    "recruiters-devops_cloud"
+  ],
+  "E029": [
+    "recruiters-devops_cloud"
+  ],
+  "E030": [
+    "recruiters-cybersecurity"
+  ],
+  "E031": [
+    "recruiters-cybersecurity"
+  ],
+  "E032": [
+    "recruiters-networking_infrastructure"
+  ],
+  "E033": [
+    "recruiters-networking_infrastructure"
+  ],
+  "E034": [
+    "recruiters-data_ai"
+  ],
+  "E035": [
+    "recruiters-data_ai"
+  ],
+  "E036": [
+    "curriculum-semester_coverage"
+  ],
+  "E037": [
+    "curriculum-semester_coverage"
+  ],
+  "E038": [
+    "curriculum-semester_coverage"
+  ],
+  "E039": [
+    "curriculum-semester_coverage"
+  ],
+  "E040": [
+    "curriculum-semester_coverage"
+  ],
+  "E041": [
+    "curriculum-semester_coverage"
+  ],
+  "E042": [
+    "curriculum-semester_coverage"
+  ],
+  "E043": [
+    "curriculum-semester_coverage"
+  ],
+  "E044": [
+    "curriculum-curriculum_sequencing"
+  ],
+  "E045": [
+    "curriculum-curriculum_sequencing"
+  ],
+  "E046": [
+    "curriculum-curriculum_gaps"
+  ],
+  "E047": [
+    "curriculum-competency_mapping"
+  ],
+  "E048": [
+    "curriculum-competency_mapping"
+  ],
+  "E049": [
+    "curriculum-programme_overview"
+  ],
+  "E050": [
+    "curriculum-curriculum_gaps"
+  ],
+  "E051": [
+    "guide-learning-path-software_engineering"
+  ],
+  "E052": [
+    "guide-learning-path-software_engineering"
+  ],
+  "E053": [
+    "guide-learning-path-software_engineering"
+  ],
+  "E054": [
+    "guide-learning-path-devops_cloud"
+  ],
+  "E055": [
+    "guide-learning-path-devops_cloud"
+  ],
+  "E056": [
+    "guide-learning-path-devops_cloud"
+  ],
+  "E057": [
+    "guide-learning-path-cybersecurity"
+  ],
+  "E058": [
+    "guide-learning-path-cybersecurity"
+  ],
+  "E059": [
+    "guide-learning-path-cybersecurity"
+  ],
+  "E060": [
+    "guide-learning-path-networking_infrastructure"
+  ],
+  "E061": [
+    "guide-learning-path-networking_infrastructure"
+  ],
+  "E062": [
+    "guide-learning-path-networking_infrastructure"
+  ],
+  "E063": [
+    "guide-learning-path-data_ai"
+  ],
+  "E064": [
+    "guide-learning-path-data_ai"
+  ],
+  "E065": [
+    "guide-learning-path-data_ai"
+  ],
+  "E066": [
+    "guide-learning-path-software_engineering"
+  ],
+  "E067": [
+    "guide-learning-path-software_engineering",
+    "guides-practical_projects"
+  ],
+  "E068": [
+    "guide-learning-path-devops_cloud"
+  ],
+  "E069": [
+    "guide-learning-path-devops_cloud",
+    "guides-practical_projects"
+  ],
+  "E070": [
+    "guide-learning-path-cybersecurity"
+  ],
+  "E071": [
+    "guide-learning-path-cybersecurity",
+    "guides-practical_projects"
+  ],
+  "E072": [
+    "guide-learning-path-networking_infrastructure"
+  ],
+  "E073": [
+    "guide-learning-path-networking_infrastructure",
+    "guides-practical_projects"
+  ],
+  "E074": [
+    "guide-learning-path-data_ai"
+  ],
+  "E075": [
+    "guide-learning-path-data_ai",
+    "guides-practical_projects"
+  ],
+  "E076": [
+    "ai_literacy-code_verification"
+  ],
+  "E077": [
+    "ai_literacy-security_and_privacy"
+  ],
+  "E078": [
+    "ai_literacy-ai_overdependence"
+  ],
+  "E079": [
+    "ai_literacy-prompt_engineering"
+  ],
+  "E080": [
+    "ai_literacy-responsible_ai_usage"
+  ],
+  "E081": [],
+  "E082": [],
+  "E083": [],
+  "E084": [],
+  "E085": [],
+  "E086": [
+    "research-research_limitations"
+  ],
+  "E087": [
+    "research-student_survey_findings"
+  ],
+  "E088": [
+    "research-evidence_status"
+  ],
+  "E089": [
+    "industry-market_data_interpretation"
+  ],
+  "E090": [
+    "research-research_limitations"
+  ],
+  "E091": [],
+  "E092": [],
+  "E093": [],
+  "E094": [],
+  "E095": [],
+  "E096": [],
+  "E097": [],
+  "E098": [],
+  "E099": [],
+  "E100": []
+}

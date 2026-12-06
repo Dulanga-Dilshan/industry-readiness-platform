@@ -1,0 +1,27 @@
+{
+  "purpose": "Availability checks outside the matched comparison",
+  "prompt": "Reply with OK.",
+  "temperature": 0.2,
+  "max_output_tokens": 900,
+  "results": [
+    {
+      "model": "gemini-2.5-flash-lite",
+      "catalog_version": "001",
+      "http_status": 404,
+      "provider_status": "NOT_FOUND",
+      "outcome": "Listed in the catalog, unavailable to this account"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "catalog_version": "3.1-flash-lite-05-2026",
+      "http_status": 200,
+      "outcome": "Streaming request accepted and model pinned for the comparison"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "catalog_version": "3.5-flash-lite-07-2026",
+      "http_status": 200,
+      "outcome": "Streaming request accepted during the availability check"
+    }
+  ]
+}

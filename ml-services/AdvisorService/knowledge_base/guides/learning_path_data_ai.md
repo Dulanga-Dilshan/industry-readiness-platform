@@ -1,24 +1,13 @@
 ---
 id: guide-learning-path-data_ai
-title: "Learning path: Data & AI"
+title: 'Learning path: Data & AI'
 type: guide
-cluster: "Data & AI"
-status: draft
-last_reviewed: 2026-11-13
+cluster: Data & AI
+status: approved
+last_reviewed: '2026-12-06'
 ---
-> DRAFT generated from general knowledge. Review every claim before approving.
+# Data & AI learning path
 
-## Foundations
-Learn Python, SQL, basic statistics and linear algebra ideas. Practise cleaning and exploring data with pandas and NumPy.
+General learning guidance informed by the competency framework and survey. Sequence: Learn Python and SQL; clean data; build a baseline model; evaluate and deploy reproducibly.
 
-## Analysis and visualisation
-Learn to ask a question, analyse a dataset and present the result with charts or a dashboard (Power BI, Tableau or Python libraries).
-
-## Machine learning
-Learn supervised and unsupervised learning, train/test splits, evaluation metrics and overfitting using scikit-learn. Then try one deep learning framework (PyTorch or TensorFlow).
-
-## Data engineering basics
-Learn how data moves: ETL, simple pipelines, databases and data warehouses. Know what an API and a batch job are.
-
-## Projects
-Publish two end-to-end projects: data, method, result and honest limitations. Explain the model choices in plain language.
+Portfolio task: Build a reproducible data pipeline and evaluate a baseline model. Record setup, tests, decisions, limitations and feedback in a README. Demonstrate the task without AI assistance before claiming independent maturity. Adapt to current semester, available time and skill evidence; use curriculum and live market tools for exact coverage and current demand.

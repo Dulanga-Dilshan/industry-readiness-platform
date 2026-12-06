@@ -312,6 +312,45 @@ async def test_eval_runner_passes_on_fakes():
     assert len(r.load_questions()) >= 30
 
 
+async def test_legacy_fixture_outages_are_independent_of_earlier_healthy_cases():
+    app, _ = await make_app()
+    original_cache = app.backend_client.cache
+    runner = EvalRunner(app)
+    run_id = runner.start({"ids": ["d05", "d06", "a01", "a05"]})["run_id"]
+    for _ in range(100):
+        run = runner.runs[run_id]
+        if run["state"] != "running":
+            break
+        await asyncio.sleep(0.05)
+    assert run["state"] == "done"
+    outages = [row for row in run["results"] if row["id"] in {"d06", "a05"}]
+    assert len(outages) == 2 and all(row["passed"] for row in outages), outages
+    assert app.backend_client.cache is original_cache
+
+
+async def test_development_eval_route_keeps_the_held_out_split_separate(rest):
+    app, _, client = rest
+    questions = (await client.get("/advisor/eval/questions?suite=development", headers=HA)).json()
+    assert len(questions) == 75 and {q["split"] for q in questions} == {"development"}
+    rejected = await client.post("/advisor/eval/run", headers=HA, json={"suite": "held_out"})
+    assert rejected.status_code == 422
+    rejected = await client.post("/advisor/eval/run", headers=HA, json={"suite": "development", "ids": ["E004"]})
+    assert rejected.status_code == 422
+    old_limit = app.limiter.per_user
+    started = await client.post("/advisor/eval/run", headers=HA, json={"suite": "development", "ids": ["E001"]})
+    run_id = started.json()["run_id"]
+    for _ in range(100):
+        run = (await client.get(f"/advisor/eval/runs/{run_id}", headers=HA)).json()
+        if run["state"] != "running":
+            break
+        await asyncio.sleep(0.05)
+    assert run["state"] == "done"
+    assert run["summary"]["retrieval"]["eligible"] == 1
+    assert run["summary"]["human_review_pending"] == 1
+    assert run["results"][0]["id"] == "E001"
+    assert app.limiter.per_user == old_limit
+
+
 async def test_capacity_test():
     app, brain = await make_app()
     res = await EvalRunner(app).capacity_test({"concurrent": 6})

@@ -81,3 +81,7 @@ Android
 iOS
 QA
 Unit Testing
+HTML/CSS
+React Native
+Routing & Switching
+Test Automation

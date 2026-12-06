@@ -226,6 +226,17 @@ def test_estimator_uses_measured_average():
     assert rep["gemini"]["answers_left_estimate"] is None
 
 
+def test_quota_expires_token_and_request_reports_independently():
+    clock = Clock()
+    quota = QuotaTracker(QuotaLedger(clock=clock), {"groq": {"tpm": 8000}}, clock=clock)
+    quota.observe_headers("groq", {"x-ratelimit-remaining-requests": "995", "x-ratelimit-reset-requests": "1h",
+                                   "x-ratelimit-remaining-tokens": "25", "x-ratelimit-reset-tokens": "5s"})
+    assert quota.is_low("groq", 100)
+    clock.t += 6
+    assert not quota.is_low("groq", 100)
+    assert quota.report(["groq"])["groq"]["requests_left"] == 995
+
+
 async def test_router_skips_provider_when_quota_low_and_logs_ledger():
     clock = Clock()
     led = QuotaLedger(clock=lambda: clock.t)

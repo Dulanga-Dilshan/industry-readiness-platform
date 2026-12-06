@@ -32,8 +32,11 @@ class CurriculumTools:
 
     @staticmethod
     def _mod(m) -> dict:
-        return {"code": m.code, "name": m.name, "level": m.level, "optional": m.optional, "skills": m.skills,
+        data = {"code": m.code, "name": m.name, "level": m.level, "optional": m.optional, "skills": m.skills,
                 "topics": m.topics}
+        if m.handbook_skills:
+            data["handbook_skills"] = m.handbook_skills
+        return data
 
     def _split(self, semester: str):
         cur: Curriculum = self.state.curriculum
@@ -57,6 +60,8 @@ class CurriculumTools:
                 "current": [self._mod(m) for m in current],
                 "upcoming": [{**self._mod(m), "semester": sid} for sid, m in upcoming],
                 "skills_covered": covered}
+        if self.state.curriculum.competency_mapping_status:
+            data["program"]["competency_mapping_status"] = self.state.curriculum.competency_mapping_status
         return ToolResult.ok(data)
 
     async def get_skill_gaps(self, semester: str | None, cluster: str, top_skills_fn: TopSkillsFn,
@@ -86,7 +91,7 @@ class CurriculumTools:
         covered, gaps, missing = [], [], []
         for it in demand.data["items"]:
             sk, count = it["skill"], it.get("count")
-            key = sk.lower()
+            key = self.state.curriculum.skill_aliases.get(sk.casefold(), sk).casefold()
             if key in covered_map:
                 covered.append({"skill": sk, "demand_count": count, "modules": covered_map[key]})
             else:

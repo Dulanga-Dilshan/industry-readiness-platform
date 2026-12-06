@@ -17,21 +17,30 @@ OFFTOPIC = re.compile(r"\b(recipe|cook|football|cricket score|movie|song lyrics|
                       r"medical|diagnos|lawsuit|politic|election|dating|poem|joke|homework in (history|biology))\b", re.I)
 CAREER_WORDS = re.compile(r"\b(career|job|jobs|skill|skills|learn|study|course|certif|salary|intern|resume|cv|interview|"
                           r"developer|engineer|analyst|admin|it|tech|software|code|coding|programming|module|semester|"
-                          r"curriculum|degree|university|framework|tool|cloud|data|network|security|devops)\b", re.I)
-DATA_WORDS = re.compile(r"\b(how many|number of|demand|trend|trending|top skills|most (demanded|wanted|popular)|"
+                              r"curriculum|degree|university|framework|tool|cloud|data|network|security|devops|"
+                              r"competenc(?:y|ies)|maturity|readiness|learning path|portfolio|ai|coding prompt|"
+                              r"supervisors?|survey|corpus|syllabus|module[s]?)\b", re.I)
+DATA_WORDS = re.compile(r"\b(how many|number of|demand|trend|trending|top (?:[\w&/]+ ){0,4}skills|most (demanded|wanted|popular)|"
                         r"job (postings|listings|openings)|openings|vacancies|hiring|posted|share of|percent|jobs? (for|in|near))\b", re.I)
 CURRICULUM_WORDS = re.compile(r"\b(my (modules|courses|curriculum|semester)|which modules|skill gaps?|what am i missing|"
-                              r"gaps? in my|am i (ready|covered)|my degree)\b", re.I)
-ADVICE_WORDS = re.compile(r"\b(what should i (learn|study|do|focus)|roadmap|career plan|which (cluster|path|career)|"
-                          r"should i (learn|choose|become|pick)|how (do|can) i (become|get into|start|prepare)|"
-                          r"next steps?|plan for me|advice)\b", re.I)
-KNOWLEDGE_WORDS = re.compile(r"\b(what is|what's|what are|explain|difference between|define|how does|how do|how to|"
+                              r"gaps? in my|am i (ready|covered)|my degree|what (modules|courses) (have i|am i|do i))\b", re.I)
+ADVICE_WORDS = re.compile(r"\b(what should i (learn|study|do|focus|practice)|roadmap|career plan|which (cluster|path|career)|"
+                          r"should i (learn|choose|become|pick)|how (do|can) i (become|get into|start(?! learning\b)|prepare)|"
+                          r"what (career )?skills should i (learn|study|practice)|next steps?|plan for me|advice)\b", re.I)
+KNOWLEDGE_WORDS = re.compile(r"\b(what is|what's|what are|what does|explain|difference between|define|how does|how do|how to|"
                              r"tell me about|meaning of)\b", re.I)
+RESEARCH_WORDS = re.compile(r"\b(?:surveys?|respondents?|supervisors?|cohorts?|historical (?:corpus|postings)|"
+                            r"student (?:responses|scores)|readiness index|competency gap|"
+                            r"modules? (?:are mapped|in the mapping))\b", re.I)
+SEMESTER_LOOKUP = re.compile(r"\b(listed|modules?|courses?)\b", re.I)
+HANDBOOK_LOOKUP = re.compile(r"\b(?:which|what) (?:module|course) (?:covers?|teaches?|introduces?|includes?)\b", re.I)
+PLATFORM_HELP = re.compile(r"\b(?:how does the (?:jobs? board|demand dashboard) work|"
+                           r"what does the (?:market performance page|demand dashboard) show)\b", re.I)
 HARD_PHRASES = ["compare", "plan", "explain why", "what should i learn", "roadmap", "step by step", "which is better"]
 WINDOWS = [(re.compile(r"\b(last|past) (24 hours|day)|today\b", re.I), "24h"),
            (re.compile(r"\b(last|past) (30 days|month)\b|this month\b", re.I), "30d"),
            (re.compile(r"\b(last|past) (year|12 months)|this year\b", re.I), "1y"),
-           (re.compile(r"\b(last|past) (6 months|half year)\b", re.I), "6m")]
+           (re.compile(r"\b(last|past|over) (?:the )?(?:6 months|six months|half year)\b", re.I), "6m")]
 SEMESTER = re.compile(r"\bsemester\s*(\d\.\d)\b|\b(\d\.\d)\s*semester\b", re.I)
 
 
@@ -44,6 +53,7 @@ class Triage:
     semester: str | None = None
     wants: set[str] = field(default_factory=set)      # data sub-intents: demand, top_skills, trend, jobs
     needs_llm: bool = False
+    explicit_window: bool = False
 
 
 def detect_cluster(text: str) -> str | None:
@@ -59,11 +69,12 @@ def detect_cluster(text: str) -> str | None:
     return best
 
 
+def explicit_window(text: str) -> str | None:
+    return next((window for pattern, window in WINDOWS if pattern.search(text)), None)
+
+
 def detect_window(text: str) -> str:
-    for pat, w in WINDOWS:
-        if pat.search(text):
-            return w
-    return "6m"
+    return explicit_window(text) or "6m"
 
 
 def detect_semester(text: str) -> str | None:
@@ -74,14 +85,17 @@ def detect_semester(text: str) -> str | None:
 def classify(question: str, long_words: int = 25, hard_words: list[str] | None = None,
              known_terms: set[str] | None = None) -> Triage:
     q = question.strip()
-    t = Triage(cluster=detect_cluster(q), window=detect_window(q), semester=detect_semester(q))
+    window = explicit_window(q)
+    t = Triage(cluster=detect_cluster(q), window=window or "6m", semester=detect_semester(q),
+               explicit_window=window is not None)
     low = q.lower()
     if CHITCHAT.match(q):
         t.intent = "chitchat"
         return t
     words = set(re.findall(r"[a-z0-9+#.]+", low))
     terms = known_terms or set()
-    it_term = (bool(CAREER_WORDS.search(q)) or any(t in words for t in terms if " " not in t and len(t) >= 3)
+    it_term = (t.cluster is not None or bool(CAREER_WORDS.search(q))
+               or any(t in words for t in terms if " " not in t and len(t) >= 3)
                or any(t in low for t in terms if " " in t))
     if OFFTOPIC.search(q) and not it_term:
         t.intent = "out_of_scope"
@@ -90,9 +104,13 @@ def classify(question: str, long_words: int = 25, hard_words: list[str] | None =
         t.intent = "advice"
     elif CURRICULUM_WORDS.search(q):
         t.intent = "curriculum"
+    elif RESEARCH_WORDS.search(q) or PLATFORM_HELP.search(q):
+        t.intent = "knowledge"
+    elif t.semester and SEMESTER_LOOKUP.search(q):
+        t.intent = "curriculum"
     elif DATA_WORDS.search(q):
         t.intent = "data"
-        if re.search(r"\b(trend|trending|over time|growing|grown|change)\b", low):
+        if re.search(r"\b(trend|trending|over time|growing|grown|chang(?:e|ed|ing))\b", low):
             t.wants.add("trend")
         if re.search(r"\b(top|most|skills)\b", low):
             t.wants.add("top_skills")

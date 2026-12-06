@@ -6,6 +6,7 @@ import json
 import logging
 import time
 import uuid
+from typing import Literal
 
 from fastapi import Depends, FastAPI, Header, HTTPException
 from fastapi.responses import PlainTextResponse, StreamingResponse
@@ -192,12 +193,15 @@ def create_rest_app(app) -> FastAPI:
     runner = EvalRunner(app)
 
     @api.get(f"{P}/eval/questions", dependencies=[Depends(need_admin)])
-    async def eval_questions():
-        return runner.load_questions()
+    async def eval_questions(suite: Literal["legacy", "development"] = "legacy"):
+        return runner.load_questions(suite)
 
     @api.post(f"{P}/eval/run", dependencies=[Depends(need_admin)])
     async def eval_run(body: dict | None = None):
-        return runner.start(body or {})
+        try:
+            return runner.start(body or {})
+        except ValueError as exc:
+            raise HTTPException(422, str(exc)) from exc
 
     @api.get(f"{P}/eval/runs/{{run_id}}", dependencies=[Depends(need_admin)])
     async def eval_status(run_id: str):

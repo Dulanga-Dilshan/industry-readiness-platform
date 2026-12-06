@@ -64,7 +64,9 @@ class KnowledgeIndex:
                 return {"state": "failed", "error": self.error}
 
     async def _ensure(self, force: bool) -> dict:
-        files = [f for f in load_kb(self.kb_dir) if f.approved and not f.problems]
+        loaded = load_kb(self.kb_dir)
+        invalid = {i.file for i in validate_kb(loaded) if i.level == "error"}
+        files = [f for f in loaded if f.approved and f.rel not in invalid]
         self.chunks = {}
         for f in files:
             for c in chunk_file(f):
@@ -118,17 +120,18 @@ class KnowledgeIndex:
             raise IndexMismatchError(
                 f"index was built with {self._meta.get('model_id')} but the active model is {self.embedder.model_id}")
 
-        def ok(p: dict) -> bool:
-            if type and p.get("type") != type:
-                return False
-            if cluster and p.get("cluster") not in (cluster, "all", "core"):
-                return False
-            return True
-
+        clusters = tuple(dict.fromkeys((cluster, "all", "core"))) if cluster else ()
+        filters = {"type": type} if type else {}
+        allowed_ids = {cid for cid, c in self.chunks.items()
+                       if (not type or c.payload["type"] == type)
+                       and (not clusters or c.payload["cluster"] in clusters)} if filters or clusters else None
         qv = (await self.embedder.embed([query], "query"))[0]
-        vec_hits = [h for h in await self.store.search(self.collection, qv, limit * 4) if ok(h.payload)]
-        kw_hits = [(i, s) for i, s in self.keyword.search(query, limit * 4)
-                   if i in self.chunks and ok(self.chunks[i].payload)]
+        candidate_limit = limit * 4
+        vector_filters = [{**filters, "cluster": value} for value in clusters] if clusters else [filters]
+        groups = await asyncio.gather(*(self.store.search(self.collection, qv, candidate_limit, filter=f)
+                                        for f in vector_filters))
+        vec_hits = sorted((hit for group in groups for hit in group), key=lambda h: -h.score)[:candidate_limit]
+        kw_hits = self.keyword.search(query, candidate_limit, allowed_ids)
         fused: dict[str, ChunkHit] = {}
         for rank, h in enumerate(vec_hits):
             fused[h.id] = ChunkHit(h.id, 1 / (RRF_K + rank + 1), h.score, 0.0, h.payload)

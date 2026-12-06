@@ -12,6 +12,17 @@ COPY pyproject.toml uv.lock* ./
 RUN uv sync --no-dev --no-install-project
 
 COPY src ./src
+COPY evaluation/evaluation_questions.json /tmp/evaluation_questions.json
+RUN python - <<'PY'
+import json
+from pathlib import Path
+
+cases = json.loads(Path("/tmp/evaluation_questions.json").read_text(encoding="utf-8"))
+target = Path("/app/evaluation/evaluation_questions.json")
+target.parent.mkdir()
+development = [case for case in cases if case["split"] == "development"]
+target.write_text(json.dumps(development), encoding="utf-8")
+PY
 
 
 FROM python:3.12-slim
@@ -21,6 +32,7 @@ RUN useradd --system --uid 10001 --no-create-home app \
 COPY --from=builder /app/.venv /app/.venv
 COPY --from=builder /app/src /app/src
 COPY knowledge_base /app/knowledge_base
+COPY --from=builder /app/evaluation /app/evaluation
 COPY curriculum /app/curriculum
 COPY data /app/data
 COPY contracts /app/contracts

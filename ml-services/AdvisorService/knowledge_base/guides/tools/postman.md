@@ -1,18 +1,15 @@
 ---
 id: tool-postman
-title: "Postman"
+title: Postman
 type: tool
-cluster: "Software Engineering"
-status: draft
-last_reviewed: 2026-11-13
+cluster: Software Engineering
+status: approved
+last_reviewed: '2026-12-06'
 ---
-> DRAFT generated from general knowledge. Review before approving.
+# Postman
 
 ## What it is
-Postman is a tool for sending HTTP requests to an API and inspecting the responses. Developers and QA engineers use it to try out and test REST APIs without writing a client first.
+Postman sends HTTP requests and lets you inspect the response status, headers, and body. You can reuse requests by saving them to a collection. [Postman request guide](https://learning.postman.com/docs/use/send-requests/create-requests/request-basics/)
 
 ## How to start
-Install Postman, create a collection, add a request (method, URL, headers, body), send it and read the status code and JSON body. Save requests in a collection and use environments for variables such as the base URL.
-
-## Where it appears in jobs
-API testing, backend development and QA roles often mention it. (verify: how often it appears in the scraped postings)
+Create a request with a method and URL, then add headers and a body as required by the API. For a local AdvisorService smoke test, send a GET to `/advisor/health` and inspect the JSON. Keep credentials and private data out of shared collections.

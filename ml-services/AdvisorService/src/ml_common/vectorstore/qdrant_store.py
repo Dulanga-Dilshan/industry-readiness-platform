@@ -24,7 +24,12 @@ def _filter(flt: dict[str, Any] | None):
 
 class QdrantVectorStore(VectorStore):
     def __init__(self, url: str | None = None, location: str | None = None):
-        self.client = AsyncQdrantClient(url=url) if url else AsyncQdrantClient(location=location or ":memory:")
+        if url:
+            self.client = AsyncQdrantClient(url=url)
+        elif location and location != ":memory:":
+            self.client = AsyncQdrantClient(path=location)
+        else:
+            self.client = AsyncQdrantClient(location=":memory:")
 
     async def ensure_collection(self, name, dim):
         if not await self.client.collection_exists(name):
