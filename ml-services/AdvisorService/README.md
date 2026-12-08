@@ -772,6 +772,12 @@ docker compose down -v
 
 ## Testing and evaluation
 
+### RO8 research handover
+
+The handover records the frozen development configuration and separates automated results from pending human scores. The reviewer package contains 75 Phase 2 responses, 141 blinded Phase 3 responses, the development answer key, and evidence with provenance. The 25 held-out cases remain reserved until the development review is complete and explicit authorization is recorded.
+
+[Final technical report](evaluation/handover/FINAL_TECHNICAL_REPORT.md) · [Final evaluation report](evaluation/handover/FINAL_EVALUATION_REPORT.md) · [Reviewer package](evaluation/handover/REVIEWER_PACKAGE.zip) · [Freeze and reproducibility instructions](evaluation/handover/REPRODUCIBILITY.md)
+
 Run the Python tests:
 
 ```powershell

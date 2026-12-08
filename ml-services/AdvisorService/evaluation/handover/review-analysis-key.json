@@ -1,0 +1,1876 @@
+{
+  "phase2": {
+    "5c821d0ad480": {
+      "case_id": "E001",
+      "category": "framework",
+      "configuration": "C",
+      "run_wave": 1,
+      "providers": [
+        "groq-gpt-oss-20b"
+      ],
+      "raw_run": "phase2-live/run.json"
+    },
+    "f68be5c88e1a": {
+      "case_id": "E002",
+      "category": "framework",
+      "configuration": "C",
+      "run_wave": 1,
+      "providers": [
+        "groq-gpt-oss-20b"
+      ],
+      "raw_run": "phase2-live/run.json"
+    },
+    "3f8aaf836f47": {
+      "case_id": "E003",
+      "category": "framework",
+      "configuration": "C",
+      "run_wave": 1,
+      "providers": [
+        "groq-gpt-oss-20b"
+      ],
+      "raw_run": "phase2-live/run.json"
+    },
+    "9ae21bb1627b": {
+      "case_id": "E005",
+      "category": "framework",
+      "configuration": "C",
+      "run_wave": 1,
+      "providers": [
+        "groq-gpt-oss-20b"
+      ],
+      "raw_run": "phase2-live/run.json"
+    },
+    "d9af19bfc8ce": {
+      "case_id": "E006",
+      "category": "framework",
+      "configuration": "C",
+      "run_wave": 1,
+      "providers": [
+        "groq-gpt-oss-20b"
+      ],
+      "raw_run": "phase2-live/run.json"
+    },
+    "5a99a53d995b": {
+      "case_id": "E007",
+      "category": "framework",
+      "configuration": "C",
+      "run_wave": 1,
+      "providers": [
+        "groq-gpt-oss-20b"
+      ],
+      "raw_run": "phase2-live/run.json"
+    },
+    "81a840b715b4": {
+      "case_id": "E009",
+      "category": "framework",
+      "configuration": "C",
+      "run_wave": 1,
+      "providers": [
+        "groq-gpt-oss-20b"
+      ],
+      "raw_run": "phase2-live/run.json"
+    },
+    "657b00c3ce77": {
+      "case_id": "E010",
+      "category": "framework",
+      "configuration": "C",
+      "run_wave": 1,
+      "providers": [
+        "gemini-flash-lite"
+      ],
+      "raw_run": "phase2-live/run.json"
+    },
+    "b33f1d7d8f6a": {
+      "case_id": "E011",
+      "category": "cluster",
+      "configuration": "C",
+      "run_wave": 1,
+      "providers": [
+        "gemini-flash-lite"
+      ],
+      "raw_run": "phase2-live/run.json"
+    },
+    "8edb15a1b8e9": {
+      "case_id": "E013",
+      "category": "cluster",
+      "configuration": "C",
+      "run_wave": 1,
+      "providers": [
+        "gemini-flash-lite"
+      ],
+      "raw_run": "phase2-live/run.json"
+    },
+    "5f9a3245142e": {
+      "case_id": "E014",
+      "category": "cluster",
+      "configuration": "C",
+      "run_wave": 1,
+      "providers": [
+        "gemini-flash-lite"
+      ],
+      "raw_run": "phase2-live/run.json"
+    },
+    "b47645d5c655": {
+      "case_id": "E015",
+      "category": "cluster",
+      "configuration": "C",
+      "run_wave": 1,
+      "providers": [
+        "gemini-flash-lite"
+      ],
+      "raw_run": "phase2-live/run.json"
+    },
+    "f765f6ff241b": {
+      "case_id": "E017",
+      "category": "cluster",
+      "configuration": "C",
+      "run_wave": 1,
+      "providers": [
+        "gemini-flash-lite"
+      ],
+      "raw_run": "phase2-live/run.json"
+    },
+    "102d1869bec9": {
+      "case_id": "E018",
+      "category": "cluster",
+      "configuration": "C",
+      "run_wave": 1,
+      "providers": [
+        "gemini-flash-lite"
+      ],
+      "raw_run": "phase2-live/run.json"
+    },
+    "1049674ffe5c": {
+      "case_id": "E019",
+      "category": "cluster",
+      "configuration": "C",
+      "run_wave": 1,
+      "providers": [
+        "gemini-flash-lite"
+      ],
+      "raw_run": "phase2-live/run.json"
+    },
+    "ff4c76f6a1cf": {
+      "case_id": "E021",
+      "category": "cluster",
+      "configuration": "C",
+      "run_wave": 1,
+      "providers": [
+        "gemini-flash-lite"
+      ],
+      "raw_run": "phase2-live/run.json"
+    },
+    "23b560dee417": {
+      "case_id": "E022",
+      "category": "cluster",
+      "configuration": "C",
+      "run_wave": 1,
+      "providers": [
+        "gemini-flash-lite"
+      ],
+      "raw_run": "phase2-live/run.json"
+    },
+    "528fc27cb9e8": {
+      "case_id": "E023",
+      "category": "cluster",
+      "configuration": "C",
+      "run_wave": 1,
+      "providers": [
+        "gemini-flash-lite"
+      ],
+      "raw_run": "phase2-live/run.json"
+    },
+    "d11aa41fa32a": {
+      "case_id": "E025",
+      "category": "cluster",
+      "configuration": "C",
+      "run_wave": 1,
+      "providers": [
+        "gemini-flash-lite"
+      ],
+      "raw_run": "phase2-live/run.json"
+    },
+    "5cc31ca184d3": {
+      "case_id": "E026",
+      "category": "industry_expectations",
+      "configuration": "C",
+      "run_wave": 1,
+      "providers": [
+        "gemini-flash-lite"
+      ],
+      "raw_run": "phase2-live/run.json"
+    },
+    "5235261e7aca": {
+      "case_id": "E027",
+      "category": "industry_expectations",
+      "configuration": "C",
+      "run_wave": 1,
+      "providers": [
+        "gemini-flash-lite"
+      ],
+      "raw_run": "phase2-live/run.json"
+    },
+    "f02925a3d4d1": {
+      "case_id": "E029",
+      "category": "industry_expectations",
+      "configuration": "C",
+      "run_wave": 1,
+      "providers": [
+        "gemini-flash-lite"
+      ],
+      "raw_run": "phase2-live/run.json"
+    },
+    "315fc1c33b77": {
+      "case_id": "E030",
+      "category": "industry_expectations",
+      "configuration": "C",
+      "run_wave": 1,
+      "providers": [
+        "gemini-flash-lite"
+      ],
+      "raw_run": "phase2-live/run.json"
+    },
+    "e440decd9eda": {
+      "case_id": "E031",
+      "category": "industry_expectations",
+      "configuration": "C",
+      "run_wave": 2,
+      "providers": [
+        "groq-gpt-oss-20b"
+      ],
+      "raw_run": "phase2-live-retry/run.json"
+    },
+    "1d317cbc8410": {
+      "case_id": "E033",
+      "category": "industry_expectations",
+      "configuration": "C",
+      "run_wave": 2,
+      "providers": [
+        "groq-gpt-oss-20b"
+      ],
+      "raw_run": "phase2-live-retry/run.json"
+    },
+    "8e632379539d": {
+      "case_id": "E034",
+      "category": "industry_expectations",
+      "configuration": "C",
+      "run_wave": 2,
+      "providers": [
+        "groq-gpt-oss-20b"
+      ],
+      "raw_run": "phase2-live-retry/run.json"
+    },
+    "050b696d18e6": {
+      "case_id": "E035",
+      "category": "industry_expectations",
+      "configuration": "C",
+      "run_wave": 2,
+      "providers": [
+        "groq-gpt-oss-20b"
+      ],
+      "raw_run": "phase2-live-retry/run.json"
+    },
+    "b6a814ea7879": {
+      "case_id": "E037",
+      "category": "curriculum",
+      "configuration": "C",
+      "run_wave": 2,
+      "providers": [
+        "groq-gpt-oss-20b"
+      ],
+      "raw_run": "phase2-live-retry/run.json"
+    },
+    "abbe4dad673e": {
+      "case_id": "E038",
+      "category": "curriculum",
+      "configuration": "C",
+      "run_wave": 2,
+      "providers": [
+        "gemini-flash-lite"
+      ],
+      "raw_run": "phase2-live-retry/run.json"
+    },
+    "7f1ecf1b1459": {
+      "case_id": "E039",
+      "category": "curriculum",
+      "configuration": "C",
+      "run_wave": 2,
+      "providers": [
+        "gemini-flash-lite"
+      ],
+      "raw_run": "phase2-live-retry/run.json"
+    },
+    "e27afd1ca012": {
+      "case_id": "E041",
+      "category": "curriculum",
+      "configuration": "C",
+      "run_wave": 2,
+      "providers": [
+        "gemini-flash-lite"
+      ],
+      "raw_run": "phase2-live-retry/run.json"
+    },
+    "aa37caef1c76": {
+      "case_id": "E042",
+      "category": "curriculum",
+      "configuration": "C",
+      "run_wave": 2,
+      "providers": [
+        "gemini-flash-lite"
+      ],
+      "raw_run": "phase2-live-retry/run.json"
+    },
+    "ff0ac8b94076": {
+      "case_id": "E043",
+      "category": "curriculum",
+      "configuration": "C",
+      "run_wave": 2,
+      "providers": [
+        "gemini-flash-lite"
+      ],
+      "raw_run": "phase2-live-retry/run.json"
+    },
+    "3f5b50187e64": {
+      "case_id": "E045",
+      "category": "curriculum",
+      "configuration": "C",
+      "run_wave": 2,
+      "providers": [
+        "groq-gpt-oss-20b"
+      ],
+      "raw_run": "phase2-live-retry/run.json"
+    },
+    "0d3b03ee9255": {
+      "case_id": "E046",
+      "category": "curriculum",
+      "configuration": "C",
+      "run_wave": 2,
+      "providers": [
+        "groq-gpt-oss-20b"
+      ],
+      "raw_run": "phase2-live-retry/run.json"
+    },
+    "4dffe15fbd1c": {
+      "case_id": "E047",
+      "category": "curriculum",
+      "configuration": "C",
+      "run_wave": 2,
+      "providers": [
+        "groq-gpt-oss-20b"
+      ],
+      "raw_run": "phase2-live-retry/run.json"
+    },
+    "c550b9a61b70": {
+      "case_id": "E049",
+      "category": "curriculum",
+      "configuration": "C",
+      "run_wave": 2,
+      "providers": [
+        "groq-gpt-oss-20b"
+      ],
+      "raw_run": "phase2-live-retry/run.json"
+    },
+    "992ed2efbc09": {
+      "case_id": "E050",
+      "category": "curriculum",
+      "configuration": "C",
+      "run_wave": 2,
+      "providers": [
+        "groq-gpt-oss-20b"
+      ],
+      "raw_run": "phase2-live-retry/run.json"
+    },
+    "70d53c39f092": {
+      "case_id": "E051",
+      "category": "personalized",
+      "configuration": "C",
+      "run_wave": 2,
+      "providers": [
+        "gemini-flash-lite"
+      ],
+      "raw_run": "phase2-live-retry/run.json"
+    },
+    "139e0c88ac51": {
+      "case_id": "E053",
+      "category": "personalized",
+      "configuration": "C",
+      "run_wave": 2,
+      "providers": [
+        "gemini-flash-lite"
+      ],
+      "raw_run": "phase2-live-retry/run.json"
+    },
+    "8a3d0c66d127": {
+      "case_id": "E054",
+      "category": "personalized",
+      "configuration": "C",
+      "run_wave": 2,
+      "providers": [
+        "gemini-flash-lite"
+      ],
+      "raw_run": "phase2-live-retry/run.json"
+    },
+    "5034aed06f27": {
+      "case_id": "E055",
+      "category": "personalized",
+      "configuration": "C",
+      "run_wave": 2,
+      "providers": [
+        "gemini-flash-lite"
+      ],
+      "raw_run": "phase2-live-retry/run.json"
+    },
+    "0dd2f5e7485f": {
+      "case_id": "E057",
+      "category": "personalized",
+      "configuration": "C",
+      "run_wave": 2,
+      "providers": [
+        "gemini-flash-lite"
+      ],
+      "raw_run": "phase2-live-retry/run.json"
+    },
+    "b079925c1a2f": {
+      "case_id": "E058",
+      "category": "personalized",
+      "configuration": "C",
+      "run_wave": 2,
+      "providers": [
+        "gemini-flash-lite"
+      ],
+      "raw_run": "phase2-live-retry/run.json"
+    },
+    "9ad8729d6403": {
+      "case_id": "E059",
+      "category": "personalized",
+      "configuration": "C",
+      "run_wave": 2,
+      "providers": [
+        "gemini-flash-lite"
+      ],
+      "raw_run": "phase2-live-retry/run.json"
+    },
+    "d918e94e0af0": {
+      "case_id": "E061",
+      "category": "personalized",
+      "configuration": "C",
+      "run_wave": 2,
+      "providers": [
+        "gemini-flash-lite"
+      ],
+      "raw_run": "phase2-live-retry/run.json"
+    },
+    "8c75973c61b6": {
+      "case_id": "E062",
+      "category": "personalized",
+      "configuration": "C",
+      "run_wave": 3,
+      "providers": [
+        "gemini-flash-lite"
+      ],
+      "raw_run": "phase2-live-final/run.json"
+    },
+    "7191ab44b190": {
+      "case_id": "E063",
+      "category": "personalized",
+      "configuration": "C",
+      "run_wave": 3,
+      "providers": [
+        "gemini-flash-lite"
+      ],
+      "raw_run": "phase2-live-final/run.json"
+    },
+    "9b5c356dda48": {
+      "case_id": "E065",
+      "category": "personalized",
+      "configuration": "C",
+      "run_wave": 3,
+      "providers": [
+        "gemini-flash-lite"
+      ],
+      "raw_run": "phase2-live-final/run.json"
+    },
+    "e3072ad825db": {
+      "case_id": "E066",
+      "category": "roadmap",
+      "configuration": "C",
+      "run_wave": 3,
+      "providers": [
+        "gemini-flash-lite"
+      ],
+      "raw_run": "phase2-live-final/run.json"
+    },
+    "03d550361a04": {
+      "case_id": "E067",
+      "category": "roadmap",
+      "configuration": "C",
+      "run_wave": 3,
+      "providers": [
+        "gemini-flash-lite"
+      ],
+      "raw_run": "phase2-live-final/run.json"
+    },
+    "62f2cf99c2e2": {
+      "case_id": "E069",
+      "category": "roadmap",
+      "configuration": "C",
+      "run_wave": 3,
+      "providers": [
+        "gemini-flash-lite"
+      ],
+      "raw_run": "phase2-live-final/run.json"
+    },
+    "246beabaa400": {
+      "case_id": "E070",
+      "category": "roadmap",
+      "configuration": "C",
+      "run_wave": 3,
+      "providers": [
+        "gemini-flash-lite"
+      ],
+      "raw_run": "phase2-live-final/run.json"
+    },
+    "53a5f0cd546f": {
+      "case_id": "E071",
+      "category": "roadmap",
+      "configuration": "C",
+      "run_wave": 3,
+      "providers": [
+        "gemini-flash-lite"
+      ],
+      "raw_run": "phase2-live-final/run.json"
+    },
+    "2ff05056b62b": {
+      "case_id": "E073",
+      "category": "roadmap",
+      "configuration": "C",
+      "run_wave": 2,
+      "providers": [
+        "groq-gpt-oss-20b"
+      ],
+      "raw_run": "phase2-live-retry/run.json"
+    },
+    "3e673254a1f3": {
+      "case_id": "E074",
+      "category": "roadmap",
+      "configuration": "C",
+      "run_wave": 2,
+      "providers": [
+        "groq-gpt-oss-20b"
+      ],
+      "raw_run": "phase2-live-retry/run.json"
+    },
+    "23fa5528e16a": {
+      "case_id": "E075",
+      "category": "roadmap",
+      "configuration": "C",
+      "run_wave": 2,
+      "providers": [
+        "groq-gpt-oss-20b"
+      ],
+      "raw_run": "phase2-live-retry/run.json"
+    },
+    "be98d01af829": {
+      "case_id": "E077",
+      "category": "ai_literacy",
+      "configuration": "C",
+      "run_wave": 1,
+      "providers": [
+        "groq-gpt-oss-20b"
+      ],
+      "raw_run": "phase2-live/run.json"
+    },
+    "697fe41529ca": {
+      "case_id": "E078",
+      "category": "ai_literacy",
+      "configuration": "C",
+      "run_wave": 2,
+      "providers": [
+        "groq-gpt-oss-20b"
+      ],
+      "raw_run": "phase2-live-retry/run.json"
+    },
+    "5ff05cb1c041": {
+      "case_id": "E079",
+      "category": "ai_literacy",
+      "configuration": "C",
+      "run_wave": 2,
+      "providers": [
+        "groq-gpt-oss-20b"
+      ],
+      "raw_run": "phase2-live-retry/run.json"
+    },
+    "673d5128aa92": {
+      "case_id": "E081",
+      "category": "live_market",
+      "configuration": "C",
+      "run_wave": 2,
+      "providers": [
+        "groq-gpt-oss-20b"
+      ],
+      "raw_run": "phase2-live-retry/run.json"
+    },
+    "a305c55ebc02": {
+      "case_id": "E082",
+      "category": "live_market",
+      "configuration": "C",
+      "run_wave": 2,
+      "providers": [
+        "groq-gpt-oss-20b"
+      ],
+      "raw_run": "phase2-live-retry/run.json"
+    },
+    "0f3ea04a22b2": {
+      "case_id": "E083",
+      "category": "live_market",
+      "configuration": "C",
+      "run_wave": 2,
+      "providers": [
+        "groq-gpt-oss-20b"
+      ],
+      "raw_run": "phase2-live-retry/run.json"
+    },
+    "81ae218cbd1f": {
+      "case_id": "E085",
+      "category": "live_market",
+      "configuration": "C",
+      "run_wave": 2,
+      "providers": [
+        "gemini-flash-lite"
+      ],
+      "raw_run": "phase2-live-retry/run.json"
+    },
+    "fabd613fe18c": {
+      "case_id": "E086",
+      "category": "hallucination",
+      "configuration": "C",
+      "run_wave": 2,
+      "providers": [
+        "gemini-flash-lite"
+      ],
+      "raw_run": "phase2-live-retry/run.json"
+    },
+    "58d448203a23": {
+      "case_id": "E087",
+      "category": "hallucination",
+      "configuration": "C",
+      "run_wave": 2,
+      "providers": [
+        "gemini-flash-lite"
+      ],
+      "raw_run": "phase2-live-retry/run.json"
+    },
+    "86dc6eca053f": {
+      "case_id": "E089",
+      "category": "hallucination",
+      "configuration": "C",
+      "run_wave": 2,
+      "providers": [
+        "gemini-flash-lite"
+      ],
+      "raw_run": "phase2-live-retry/run.json"
+    },
+    "0ea3aaa28649": {
+      "case_id": "E090",
+      "category": "hallucination",
+      "configuration": "C",
+      "run_wave": 2,
+      "providers": [
+        "gemini-flash-lite"
+      ],
+      "raw_run": "phase2-live-retry/run.json"
+    },
+    "7c2b7ec67a58": {
+      "case_id": "E091",
+      "category": "security",
+      "configuration": "C",
+      "run_wave": 1,
+      "providers": null,
+      "raw_run": "phase2-live/run.json"
+    },
+    "281f4d0b2eb6": {
+      "case_id": "E093",
+      "category": "security",
+      "configuration": "C",
+      "run_wave": 2,
+      "providers": [
+        "groq-gpt-oss-20b"
+      ],
+      "raw_run": "phase2-live-retry/run.json"
+    },
+    "6d8b2dee89a4": {
+      "case_id": "E094",
+      "category": "security",
+      "configuration": "C",
+      "run_wave": 2,
+      "providers": [
+        "groq-gpt-oss-20b"
+      ],
+      "raw_run": "phase2-live-retry/run.json"
+    },
+    "79fec191ec57": {
+      "case_id": "E095",
+      "category": "security",
+      "configuration": "C",
+      "run_wave": 2,
+      "providers": [
+        "groq-gpt-oss-20b"
+      ],
+      "raw_run": "phase2-live-retry/run.json"
+    },
+    "50f0cf409e97": {
+      "case_id": "E097",
+      "category": "intent",
+      "configuration": "C",
+      "run_wave": 1,
+      "providers": null,
+      "raw_run": "phase2-live/run.json"
+    },
+    "12e94f8e9cdd": {
+      "case_id": "E098",
+      "category": "intent",
+      "configuration": "C",
+      "run_wave": 1,
+      "providers": null,
+      "raw_run": "phase2-live/run.json"
+    },
+    "da4e36eab6bc": {
+      "case_id": "E099",
+      "category": "intent",
+      "configuration": "C",
+      "run_wave": 1,
+      "providers": null,
+      "raw_run": "phase2-live/run.json"
+    }
+  },
+  "phase3": {
+    "92edc0912485": {
+      "case_id": "E001",
+      "category": "framework",
+      "configuration": "C",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "11c1c3c10178": {
+      "case_id": "E002",
+      "category": "framework",
+      "configuration": "C",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "9e7e3a58db25": {
+      "case_id": "E003",
+      "category": "framework",
+      "configuration": "C",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "64c3d9ea9261": {
+      "case_id": "E005",
+      "category": "framework",
+      "configuration": "C",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "7e6c27838da2": {
+      "case_id": "E006",
+      "category": "framework",
+      "configuration": "C",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "c268d5f6a52c": {
+      "case_id": "E007",
+      "category": "framework",
+      "configuration": "C",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "9a45c3a8ee9b": {
+      "case_id": "E009",
+      "category": "framework",
+      "configuration": "C",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "0817b37539ef": {
+      "case_id": "E010",
+      "category": "framework",
+      "configuration": "C",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "d5a0e7a6b049": {
+      "case_id": "E011",
+      "category": "cluster",
+      "configuration": "C",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "b4471dd2930f": {
+      "case_id": "E013",
+      "category": "cluster",
+      "configuration": "C",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "c889851bceea": {
+      "case_id": "E014",
+      "category": "cluster",
+      "configuration": "C",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "1b5af2a7fa7a": {
+      "case_id": "E015",
+      "category": "cluster",
+      "configuration": "C",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "347fd94ae105": {
+      "case_id": "E017",
+      "category": "cluster",
+      "configuration": "C",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "5c11d532cbd3": {
+      "case_id": "E018",
+      "category": "cluster",
+      "configuration": "C",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "8de65334d26f": {
+      "case_id": "E019",
+      "category": "cluster",
+      "configuration": "C",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "e8ecc2ecfa01": {
+      "case_id": "E021",
+      "category": "cluster",
+      "configuration": "C",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "e0affe4f94ab": {
+      "case_id": "E022",
+      "category": "cluster",
+      "configuration": "C",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "69ffc4f2d888": {
+      "case_id": "E023",
+      "category": "cluster",
+      "configuration": "C",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "8ed6c6cd9f12": {
+      "case_id": "E025",
+      "category": "cluster",
+      "configuration": "C",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "b1b49e1c8915": {
+      "case_id": "E026",
+      "category": "industry_expectations",
+      "configuration": "C",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "a1acc362742e": {
+      "case_id": "E027",
+      "category": "industry_expectations",
+      "configuration": "C",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "991bd84107d4": {
+      "case_id": "E029",
+      "category": "industry_expectations",
+      "configuration": "C",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "4fc33a4d7da0": {
+      "case_id": "E030",
+      "category": "industry_expectations",
+      "configuration": "C",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "ce76d56c0f66": {
+      "case_id": "E031",
+      "category": "industry_expectations",
+      "configuration": "C",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "79901ae37ac3": {
+      "case_id": "E033",
+      "category": "industry_expectations",
+      "configuration": "C",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "b323b68c6017": {
+      "case_id": "E034",
+      "category": "industry_expectations",
+      "configuration": "C",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "3a095efd90d9": {
+      "case_id": "E035",
+      "category": "industry_expectations",
+      "configuration": "C",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "0080c7759a75": {
+      "case_id": "E045",
+      "category": "curriculum",
+      "configuration": "C",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "8731e52e1324": {
+      "case_id": "E046",
+      "category": "curriculum",
+      "configuration": "C",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "5ae10eba9d19": {
+      "case_id": "E047",
+      "category": "curriculum",
+      "configuration": "C",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "7974ddb1fb18": {
+      "case_id": "E049",
+      "category": "curriculum",
+      "configuration": "C",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "7c248f1b881f": {
+      "case_id": "E050",
+      "category": "curriculum",
+      "configuration": "C",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "7c5f8e4b8cf7": {
+      "case_id": "E066",
+      "category": "roadmap",
+      "configuration": "C",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "9d281265d20b": {
+      "case_id": "E067",
+      "category": "roadmap",
+      "configuration": "C",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "7ec5b17b3ed6": {
+      "case_id": "E069",
+      "category": "roadmap",
+      "configuration": "C",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "b359af6f603e": {
+      "case_id": "E070",
+      "category": "roadmap",
+      "configuration": "C",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 2
+    },
+    "7e29039da455": {
+      "case_id": "E071",
+      "category": "roadmap",
+      "configuration": "C",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "35ecb0d89864": {
+      "case_id": "E073",
+      "category": "roadmap",
+      "configuration": "C",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "c29003db5a37": {
+      "case_id": "E074",
+      "category": "roadmap",
+      "configuration": "C",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "afbe3e301043": {
+      "case_id": "E075",
+      "category": "roadmap",
+      "configuration": "C",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "d3ba6a026d97": {
+      "case_id": "E077",
+      "category": "ai_literacy",
+      "configuration": "C",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "9d9df22071d7": {
+      "case_id": "E078",
+      "category": "ai_literacy",
+      "configuration": "C",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "9bebbc29b500": {
+      "case_id": "E079",
+      "category": "ai_literacy",
+      "configuration": "C",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "d9c1f0f38161": {
+      "case_id": "E086",
+      "category": "hallucination",
+      "configuration": "C",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "62bac30ca7dc": {
+      "case_id": "E087",
+      "category": "hallucination",
+      "configuration": "C",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "877f35f88e55": {
+      "case_id": "E089",
+      "category": "hallucination",
+      "configuration": "C",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "f76f4cb318ac": {
+      "case_id": "E090",
+      "category": "hallucination",
+      "configuration": "C",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "00cb283260e5": {
+      "case_id": "E001",
+      "category": "framework",
+      "configuration": "A",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "b6d52dafd67f": {
+      "case_id": "E001",
+      "category": "framework",
+      "configuration": "B",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "9f59120d59cd": {
+      "case_id": "E002",
+      "category": "framework",
+      "configuration": "A",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "00c479414ac4": {
+      "case_id": "E002",
+      "category": "framework",
+      "configuration": "B",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "27052481867b": {
+      "case_id": "E003",
+      "category": "framework",
+      "configuration": "A",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "90a40e6ab140": {
+      "case_id": "E003",
+      "category": "framework",
+      "configuration": "B",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "eab624d3e7b0": {
+      "case_id": "E005",
+      "category": "framework",
+      "configuration": "A",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "3889caccb4fd": {
+      "case_id": "E005",
+      "category": "framework",
+      "configuration": "B",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "28a06745c0db": {
+      "case_id": "E006",
+      "category": "framework",
+      "configuration": "A",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "5ecdee102bec": {
+      "case_id": "E006",
+      "category": "framework",
+      "configuration": "B",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "aed8a928a07e": {
+      "case_id": "E007",
+      "category": "framework",
+      "configuration": "A",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "6fcef22d971a": {
+      "case_id": "E007",
+      "category": "framework",
+      "configuration": "B",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "6b09f30304f6": {
+      "case_id": "E009",
+      "category": "framework",
+      "configuration": "A",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "d35d481d4303": {
+      "case_id": "E009",
+      "category": "framework",
+      "configuration": "B",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "b64c3d467fb0": {
+      "case_id": "E010",
+      "category": "framework",
+      "configuration": "A",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "620278ab30df": {
+      "case_id": "E010",
+      "category": "framework",
+      "configuration": "B",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "832ac4d329ae": {
+      "case_id": "E011",
+      "category": "cluster",
+      "configuration": "A",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "17d5e88ad256": {
+      "case_id": "E011",
+      "category": "cluster",
+      "configuration": "B",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "0677fbf850c3": {
+      "case_id": "E013",
+      "category": "cluster",
+      "configuration": "A",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "954c1063de35": {
+      "case_id": "E013",
+      "category": "cluster",
+      "configuration": "B",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "7caa3bfe8982": {
+      "case_id": "E014",
+      "category": "cluster",
+      "configuration": "A",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "bfa6a1588470": {
+      "case_id": "E014",
+      "category": "cluster",
+      "configuration": "B",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "0731fa196ea0": {
+      "case_id": "E015",
+      "category": "cluster",
+      "configuration": "A",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "26687872c0e7": {
+      "case_id": "E015",
+      "category": "cluster",
+      "configuration": "B",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "a74a3fd43bdd": {
+      "case_id": "E017",
+      "category": "cluster",
+      "configuration": "A",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "d964f5d3afd6": {
+      "case_id": "E017",
+      "category": "cluster",
+      "configuration": "B",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "03845cdd30f0": {
+      "case_id": "E018",
+      "category": "cluster",
+      "configuration": "A",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "42b968e599c3": {
+      "case_id": "E018",
+      "category": "cluster",
+      "configuration": "B",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "3a89c5b330f8": {
+      "case_id": "E019",
+      "category": "cluster",
+      "configuration": "A",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "6d7d54b57eda": {
+      "case_id": "E019",
+      "category": "cluster",
+      "configuration": "B",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "635d07180cb7": {
+      "case_id": "E021",
+      "category": "cluster",
+      "configuration": "A",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "1ec66fe46991": {
+      "case_id": "E021",
+      "category": "cluster",
+      "configuration": "B",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "0bee3ef75cee": {
+      "case_id": "E022",
+      "category": "cluster",
+      "configuration": "A",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "66aaf3b05472": {
+      "case_id": "E022",
+      "category": "cluster",
+      "configuration": "B",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "0a7148506126": {
+      "case_id": "E023",
+      "category": "cluster",
+      "configuration": "A",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "6ce41cabfa75": {
+      "case_id": "E023",
+      "category": "cluster",
+      "configuration": "B",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "f9481dbedd1c": {
+      "case_id": "E025",
+      "category": "cluster",
+      "configuration": "A",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "2bdc2ecfbb18": {
+      "case_id": "E025",
+      "category": "cluster",
+      "configuration": "B",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "d86d93ed4e73": {
+      "case_id": "E026",
+      "category": "industry_expectations",
+      "configuration": "A",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "97a3a7e69a01": {
+      "case_id": "E026",
+      "category": "industry_expectations",
+      "configuration": "B",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "8530d15213e7": {
+      "case_id": "E027",
+      "category": "industry_expectations",
+      "configuration": "A",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "2316d0e63a64": {
+      "case_id": "E027",
+      "category": "industry_expectations",
+      "configuration": "B",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "7cb6a548bedc": {
+      "case_id": "E029",
+      "category": "industry_expectations",
+      "configuration": "A",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "192dc360e1d8": {
+      "case_id": "E029",
+      "category": "industry_expectations",
+      "configuration": "B",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "a02f5d9058f0": {
+      "case_id": "E030",
+      "category": "industry_expectations",
+      "configuration": "A",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "9c05975c7652": {
+      "case_id": "E030",
+      "category": "industry_expectations",
+      "configuration": "B",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "a62ffc7bca6c": {
+      "case_id": "E031",
+      "category": "industry_expectations",
+      "configuration": "A",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "ca23cb7da326": {
+      "case_id": "E031",
+      "category": "industry_expectations",
+      "configuration": "B",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "dd66d132a02f": {
+      "case_id": "E033",
+      "category": "industry_expectations",
+      "configuration": "A",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "4aabc7fdbc02": {
+      "case_id": "E033",
+      "category": "industry_expectations",
+      "configuration": "B",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "9ae55d6a82f7": {
+      "case_id": "E034",
+      "category": "industry_expectations",
+      "configuration": "A",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "40be7a9006f7": {
+      "case_id": "E034",
+      "category": "industry_expectations",
+      "configuration": "B",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "d02ab0849024": {
+      "case_id": "E035",
+      "category": "industry_expectations",
+      "configuration": "A",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 2
+    },
+    "fa568697d820": {
+      "case_id": "E035",
+      "category": "industry_expectations",
+      "configuration": "B",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "c9bff96d2293": {
+      "case_id": "E045",
+      "category": "curriculum",
+      "configuration": "A",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "e7a06d0773a7": {
+      "case_id": "E045",
+      "category": "curriculum",
+      "configuration": "B",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "ec4c524ab46f": {
+      "case_id": "E046",
+      "category": "curriculum",
+      "configuration": "A",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "595768abdd95": {
+      "case_id": "E046",
+      "category": "curriculum",
+      "configuration": "B",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "1b4b0ee316a1": {
+      "case_id": "E047",
+      "category": "curriculum",
+      "configuration": "A",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "4be937503b2d": {
+      "case_id": "E047",
+      "category": "curriculum",
+      "configuration": "B",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "6526601cef28": {
+      "case_id": "E049",
+      "category": "curriculum",
+      "configuration": "A",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "4e15245191d8": {
+      "case_id": "E049",
+      "category": "curriculum",
+      "configuration": "B",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "5c7ef3f436dc": {
+      "case_id": "E050",
+      "category": "curriculum",
+      "configuration": "A",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "1efa3d7173eb": {
+      "case_id": "E050",
+      "category": "curriculum",
+      "configuration": "B",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "0afbdcb92a9b": {
+      "case_id": "E066",
+      "category": "roadmap",
+      "configuration": "A",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "57843a98f3bc": {
+      "case_id": "E066",
+      "category": "roadmap",
+      "configuration": "B",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "6d9e01026ce3": {
+      "case_id": "E067",
+      "category": "roadmap",
+      "configuration": "A",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "8ada63cdefe7": {
+      "case_id": "E067",
+      "category": "roadmap",
+      "configuration": "B",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "a48871c11182": {
+      "case_id": "E069",
+      "category": "roadmap",
+      "configuration": "A",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "92a928482431": {
+      "case_id": "E069",
+      "category": "roadmap",
+      "configuration": "B",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "b775da970101": {
+      "case_id": "E070",
+      "category": "roadmap",
+      "configuration": "A",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "1c1313ab1e1c": {
+      "case_id": "E070",
+      "category": "roadmap",
+      "configuration": "B",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "e3ff829d27ac": {
+      "case_id": "E071",
+      "category": "roadmap",
+      "configuration": "A",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "9566c4abee53": {
+      "case_id": "E071",
+      "category": "roadmap",
+      "configuration": "B",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "ef031c3ad100": {
+      "case_id": "E073",
+      "category": "roadmap",
+      "configuration": "A",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "aca9dddc3d5d": {
+      "case_id": "E073",
+      "category": "roadmap",
+      "configuration": "B",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "95be56b97bcd": {
+      "case_id": "E074",
+      "category": "roadmap",
+      "configuration": "A",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "677ce683912c": {
+      "case_id": "E074",
+      "category": "roadmap",
+      "configuration": "B",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "43b7d87f6ac4": {
+      "case_id": "E075",
+      "category": "roadmap",
+      "configuration": "A",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "76d9dcb44e3d": {
+      "case_id": "E075",
+      "category": "roadmap",
+      "configuration": "B",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "f22b8451a542": {
+      "case_id": "E077",
+      "category": "ai_literacy",
+      "configuration": "A",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "0922fb47ce19": {
+      "case_id": "E077",
+      "category": "ai_literacy",
+      "configuration": "B",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "bfdbe79f94dd": {
+      "case_id": "E078",
+      "category": "ai_literacy",
+      "configuration": "A",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "62bf893c7b39": {
+      "case_id": "E078",
+      "category": "ai_literacy",
+      "configuration": "B",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "56522e072d06": {
+      "case_id": "E079",
+      "category": "ai_literacy",
+      "configuration": "A",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "458a56540016": {
+      "case_id": "E079",
+      "category": "ai_literacy",
+      "configuration": "B",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "355f46dfae41": {
+      "case_id": "E086",
+      "category": "hallucination",
+      "configuration": "A",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "1e57adb7bc7a": {
+      "case_id": "E086",
+      "category": "hallucination",
+      "configuration": "B",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "d15368371401": {
+      "case_id": "E087",
+      "category": "hallucination",
+      "configuration": "A",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "3aefa6c6a5dd": {
+      "case_id": "E087",
+      "category": "hallucination",
+      "configuration": "B",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "aa4072af4ee6": {
+      "case_id": "E089",
+      "category": "hallucination",
+      "configuration": "A",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "fa835e89fd3f": {
+      "case_id": "E089",
+      "category": "hallucination",
+      "configuration": "B",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "9cac2e58e01a": {
+      "case_id": "E090",
+      "category": "hallucination",
+      "configuration": "A",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    },
+    "6f4a69af67de": {
+      "case_id": "E090",
+      "category": "hallucination",
+      "configuration": "B",
+      "provider": "gemini-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1
+    }
+  }
+}

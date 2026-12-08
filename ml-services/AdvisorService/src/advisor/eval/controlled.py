@@ -128,11 +128,17 @@ async def attempt(app: AdvisorApp, q: dict, arm: str, provider: str, pacer: Pace
         if arm == "C":
             request = AskInput(q["question"], f"comparison-{attempt_id}", session_id=attempt_id, remember=False,
                                knowledge_ranks=ranks, evaluation_tools=tool_trace, knowledge_candidates=candidates)
+            profile = q.get("profile")
             try:
+                if profile:
+                    await app.upsert_profile({**profile, "user_id": request.user_id, "consent": {"store_memory": False}})
                 async for event in app.ask_events(request):
                     events.append(event)
             finally:
-                app.limiter.hits.pop(request.user_id, None)
+                if profile:
+                    await app.delete_user(request.user_id)
+                else:
+                    app.limiter.hits.pop(request.user_id, None)
             done = next((event.data for event in reversed(events) if event.type == ev.DONE), {})
             sources = [event.data for event in events if event.type == ev.SOURCE]
             failures.extend(development_checks(q, events, done, sources, tool_trace))
@@ -180,9 +186,9 @@ async def attempt(app: AdvisorApp, q: dict, arm: str, provider: str, pacer: Pace
             "usage": [event.data for event in events if event.type == ev.USAGE]}
 
 
-def summarize(arms: list[dict], selected: list[dict], total: int) -> dict:
+def summarize(arms: list[dict], selected: list[dict], total: int, configurations=("A", "B", "C")) -> dict:
     summary = {}
-    for arm in ("A", "B", "C"):
+    for arm in configurations:
         attempts = [r for r in arms if r["arm"] == arm]
         chosen = [r for r in selected if r["arm"] == arm]
         first = [r for r in attempts if r["attempt"] == 1]
