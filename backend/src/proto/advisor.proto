@@ -115,6 +115,8 @@ message UserProfile {
   repeated Fact facts = 8;
   repeated Summary summaries = 9;
   map<string, bool> consent = 10;
+  string institution_id = 11;
+  string curriculum_version = 12;
 }
 
 message DeleteUserRequest {

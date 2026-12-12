@@ -8,7 +8,9 @@ from advisor.memory.extract import merge_facts, validate_facts
 
 
 def programme_profile(app, **fields):
-    return {"program_id": app.curriculum_state.curriculum.program_id, **fields}
+    curriculum = app.curriculum_state.curriculum
+    return {"program_id": curriculum.program_id, "institution_id": "vavuniya",
+            "curriculum_version": curriculum.version, **fields}
 
 
 async def test_easy_knowledge_question_one_llm_call_and_source():
@@ -188,9 +190,10 @@ async def test_general_academic_guidance_ignores_cached_programme(question):
     events = await ask(app, question, user_id="u1", profile={"program_id": "", "current_semester": "3.1"},
                        evaluation_tools=trace)
     assert done(events)["intent"] == "knowledge" and "asked" not in done(events)
-    assert [entry["name"] for entry in trace] == ["search_knowledge"]
+    assert trace[0]["name"] == "search_knowledge"
+    assert set(entry["name"] for entry in trace) <= {"search_knowledge", "web_search"}
     assert "type" not in trace[0]["args"]
-    assert "Give general IT learning and career guidance" in brain.seen[-1]["messages"][0]["content"]
+    assert any("Give general IT learning and career guidance" in call["messages"][0]["content"] for call in brain.seen)
     assert "Which semester" not in text_of(events)
 
 
@@ -241,7 +244,7 @@ async def test_web_down_adds_note():
     web = {"wikipedia": FakeWebProvider("wikipedia", fail=True)}
     app, brain = await make_app(web=web)
     events = await ask(app, "What is zzzqqq flibber technology?")
-    assert any("check the web" in n.data["text"] for n in of_type(events, ev.NOTE))
+    assert any(n.data["code"] == "web_search_unavailable" for n in of_type(events, ev.NOTE))
 
 
 async def test_knowledge_index_building_does_not_crash():

@@ -116,9 +116,7 @@ The service can answer without an LLM:
 
 - Chitchat returns a greeting.
 - Off-topic career requests return an out-of-scope response.
-- Curriculum questions without a semester ask which semester the student is in.
-- Advice without a semester ask for a semester.
-- Advice without a cluster ask for a career cluster.
+- When the profile matches the supported programme, curriculum guidance can ask for a missing semester and career advice can ask for a missing cluster. Other users receive general guidance without a semester prompt.
 
 ### 5. Semantic cache
 
@@ -129,19 +127,20 @@ The cache key includes:
 - Knowledge content hash
 - Prompt-file versions
 - Model tier
+- Retrieval-policy version and curriculum eligibility
 
-Cache entries are kept in memory for at most 500 entries and use embedding cosine similarity. Web-derived answers are not cached.
+Cache entries are kept in memory for at most 500 entries and use embedding cosine similarity. Only stand-alone knowledge answers with sufficient internal evidence can enter the shared cache. Personalized answers, follow-ups, explicit web searches, and current-information requests bypass it.
 
 ### 6. Evidence gathering
 
 Evidence is gathered according to intent:
 
-- **Knowledge:** approved knowledge-base search; weak results trigger a web search.
+- **Knowledge:** hybrid search over approved documents, followed by a sufficiency check. Straightforward definitions can pass a deterministic check. Uncertain evidence receives a short model check when the budget permits. Missing, weak, unrelated, insufficient, or unavailable knowledge evidence triggers web search.
 - **Curriculum:** deterministic curriculum progress and market skill-gap tools.
 - **Advice:** curriculum progress, skill gaps, and the relevant learning-path knowledge.
 - **Data:** deterministic market tools or an LLM-selected sequence of market tools.
 
-The evidence builder wraps retrieved web and knowledge text in delimited, untrusted-content blocks. Personal data is a separate prompt block and is sent only to providers marked `personal_data_ok=true`.
+The evidence builder wraps retrieved text in delimited, untrusted-content blocks. It labels knowledge, web, market, and curriculum evidence separately from profile context. Explicit web requests and current technical questions also use web search. When verification is unavailable, the writer can explain established technical concepts and state what it could not verify.
 
 ### 7. Advice planning
 
@@ -254,7 +253,9 @@ Stores or replaces the cached profile. The backend owns the source-of-truth prof
 ```json
 {
   "user_id": "student-123",
-  "program_id": "PROGRAM-1",
+  "institution_id": "vavuniya",
+  "program_id": "UOV-BICT-HONS",
+  "curriculum_version": "2020/2021",
   "current_semester": "3.1",
   "target_cluster": "DevOps/Cloud",
   "self_assessed_skills": ["Git", "Linux"],
@@ -415,6 +416,8 @@ If backend calls fail, the service can use a recent cached result, but it marks 
 
 Web fetching rejects private and local networks, limits the response to 200 KB, strips it to 4000 text characters, blocks redirects beyond three hops, and only permits HTTP(S).
 
+Technical lookups prefer configured general web providers such as Tavily and favor documentation results. Empty or unusable results advance to the next available provider within the deadline. The response distinguishes empty results from unavailable providers. Search providers receive the question only, and the privacy checks can block questions that contain identifying information.
+
 ## Knowledge and curriculum
 
 ### Knowledge base
@@ -467,11 +470,15 @@ The service status reports `curriculum_status=ok` or `unavailable`. Use `/adviso
 
 The packaged YAML contains the University of Vavuniya BICT Honours 2020/2021 programme, with 50 listed modules across eight semesters. Its competency mapping is provisional. Modules retain the original handbook labels in `handbook_skills`. The separate `skills` list contains the canonical labels used to compare curriculum coverage against market demand. The same reviewed aliases normalize incoming market labels. A market skill without a mapped curriculum match is reported as missing from the mapping. Actual teaching and student mastery require separate evidence.
 
+Registration and Profile capture the university, faculty, year, semester, and optional career cluster. The backend maps the University of Vavuniya Technological Studies selection to the supported programme and version. Other faculties, external students, independent learners, and accounts without an academic selection use general retrieval that excludes institution-specific material. A saved career cluster can personalize general guidance independently of curriculum eligibility.
+
 ## Memory and privacy
 
 ### Profile cache
 
-`ProfileStore` caches profiles in SQLite. The backend is the source of truth and re-pushes profiles after extraction. Deleting a profile through AdvisorService removes the local profile and vector memories.
+`ProfileStore` caches profiles in SQLite for trusted callers. The platform backend reads its own profile store for each authenticated streaming request and sends the current profile with the request. Redis recent turns are scoped to the authenticated user, session, and saved profile context. Deleting a profile through AdvisorService removes the local profile and vector memories.
+
+The platform retains browser-local transcripts and a short Redis window for conversational context. The extraction endpoint, profile store, and user-scoped vector memory are infrastructure for a future durable chat and consent workflow. See the [context and retrieval audit](ADVISORSERVICE_CONTEXT_AND_RETRIEVAL_AUDIT.md) and [implementation report](ADVISORSERVICE_IMPROVEMENT_REPORT.md).
 
 ### Consent
 
@@ -506,11 +513,7 @@ Facts use the same topic to replace an earlier fact, duplicates are removed, sum
 
 ### Personal-provider policy
 
-Providers can declare `personal_data_ok=true`. When a request has personal profile or memory rows:
-
-- Personal-only providers are eligible.
-- Providers not marked private may have personal rows removed.
-- If no private provider is eligible, the answer is marked general and does not send the personal rows.
+Providers can declare `personal_data_ok=true`. The platform uses personal profile details, saved academic progress, career preferences, memory rows, and recognized personal text only with eligible models. If none is available, the advisor can omit saved profile details and give general guidance. A question that itself contains recognized private information requires an eligible model.
 
 CV text is also redacted before model processing and can fall back entirely to local skill coverage matching if no CV-capable model is available.
 
@@ -846,9 +849,10 @@ ADMIN_KEY
 
 ### Personal answers are not personalized
 
-- Verify the profile was sent through `/advisor/profile`.
-- Confirm `consent.store_memory` is not false.
-- Confirm at least one provider has `personal_data_ok=true`.
+- Verify the account has saved the intended details in Profile.
+- Confirm a provider in the active model tier has `personal_data_ok=true`.
+- For institution-specific advice, check the saved faculty and semester and the loaded programme and curriculum version.
+- Memory lookup has a separate `consent.store_memory` setting. The platform keeps it disabled.
 
 ### Market numbers are missing
 

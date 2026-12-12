@@ -70,6 +70,7 @@
 	</label>
 {/if}
 
+{#if !requireSelection || (selection.university && (selection.university !== 'vavuniya' || selection.faculty))}
 <label class="field">
 	<span>Target career cluster</span>
 	<select class="input" bind:value={selection.target}>
@@ -77,6 +78,7 @@
 		{#each CLUSTERS as cluster (cluster)}<option value={cluster}>{cluster}</option>{/each}
 	</select>
 </label>
+{/if}
 
 <style>
 	.options { display: grid; gap: var(--space-2); margin: 0; padding: 0; border: 0; min-inline-size: 0; }

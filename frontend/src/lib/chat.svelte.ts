@@ -68,8 +68,8 @@ class ChatStore {
 	load(userId: string) {
 		const key = `chats:${userId}`;
 		if (key === this.key) return;
+		this.reset();
 		this.key = key;
-		this.activeId = null;
 		try {
 			const saved = JSON.parse(localStorage.getItem(key) ?? '[]') as Array<
 				Omit<Conversation, 'messages'> & { messages: (ChatMessage & { prompt?: string })[] }
@@ -169,15 +169,17 @@ class ChatStore {
 		const a = conv.messages[conv.messages.length - 1];
 		conv.updatedAt = Date.now();
 		this.busy = true;
-		this.ctl = new AbortController();
+		const controller = new AbortController();
+		this.ctl = controller;
 
 		try {
 			await streamAsk(
 				q,
 				conv.sessionId,
 				{
-					onSession: (id) => (conv.sessionId = id),
+					onSession: (id) => { if (this.ctl === controller) conv.sessionId = id; },
 					onEvent: (event, d) => {
+						if (this.ctl !== controller) return;
 						switch (event) {
 							case 'status': a.status = pick(d, ['text', 'message', 'status']) || a.status; break;
 							case 'rerouting': a.status = 'Switching to another model…'; break;
@@ -185,7 +187,6 @@ class ChatStore {
 							case 'token': a.text += typeof d.text === 'string' ? d.text : ''; break;
 							case 'reset': a.text = ''; break; // advisor is rewriting: discard what we showed
 							case 'source': {
-								console.debug('[advisor] source event', d); // helps when a payload shape isn't recognised
 								for (const s of normalizeSources(d)) {
 									if (!a.sources.some((x) => (x.url ?? x.title) === (s.url ?? s.title))) a.sources.push(s);
 								}
@@ -213,9 +214,10 @@ class ChatStore {
 						}
 					}
 				},
-				this.ctl.signal
+				controller.signal
 			);
 		} catch (e) {
+			if (this.ctl !== controller) return;
 			if (e instanceof DOMException && e.name === 'AbortError') {
 				/* user pressed Stop or switched chat: keep the partial answer */
 			} else if (e instanceof ApiError) {
@@ -228,9 +230,11 @@ class ChatStore {
 			a.streaming = false;
 			a.status = undefined;
 			conv.updatedAt = Date.now();
-			this.busy = false;
-			this.ctl = undefined;
-			this.persist();
+			if (this.ctl === controller) {
+				this.busy = false;
+				this.ctl = undefined;
+				this.persist();
+			}
 		}
 	}
 
@@ -252,6 +256,10 @@ class ChatStore {
 	/** On sign-out: clear memory (saved history stays in this browser under the user's key). */
 	reset() {
 		this.stop();
+		this.ctl = undefined;
+		this.busy = false;
+		clearInterval(this.cooldownTimer);
+		this.cooldown = 0;
 		this.conversations = [];
 		this.activeId = null;
 		this.key = '';

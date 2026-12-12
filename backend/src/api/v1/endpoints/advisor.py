@@ -26,9 +26,10 @@ async def ask(body: AskIn, user: CurrentUser, db: DbDep, redis: RedisDep, adviso
     session_id = body.session_id or uuid.uuid4().hex
     profile = await user_service.get_profile(db, user.id)
     await user_service.ensure_synced(advisor, redis, user.id, profile)
+    context = user_service.advisor_profile(profile)
     stream = advisor_service.relay(
-        advisor, advisor_service.ChatHistory(redis),
-        user_id=user.id, session_id=session_id, question=body.question, profile=user_service.advisor_profile(profile),
+        advisor, advisor_service.ChatHistory(redis, context),
+        user_id=user.id, session_id=session_id, question=body.question, profile=context,
     )
     return StreamingResponse(
         stream,
@@ -95,7 +96,7 @@ async def chat(websocket: WebSocket) -> None:
         session_id = body.session_id or uuid.uuid4().hex
         await websocket.send_json({"event": "session", "data": {"id": session_id}})
         events = advisor_service.relay_events(
-            state.advisor, advisor_service.ChatHistory(state.redis),
+            state.advisor, advisor_service.ChatHistory(state.redis, context),
             user_id=user_id, session_id=session_id, question=body.question, profile=context,
         )
         async with aclosing(events):

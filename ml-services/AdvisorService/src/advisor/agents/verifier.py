@@ -9,6 +9,7 @@ from advisor.safety.guardrails import scrub_output
 SMALL_INT_MAX = 10          # list numbers, "3 steps", months: always allowed
 NUM = re.compile(r"(?<![\w.])(\d{1,3}(?:,\d{3})+|\d+)(?:\.(\d+))?\s*%?")
 MARKER = re.compile(r"\[S(\d+)\]")
+VERSION = re.compile(r"(?<![\w.])v?\d+(?:\.\d+){1,3}(?:[-+][\w]+(?:[.-][\w]+)*)?(?!\w|\.\d)", re.I)
 
 
 def numbers_in(text: str) -> set[float]:
@@ -25,14 +26,15 @@ class Verdict:
     unsupported_numbers: list[float] = field(default_factory=list)
     bad_markers: list[str] = field(default_factory=list)
     leaked: bool = False
+    unsupported_versions: list[str] = field(default_factory=list)
 
     @property
     def needs_rewrite(self) -> bool:
-        return bool(self.unsupported_numbers) or self.leaked
+        return bool(self.unsupported_numbers or self.unsupported_versions) or self.leaked
 
 
 def check_answer(answer: str, evidence_text: str, question: str, valid_markers: set[str],
-                 secrets_list: list[str] | None = None) -> Verdict:
+                 secrets_list: list[str] | None = None, *, current_version_evidence: str | None = None) -> Verdict:
     allowed = numbers_in(evidence_text) | numbers_in(question)
     bad = []
     for n in sorted(numbers_in(MARKER.sub("", answer))):
@@ -44,7 +46,13 @@ def check_answer(answer: str, evidence_text: str, question: str, valid_markers: 
     for m in bad_markers:
         text = text.replace(f"[S{m}]", "")
     text, leaked = scrub_output(text, secrets_list)
-    return Verdict(text, bad, [f"S{m}" for m in bad_markers], leaked)
+    versions = []
+    if current_version_evidence is not None:
+        def releases(body: str) -> set[str]:
+            return {m[0].lower().removeprefix("v") for m in VERSION.finditer(body)}
+
+        versions = sorted(releases(answer) - releases(current_version_evidence))
+    return Verdict(text, bad, [f"S{m}" for m in bad_markers], leaked, versions)
 
 
 def rewrite_instruction(v: Verdict) -> str:
@@ -55,4 +63,6 @@ def rewrite_instruction(v: Verdict) -> str:
                      "Rewrite the answer using only numbers that appear in the evidence, or say the number is not available.")
     if v.leaked:
         parts.append("Your previous draft contained something that looks like a secret. Remove it.")
+    if v.unsupported_versions:
+        parts.append("Remove version numbers that are absent from the web evidence. Say if the current version cannot be verified.")
     return " ".join(parts)

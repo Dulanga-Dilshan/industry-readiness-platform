@@ -40,6 +40,16 @@ async def test_grpc_ask_streams_public_events_only(stack):
     assert json.loads(events[-1].data_json)["llm_calls"] == 1
 
 
+async def test_grpc_rejects_mismatched_profile_identity(stack):
+    _, brain, stub = stack
+    request = pb.AskRequest(question="What is Docker?", user_id="u1", profile=pb.UserProfile(user_id="u2"))
+    with pytest.raises(grpc.aio.AioRpcError) as exc:
+        async for _ in stub.Ask(request, metadata=MD):
+            pass
+    assert exc.value.code() == grpc.StatusCode.INVALID_ARGUMENT
+    assert not brain.seen
+
+
 @pytest.mark.parametrize("tier_override", ["", "large"])
 async def test_grpc_ask_uses_mistral_when_hosted_models_are_disabled(stack, tier_override):
     app, _, stub = stack

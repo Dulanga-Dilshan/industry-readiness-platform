@@ -39,7 +39,7 @@ class WebResult:
 
 class WebSearchProvider(ABC):
     name = ""
-    kinds = ("definition", "general")
+    kinds = ("definition", "general", "technical")
 
     def available(self) -> bool:
         return True
@@ -80,6 +80,21 @@ def is_private_host(host: str, resolver: Callable[[str], list[str]] | None = Non
 
 def _resolve(host: str) -> list[str]:
     return list({i[4][0] for i in socket.getaddrinfo(host, None)})
+
+
+def usable_search_url(url: str) -> bool:
+    try:
+        parsed = urlparse(url)
+        if parsed.scheme not in ("http", "https") or not parsed.hostname or parsed.username or parsed.password:
+            return False
+        try:
+            address = ipaddress.ip_address(parsed.hostname)
+        except ValueError:
+            host = parsed.hostname.rstrip(".").lower()
+            return "." in host and not host.endswith((".local", ".internal", ".localhost"))
+        return address.is_global and not address.is_multicast
+    except ValueError:
+        return False
 
 
 class _Text(HTMLParser):
@@ -131,7 +146,8 @@ class WebSearchService:
             names.sort(key=lambda n: 1 if n == "wikipedia" else 0)
         return names
 
-    async def search(self, query: str, kind: str = "general", profile: dict | None = None) -> ToolResult:
+    async def search(self, query: str, kind: str = "general", profile: dict | None = None, *,
+                     deadline: float | None = None) -> ToolResult:
         query = " ".join(query.split())[:200]
         if not query:
             return ToolResult.error("empty query")
@@ -141,22 +157,40 @@ class WebSearchService:
         hit = self.cache.get(key)
         if hit and self.clock() - hit[0] < self._hours() * 3600:
             return self._result(hit[1], hit[2])
-        tried = 0
+        completed_empty = None
+        unavailable = False
         for name in self._order_for(kind):
             p = self.providers[name]
             if not p.available() or self.cooldown_until.get(name, 0) > self.clock():
+                unavailable = True
                 continue
-            tried += 1
             try:
-                results = await p.search(query, kind)
-            except (WebProviderError, httpx.HTTPError):
+                remaining = deadline - time.monotonic() if deadline is not None else 10.0
+                if remaining <= 0:
+                    unavailable = True
+                    break
+                async with asyncio.timeout(min(10.0, remaining)):
+                    results = await p.search(query, kind)
+            except (WebProviderError, httpx.HTTPError, ValueError, TimeoutError):
                 self.cooldown_until[name] = self.clock() + self.cooldown_s
+                unavailable = True
                 continue
             self.counters[name] = self.counters.get(name, 0) + 1
-            for r in results:
-                self.seen_urls.add(r.url)
+            results = [r for r in results if usable_search_url(r.url)]
+            self.seen_urls.update(r.url for r in results)
+            results = [r for r in results if r.snippet.strip()]
+            if not results:
+                completed_empty = name
+                continue
+            if kind == "technical":
+                results.sort(key=lambda r: not (urlparse(r.url).hostname or "").startswith(
+                    ("docs.", "developer.", "learn.", "documentation.")))
             self.cache[key] = (self.clock(), results, name)
             return self._result(results, name)
+        if completed_empty is not None:
+            if not unavailable:
+                self.cache[key] = (self.clock(), [], completed_empty)
+            return ToolResult.empty("web search providers found no usable results")
         return ToolResult.unavailable("web search is unavailable right now")
 
     @staticmethod
@@ -166,6 +200,8 @@ class WebSearchService:
         return ToolResult.ok({"provider": provider, "results": [r.to_dict() for r in results]})
 
     async def fetch(self, url: str) -> ToolResult:
+        if not usable_search_url(url):
+            return ToolResult.error("this address is not allowed")
         if url not in self.seen_urls:
             return ToolResult.error("only URLs returned by web_search can be fetched")
         try:
@@ -174,8 +210,8 @@ class WebSearchService:
                 current = url
                 for _ in range(MAX_REDIRECTS + 1):
                     u = urlparse(current)
-                    if u.scheme not in ("http", "https") or not u.hostname:
-                        return ToolResult.error("only http(s) URLs are allowed")
+                    if not usable_search_url(current):
+                        return ToolResult.error("this address is not allowed")
                     if await asyncio.to_thread(is_private_host, u.hostname, self.resolver):
                         return ToolResult.error("this address is not allowed")
                     async with c.stream("GET", current) as r:

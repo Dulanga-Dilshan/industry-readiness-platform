@@ -36,6 +36,8 @@ class AskBody(BaseModel):
 class ProfileBody(BaseModel):
     user_id: str
     program_id: str = ""
+    institution_id: str = ""
+    curriculum_version: str = ""
     current_semester: str = ""
     target_cluster: str = ""
     self_assessed_skills: list[str] = Field(default_factory=list)

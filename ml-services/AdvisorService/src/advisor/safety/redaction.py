@@ -6,6 +6,9 @@ import re
 
 EMAIL = re.compile(r"[\w.+-]+@[\w-]+\.[\w.-]+")
 PHONE = re.compile(r"(?<!\w)\+?\d[\d\s().-]{7,}\d")
+IDENTIFYING_TEXT = re.compile(r"\b(?:my name is|student (?:id|number)|registration number|my address is|"
+                              r"passport number|national identity(?: card)? number|i (?:work|study) at|"
+                              r"my (?:employer|email|phone|skills include))\b", re.I)
 
 
 def redact(text: str) -> str:
@@ -17,7 +20,7 @@ def profile_values(profile: dict | None) -> list[str]:
     if not profile:
         return []
     vals: list[str] = []
-    for key in ("goals", "constraints", "self_assessed_skills"):
+    for key in ("goals", "constraints"):
         vals += [str(v) for v in profile.get(key, []) or []]
     vals += [str(f.get("text", "")) for f in profile.get("facts", []) or []]
     vals += [str(s.get("text", "")) for s in profile.get("summaries", []) or []]
@@ -27,7 +30,7 @@ def profile_values(profile: dict | None) -> list[str]:
 
 def query_leaks_profile(query: str, profile: dict | None) -> bool:
     q = query.lower()
-    if EMAIL.search(q) or PHONE.search(q):
+    if EMAIL.search(q) or PHONE.search(q) or IDENTIFYING_TEXT.search(q):
         return True
     return any(v in q for v in profile_values(profile))
 

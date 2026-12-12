@@ -306,7 +306,7 @@ http://localhost:8000/openapi.json
 
 | Method | Route | Purpose |
 |---|---|---|
-| POST | `/api/v1/auth/register` | Create a student account |
+| POST | `/api/v1/auth/register` | Create a student account with optional study details and career preference |
 | POST | `/api/v1/auth/login` | JSON login |
 | POST | `/api/v1/auth/token` | Swagger form login |
 | POST | `/api/v1/auth/refresh` | Rotate refresh token |
@@ -317,13 +317,13 @@ http://localhost:8000/openapi.json
 | Method | Route | Purpose |
 |---|---|---|
 | GET | `/api/v1/me` | Current user |
-| GET | `/api/v1/me/profile` | Career profile |
+| GET | `/api/v1/me/profile` | Academic affiliation and career profile |
 | PUT | `/api/v1/me/profile` | Replace profile and sync it to Advisor |
 | DELETE | `/api/v1/me` | Delete account and private Advisor data |
 
 Profiles contain:
 
-- Program ID.
+- University selection, external university name when applicable, and Vavuniya faculty.
 - Current semester.
 - Target cluster.
 - Self-assessed skills.
@@ -331,6 +331,8 @@ Profiles contain:
 - Constraints.
 
 Memory consent is currently false in profiles sent to Advisor. Consent storage is not part of the current backend implementation.
+
+The backend derives the supported programme identifier and curriculum version from the saved university and faculty. Users can save a career preference regardless of academic affiliation.
 
 ### CVs
 
@@ -447,12 +449,12 @@ The browser never receives the Advisor admin key.
 
 ### Student calls
 
-- `Ask`: streams advice events.
+- `Ask`: streams advice events with the authenticated account's current profile.
 - `CompareCv`: returns structured CV feedback.
 - `UpsertUserProfile`: pushes a profile to Advisor.
 - `DeleteUser`: deletes Advisor profile and memory state.
 
-The backend always sets `user_id` from the authenticated account. Request bodies do not choose another user's ID.
+The backend sets `user_id`, profile context, and conversation scope from the authenticated account.
 
 ### Profile synchronization
 

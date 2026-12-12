@@ -16,6 +16,7 @@ log = logging.getLogger(__name__)
 SYNC_PREFIX = "advisor:synced:"
 SYNC_TTL = 3600  # re-push hourly: the advisor treats its copy as a cache and may have restarted
 VAVUNIYA_PROGRAM = "UOV-BICT-HONS"
+VAVUNIYA_CURRICULUM_VERSION = "2020/2021"
 AFFILIATION_FIELDS = ("university", "university_name", "faculty")
 
 
@@ -23,6 +24,8 @@ def advisor_profile(profile: UserProfile | None) -> dict:
     eligible = profile is not None and profile.university == "vavuniya" and profile.faculty == "technological_studies"
     return {
         "program_id": VAVUNIYA_PROGRAM if eligible else "",
+        "institution_id": "vavuniya" if profile and profile.university == "vavuniya" else "",
+        "curriculum_version": VAVUNIYA_CURRICULUM_VERSION if eligible else "",
         "current_semester": (profile.current_semester or "") if eligible else "",
         "target_cluster": (profile.target_cluster or "") if profile else "",
         "self_assessed_skills": list(profile.self_assessed_skills) if profile else [],
@@ -71,7 +74,8 @@ async def sync_profile(
             user_id=user_id,
             program_id=context["program_id"], current_semester=context["current_semester"],
             target_cluster=context["target_cluster"], skills=context["self_assessed_skills"],
-            goals=context["goals"], constraints=context["constraints"],
+            goals=context["goals"], constraints=context["constraints"], institution_id=context["institution_id"],
+            curriculum_version=context["curriculum_version"],
         )
         await redis.set(SYNC_PREFIX + user_id, "1", ex=SYNC_TTL)
         return True

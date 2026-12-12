@@ -24,6 +24,9 @@ class ToolContext:
     evaluation_tools: list[dict] | None = None
     knowledge_candidates: list[list[dict]] | None = None
     curriculum_enabled: bool = True
+    evidence_sufficiency: str | None = None
+    deadline: float | None = None
+    web_blocked: bool = False
 
 
 @dataclass

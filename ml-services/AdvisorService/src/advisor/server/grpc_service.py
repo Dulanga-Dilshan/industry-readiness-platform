@@ -32,6 +32,7 @@ def dict_to_fact(d: dict) -> pb.Fact:
 
 def profile_from_pb(p: pb.UserProfile) -> dict:
     return {"user_id": p.user_id, "program_id": p.program_id, "current_semester": p.current_semester,
+            "institution_id": p.institution_id, "curriculum_version": p.curriculum_version,
             "target_cluster": p.target_cluster, "self_assessed_skills": list(p.self_assessed_skills),
             "goals": list(p.goals), "constraints": list(p.constraints), "facts": [fact_to_dict(f) for f in p.facts],
             "summaries": [{"id": s.id, "session_id": s.session_id, "text": s.text, "timestamp": s.timestamp}
@@ -67,6 +68,8 @@ class AdvisorServicer(pbg.AdvisorServiceServicer):
     async def Ask(self, request, context):
         profile = profile_from_pb(request.profile) if request.HasField("profile") else None
         if profile is not None:
+            if not request.user_id or (profile["user_id"] and profile["user_id"] != request.user_id):
+                await context.abort(grpc.StatusCode.INVALID_ARGUMENT, "Profile identity must match the request user.")
             profile["user_id"] = request.user_id
         inp = AskInput(question=request.question, user_id=request.user_id, session_id=request.session_id,
                        turns=[{"role": t.role, "content": t.content} for t in request.turns],

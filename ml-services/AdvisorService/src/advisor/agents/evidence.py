@@ -73,7 +73,7 @@ def build_evidence(results: list[dict], profile_ctx: list[str], personal_rows: l
         if name == "search_knowledge" and res.usable:
             for hit in res.data.get("hits", []):
                 sid = ev.add_source("knowledge", hit["title"], hit["ref"])
-                ev.blocks.append(Block("chunk", f"[{sid}] {hit['title']} — {hit['heading']}",
+                ev.blocks.append(Block("chunk", f"[{sid}] Knowledge base: {hit['title']} — {hit['heading']}",
                                        wrap_untrusted("knowledge", hit["ref"], hit["text"]), score=hit["score"]))
                 ev.text += hit["text"] + "\n"
             continue
@@ -81,14 +81,15 @@ def build_evidence(results: list[dict], profile_ctx: list[str], personal_rows: l
             for r in res.data.get("results", []):
                 sid = ev.add_source("web", r["title"], r["url"])
                 body = f"{r['title']}: {r['snippet']}"
-                ev.blocks.append(Block("chunk", f"[{sid}] web: {r['url']}",
+                ev.blocks.append(Block("chunk", f"[{sid}] Web search: {r['url']}",
                                        wrap_untrusted("web", r["url"], body), score=0.3))
                 ev.text += body + "\n"
             continue
         if res.usable and res.data is not None and name not in ("search_user_memory",):
             kind = "curriculum" if src == "curriculum" else "backend"
             sid = ev.add_source(kind, name, "", res.as_of)
-            label = f"[{sid}] {name}" + (f" (data as of {res.as_of})" if res.as_of else "")
+            source_label = "Programme curriculum" if kind == "curriculum" else "Job-market tool"
+            label = f"[{sid}] {source_label}: {name}" + (f" (data as of {res.as_of})" if res.as_of else "")
             rows = _curriculum_rows(res.data) if name == "get_curriculum_progress" else _rows(res.data)
             ev.blocks.append(Block("tool", label, rows=rows))
             ev.text += json.dumps(res.data, ensure_ascii=False, default=str) + "\n"

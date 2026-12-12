@@ -48,6 +48,17 @@ async def test_all_fail_is_unavailable():
     assert (await s.search("q q", "definition")).status == "unavailable"
 
 
+async def test_empty_provider_results_fall_through_and_stay_distinct_from_unavailable():
+    empty = FakeWebProvider("wikipedia", [])
+    usable = FakeWebProvider("tavily", R)
+    service = WebSearchService({"wikipedia": empty, "tavily": usable})
+    result = await service.search("docker", "definition")
+    assert result.status == "ok" and result.data["provider"] == "tavily"
+    assert empty.calls == usable.calls == 1
+    only_empty = WebSearchService({"wikipedia": empty, "tavily": FakeWebProvider("tavily", fail=True)})
+    assert (await only_empty.search("docker", "definition")).status == "empty"
+
+
 async def test_cache_24h():
     p = FakeWebProvider("wikipedia", R)
     s, clock = svc(wikipedia=p)

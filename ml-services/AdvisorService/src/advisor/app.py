@@ -47,6 +47,7 @@ from advisor.tools.backend_tools import BackendTools, register_backend_tools
 from advisor.tools.base import Tool, ToolContext, ToolRegistry
 from advisor.tools.tavily import TavilyProvider
 from advisor.tools.web_search import WebSearchService
+from advisor.tools.envelope import ToolResult
 from advisor.tools.wikipedia import WikipediaProvider
 from advisor.config.settings import CLUSTERS, WINDOWS
 
@@ -153,7 +154,9 @@ class AdvisorApp:
                                           include_curriculum=ctx.curriculum_enabled)
 
         async def wsr(a, ctx):
-            return await self.web.search(a["query"], a.get("kind", "general"), ctx.profile)
+            if ctx.web_blocked:
+                return ToolResult.error("query contains personal data and was not sent")
+            return await self.web.search(a["query"], a.get("kind", "general"), ctx.profile, deadline=ctx.deadline)
 
         async def wf(a, ctx):
             return await self.web.fetch(a["url"])
@@ -175,7 +178,8 @@ class AdvisorApp:
                                                           "type": s(enum=sorted(TYPES))},
                          "required": ["query"]}, sk, "knowledge"))
         r.register(Tool("web_search", "Search the web or Wikipedia.",
-                        {"type": "object", "properties": {"query": s(maxLength=200), "kind": s(enum=["definition", "general"])},
+                        {"type": "object", "properties": {"query": s(maxLength=200),
+                                                          "kind": s(enum=["definition", "general", "technical"])},
                          "required": ["query"]}, wsr, "web"))
         r.register(Tool("web_fetch", "Fetch a page returned by web_search.",
                         {"type": "object", "properties": {"url": s(maxLength=500)}, "required": ["url"]}, wf, "web"))

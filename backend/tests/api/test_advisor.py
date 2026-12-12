@@ -118,6 +118,21 @@ async def test_sessions_are_private_between_students(client, student, make_user,
     assert list(advisor.fake.asks[-1].turns) == []
 
 
+async def test_profile_change_does_not_replay_old_academic_context(client, student, advisor):
+    _, headers = student
+    saved = await client.put("/api/v1/me/profile", json={
+        "university": "vavuniya", "faculty": "technological_studies", "current_semester": "2.2",
+    }, headers=headers)
+    assert saved.status_code == 200
+    await ask(client, headers, "What modules are in my semester?", session_id="s1")
+    assert advisor.fake.asks[-1].profile.current_semester == "2.2"
+    saved = await client.put("/api/v1/me/profile", json={"university": "not_enrolled"}, headers=headers)
+    assert saved.status_code == 200
+    await ask(client, headers, "What about the next one?", session_id="s1")
+    assert list(advisor.fake.asks[-1].turns) == []
+    assert advisor.fake.asks[-1].profile.program_id == ""
+
+
 async def test_reset_discards_text_before_history_is_stored(client, student, advisor):
     _, h = student
     advisor.fake.events = [("token", {"text": "draft"}), ("reset", {}), ("token", {"text": "final"}), ("done", {})]

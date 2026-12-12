@@ -86,11 +86,11 @@ class AdvisorClient:
 
     async def upsert_profile(self, *, user_id: str, program_id: str, current_semester: str | None,
                              target_cluster: str | None, skills: list[str], goals: list[str],
-                             constraints: list[str]) -> None:
+                             constraints: list[str], institution_id: str = "", curriculum_version: str = "") -> None:
         profile = pb.UserProfile(
             user_id=user_id, program_id=program_id, current_semester=current_semester or "",
             target_cluster=target_cluster or "", self_assessed_skills=skills, goals=goals,
-            constraints=constraints,
+            constraints=constraints, institution_id=institution_id, curriculum_version=curriculum_version,
         )
         # Until consent is built, nothing may be remembered (plan decision J).
         profile.consent["store_memory"] = False

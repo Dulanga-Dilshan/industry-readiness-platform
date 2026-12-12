@@ -18,6 +18,8 @@ class TavilyProvider(WebSearchProvider):
         return bool(os.environ.get(self.api_key_env))
 
     async def search(self, query, kind):
+        if kind == "technical":
+            query += " official documentation"
         try:
             async with httpx.AsyncClient(timeout=httpx.Timeout(10.0, connect=3.0), transport=self.transport) as c:
                 r = await c.post("https://api.tavily.com/search", json={"query": query, "max_results": 4,

@@ -4,6 +4,7 @@ import json
 import logging
 from collections.abc import AsyncIterator
 from contextlib import aclosing
+from hashlib import sha256
 
 import grpc
 from redis.asyncio import Redis
@@ -23,15 +24,14 @@ UNAVAILABLE = {
 
 
 class ChatHistory:
-    """Last turns per (user, session) in Redis. The key contains the user id, so one student
-    can never read or continue another student's session."""
+    """Recent turns scoped to a user, session and the profile used for those turns."""
 
-    def __init__(self, redis: Redis) -> None:
+    def __init__(self, redis: Redis, profile: dict | None = None) -> None:
         self._redis = redis
+        self._scope = sha256(json.dumps(profile, sort_keys=True).encode()).hexdigest() if profile is not None else ""
 
-    @staticmethod
-    def key(user_id: str, session_id: str) -> str:
-        return f"chat:{user_id}:{session_id}"
+    def key(self, user_id: str, session_id: str) -> str:
+        return f"chat:{user_id}:{session_id}:{self._scope}" if self._scope else f"chat:{user_id}:{session_id}"
 
     async def get(self, user_id: str, session_id: str) -> list[dict]:
         try:

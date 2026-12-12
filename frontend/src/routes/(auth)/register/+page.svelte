@@ -31,7 +31,7 @@
 				body: { email: email.trim(), password, ...academicPayload(academic) }, anonymous: true
 			});
 			await auth.login(email.trim(), password);
-			await profileStore.load();
+			if (auth.user) await profileStore.ensure(auth.user.id);
 			await goto('/profile?welcome=1');
 		} catch (err) {
 			error = err instanceof ApiError ? err.message : 'Could not create the account.';
