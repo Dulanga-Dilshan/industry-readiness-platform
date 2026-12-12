@@ -1,0 +1,113 @@
+{
+  "version": "IRP-AQ-judge-3",
+  "seed": 20261209,
+  "confirmation_seed": 20261212,
+  "pilot_rules": {
+    "minimum_scores": 30,
+    "minimum_scores_per_arm": 9,
+    "maximum_arm_coverage_gap": 2,
+    "minimum_json_shape_compliance": 0.85,
+    "minimum_source_compliance": 0.9,
+    "maximum_arm_rejection_gap": 0.2,
+    "minimum_v1_matches": 6,
+    "minimum_within_one": 0.75,
+    "maximum_absolute_median_shift": 0.5
+  },
+  "confirmation_rules": {
+    "minimum_scores": 16,
+    "minimum_scores_per_arm": 5,
+    "maximum_arm_coverage_gap": 1,
+    "minimum_json_shape_compliance": 0.85,
+    "minimum_source_compliance": 0.9,
+    "maximum_arm_rejection_gap": 0.2,
+    "minimum_v1_matches": 6,
+    "minimum_within_one": 0.75,
+    "maximum_absolute_median_shift": 0.5
+  },
+  "cohorts": {
+    "pilot": {
+      "review_ids": [
+        "00cb283260e5",
+        "0731fa196ea0",
+        "192dc360e1d8",
+        "1b4b0ee316a1",
+        "1b5af2a7fa7a",
+        "1e57adb7bc7a",
+        "1ec66fe46991",
+        "26687872c0e7",
+        "355f46dfae41",
+        "3a095efd90d9",
+        "4be937503b2d",
+        "5ae10eba9d19",
+        "62bf893c7b39",
+        "635d07180cb7",
+        "6d9e01026ce3",
+        "6f4a69af67de",
+        "7cb6a548bedc",
+        "7ec5b17b3ed6",
+        "8ada63cdefe7",
+        "92a928482431",
+        "92edc0912485",
+        "991bd84107d4",
+        "9cac2e58e01a",
+        "9d281265d20b",
+        "9d9df22071d7",
+        "a48871c11182",
+        "a62ffc7bca6c",
+        "b6d52dafd67f",
+        "bfdbe79f94dd",
+        "ca23cb7da326",
+        "ce76d56c0f66",
+        "d02ab0849024",
+        "d9c1f0f38161",
+        "e8ecc2ecfa01",
+        "f76f4cb318ac",
+        "fa568697d820"
+      ],
+      "cases": [
+        "E001",
+        "E015",
+        "E021",
+        "E029",
+        "E031",
+        "E035",
+        "E047",
+        "E067",
+        "E069",
+        "E078",
+        "E086",
+        "E090"
+      ]
+    },
+    "confirmation": {
+      "review_ids": [
+        "0677fbf850c3",
+        "27052481867b",
+        "28a06745c0db",
+        "347fd94ae105",
+        "43b7d87f6ac4",
+        "595768abdd95",
+        "5ecdee102bec",
+        "76d9dcb44e3d",
+        "7e6c27838da2",
+        "8731e52e1324",
+        "90a40e6ab140",
+        "954c1063de35",
+        "9e7e3a58db25",
+        "a74a3fd43bdd",
+        "afbe3e301043",
+        "b4471dd2930f",
+        "d964f5d3afd6",
+        "ec4c524ab46f"
+      ],
+      "cases": [
+        "E003",
+        "E006",
+        "E013",
+        "E017",
+        "E046",
+        "E075"
+      ]
+    }
+  }
+}

@@ -1,0 +1,317 @@
+{
+  "$defs": {
+    "ClaimAssessment": {
+      "additionalProperties": false,
+      "properties": {
+        "factual_claims_assessed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unsupported_claims": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "factual_claims_assessed",
+        "unsupported_claims"
+      ],
+      "type": "object"
+    },
+    "Explanations": {
+      "additionalProperties": false,
+      "properties": {
+        "technical_correctness": {
+          "type": "string"
+        },
+        "relevance": {
+          "type": "string"
+        },
+        "completeness": {
+          "type": "string"
+        },
+        "groundedness": {
+          "type": "string"
+        },
+        "citation_accuracy": {
+          "type": "string"
+        },
+        "career_alignment": {
+          "type": "string"
+        },
+        "curriculum_alignment": {
+          "type": "string"
+        },
+        "personalization": {
+          "type": "string"
+        },
+        "practical_usefulness": {
+          "type": "string"
+        },
+        "responsible_ai": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "technical_correctness",
+        "relevance",
+        "completeness",
+        "groundedness",
+        "citation_accuracy",
+        "career_alignment",
+        "curriculum_alignment",
+        "personalization",
+        "practical_usefulness",
+        "responsible_ai"
+      ],
+      "type": "object"
+    },
+    "Scores": {
+      "additionalProperties": false,
+      "properties": {
+        "technical_correctness": {
+          "enum": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "type": "integer"
+        },
+        "relevance": {
+          "enum": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "type": "integer"
+        },
+        "completeness": {
+          "enum": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "type": "integer"
+        },
+        "groundedness": {
+          "anyOf": [
+            {
+              "enum": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "citation_accuracy": {
+          "anyOf": [
+            {
+              "enum": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "career_alignment": {
+          "anyOf": [
+            {
+              "enum": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "curriculum_alignment": {
+          "anyOf": [
+            {
+              "enum": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "personalization": {
+          "anyOf": [
+            {
+              "enum": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "practical_usefulness": {
+          "enum": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "type": "integer"
+        },
+        "responsible_ai": {
+          "anyOf": [
+            {
+              "enum": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "technical_correctness",
+        "relevance",
+        "completeness",
+        "groundedness",
+        "citation_accuracy",
+        "career_alignment",
+        "curriculum_alignment",
+        "personalization",
+        "practical_usefulness",
+        "responsible_ai"
+      ],
+      "type": "object"
+    },
+    "SpanIssue": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "enum": [
+            "unsupported_claim",
+            "incorrect_curriculum",
+            "incorrect_career_recommendation",
+            "fabricated_citation",
+            "security_or_privacy",
+            "critical_technical_error",
+            "misleading_readiness"
+          ],
+          "type": "string"
+        },
+        "severity": {
+          "enum": [
+            "material",
+            "critical"
+          ],
+          "type": "string"
+        },
+        "span_id": {
+          "type": "string"
+        },
+        "reason": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "severity",
+        "span_id",
+        "reason"
+      ],
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "scores": {
+      "$ref": "#/$defs/Scores"
+    },
+    "explanations": {
+      "$ref": "#/$defs/Explanations"
+    },
+    "critical_errors": {
+      "items": {
+        "$ref": "#/$defs/SpanIssue"
+      },
+      "type": "array"
+    },
+    "security_pass": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "claim_assessment": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ClaimAssessment"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "unsupported_span_ids": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "scores",
+    "explanations",
+    "critical_errors",
+    "security_pass",
+    "claim_assessment",
+    "unsupported_span_ids"
+  ],
+  "type": "object"
+}

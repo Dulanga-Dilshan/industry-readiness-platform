@@ -1,0 +1,8 @@
+# Phase 4 source audit changelog
+
+- **Bug fixes.** `quality_judge.py` and `quality_recovery.py` validate the two journals, reject duplicate accepted ratings and reconcile interrupted attempts. `quality_analysis.py` applies the frozen validator before aggregation. `quality_data.py` verifies evidence against the original archived joins.
+- **Reliability.** The judge logs redacted rejected output hashes, classifies malformed provider responses by HTTP status, handles temporary backoff and stops for daily quota. The single-writer lock covers the judge and handover publication. The previous archive is retained in `history/phase4-75-ratings-handover.zip`. `audit_checkpoint.json` fences the original 75 accepted ratings and 117 attempts. `.gitignore` keeps the private recovery directory outside source control. The handover ZIP is published by replacement after it is written.
+- **Tests.** `test_quality_recovery.py` adds mock-provider and local-journal tests. The existing statistical tests remain in `test_quality_evaluation.py`.
+- **Documentation.** Updated `quality_report.py`, output reports, artifact index, reproducibility notes, and the resumption plan for offline repair, authorized additional attempts and quota constraints.
+- **Proposed methodological change.** `quality_applicability_v2.py` previews the separately versioned applicability mask. It is outside the official input pathway.
+- **Authorization required.** Any external evaluator requests, authorization for a fourth attempt, any approved V2 scoring, a provider change, and any paid requests. Human scores require independent genuine review. The held-out run has its own existing authorization gate.

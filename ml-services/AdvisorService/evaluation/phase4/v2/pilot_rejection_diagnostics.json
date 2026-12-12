@@ -1,0 +1,8 @@
+{
+  "basis": "Local validation replay of eight redacted rejected pilot outputs",
+  "configuration": "A",
+  "unknown_issue_type": 5,
+  "extra_forbidden_field": 1,
+  "answer_excerpt_mismatch": 2,
+  "provider_or_quota_errors": 0
+}

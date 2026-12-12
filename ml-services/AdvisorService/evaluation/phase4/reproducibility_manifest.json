@@ -1,0 +1,57 @@
+{
+  "user_timezone": "Asia/Colombo",
+  "seed": 20261209,
+  "python": "3.12.16",
+  "dependencies": {
+    "httpx": "0.28.1",
+    "pydantic": "2.14.3",
+    "pytest": "9.2.0",
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.5"
+  },
+  "lock_sha256": "2afa7aa3f826e7b73390145aab53233b342ab5ff952b4c772b022808138ff30d",
+  "runtime_freeze_sha256": "2e35f6c76e81be1316b01a6d49cbed90978c68ac3ac01e83a6860297aad86e2a",
+  "raw_prior_hashes": {
+    "evaluation/phase2-live/human_review.csv": "25d29c05ceddbcef6c022f8f447022b0e70aed83b9d2a19f1d74c9e7d782c5ac",
+    "evaluation/phase2-live/run.json": "e3796c78d769642a0677b185654875a81f080321b180c6f822aaccb10e47afe0",
+    "evaluation/phase2-live-final/human_review.csv": "8b4a6200c3ddf9f4e5ecc29594ec8b13bb0415970d00e996bc7e2b689c150c59",
+    "evaluation/phase2-live-final/run.json": "38f1830d58977091aaf571d6abf7ee5182725ded5463a12f3d8e5bddd9dcaa99",
+    "evaluation/phase2-live-retry/human_review.csv": "c11ac8da595433d3e2997e7bc111a9f8d99eece4fc487a1a6d2f1fde32e46c99",
+    "evaluation/phase2-live-retry/run.json": "d37022e33a5da3daacc481b062d7d07359e7a56ca832482ad6e9c3760cb0f8a8",
+    "evaluation/phase3-abc/attempts.jsonl": "1058135ccfa00f0c04dc16d2a629d3585c96ad9d24047982680664e8b4ce405d",
+    "evaluation/phase3-abc/human_review.csv": "8dd99f16febb99263e1a71c11b9d58a5d75f314c40fd7d213312bad59e310716",
+    "evaluation/phase3-abc/manifest.json": "5cb74034b0926876c8b58880ba1f4b4e14e8be8a78910817a0addf151e72427a",
+    "evaluation/phase3-abc/provider_requests.jsonl": "5a0045a6e90adeea46c67f163671e8d43a81efbd44d54ba4ca5f6ab47beb3959",
+    "evaluation/phase3-abc/review_evidence.json": "7acbdadd68626dd1da3ce75b3906e09abf1a284b955bc3a2ccb8ea63d2ddd0d2",
+    "evaluation/phase3-abc/run.json": "c4f37460f924e70846556e85006abc6ea3f31c845d75bd5cbf7b088349cb2844",
+    "evaluation/phase3-incompatible-model/attempts.jsonl": "aa0a0be8f003e227d4bac07cd8267e7fa231928af08acc37d0175c6e2f7e53ca",
+    "evaluation/phase3-incompatible-model/endpoint-probes.json": "dcb25345b5f431e8cf3c7feeed07541589315f262d5ad89a15818bc3e86590be",
+    "evaluation/phase3-incompatible-model/manifest.json": "a194d08fc9dabbc515e0c28202f2984f7063157c4adce863aad40de616e1d5ff",
+    "evaluation/phase3-incompatible-model/provider_requests.jsonl": "4fa4ced208cf041fcfd19348fa34b86596f66c3873d8da22a9b882c900d49c8a",
+    "evaluation/phase2-review-index.json": "6c32e046a9d5913876f5d1fe33c8d60575e147ee666d219da1e6c096594ada8a",
+    "evaluation/phase2-human-review.csv": "1ea2925c5f2894aebf7c780097e5bbc9a4b4558d38c2630a3370d08a8b8a95f5"
+  },
+  "corpus_fingerprint": "a38fcbce19b468bd",
+  "held_out": "reserved",
+  "evaluator_manifest_sha256": "6ecb521e4cd4d4c2acb0adc4b44c10da79b2928d381a05fb34bbe8cad8162992",
+  "resume_checkpoint_sha256": "db45df3c488ca9c97b84a4bb913363a7c2f63a793e70213d760b9d36a36186ab",
+  "audit_checkpoint_sha256": "12e6db9071610892e6e796c82f07d4cade3b7125a2a3c289f5f55d7522aa8553",
+  "evaluator_request_options": {
+    "reasoning_effort": "low",
+    "response_format": "json_object"
+  },
+  "phase4_journal_hashes": {
+    "ai_evaluation_results.jsonl": "8fa2312999832afc64525da5306f535260f149776f61368b63744598e688f507",
+    "ai_evaluation_execution_log.jsonl": "c3eb94e51f44e2cfc438e5da82ca8f11a36fa2cd877e3ae5d5b660fab0371b53"
+  },
+  "analysis_source_hashes": {
+    "quality_analysis.py": "fb613f4fed632de74921987c91383b54cd5fa97818c128825639b89f9751237a",
+    "quality_applicability_v2.py": "33457b7915c0ba38d88cdad08a963664cf98d37c9000fa0313f68df7b5f1d903",
+    "quality_data.py": "20883353aa0f7b821a0441639651e22c53d4183e5c99cf49679ba531bbef169a",
+    "quality_judge.py": "06b6b92ec983c48e628453e986472311ed45fffe207914f00550cf040aead089",
+    "quality_recovery.py": "491dec6b30d324282169e63d3d4ce4392de8065d121a694bd441211a5dcdbe5a",
+    "quality_report.py": "a769ae6d152e0a80051ca77c6d648d2a90d184ab10b600a689af064d72878684",
+    "test_quality_evaluation.py": "46cbe682393e0b8192e5c2712d04a7a69d6e39b38053b0c8ea2f38c16836388f",
+    "test_quality_recovery.py": "c9dc7ac7947570f2194037dd1f167f8263647b22eea32bb5e69fe7fd8da59e83"
+  }
+}

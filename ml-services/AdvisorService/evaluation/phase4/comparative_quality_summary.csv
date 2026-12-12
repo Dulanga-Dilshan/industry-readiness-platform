@@ -1,0 +1,5 @@
+﻿phase,configuration,eligible_n,n,missing_n,mean,median,sd,critical_rate,critical_n,unsupported_claims,assessed_claims,unsupported_claim_rate,first_successes,final_successes,retry_recoveries,p50_s,p95_s,selected_p50_s,selected_p95_s
+phase2,C,75,27,48,4.731481481481482,5,0.39786646101138107,0,27,1,76,0.013157894736842105,,,,,,,
+phase3,A,47,11,36,2.8863636363636362,2.5,1.6445502286477767,0,11,1,12,0.08333333333333333,46,47,1,2.644,18.346,2.628,13.767
+phase3,B,47,20,27,4.8625,5.0,0.2625156636930652,0,20,0,47,0.0,47,47,0,1.764,10.28,1.764,10.28
+phase3,C,47,17,30,4.882352941176471,5,0.21861865804880154,0,17,0,49,0.0,46,47,1,1.661,4.139,1.661,5.114

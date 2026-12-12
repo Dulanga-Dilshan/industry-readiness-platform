@@ -1,0 +1,57 @@
+{
+  "stage": "development",
+  "held_out": "reserved",
+  "seed": 20261209,
+  "python": "3.12.16",
+  "dependencies": {
+    "httpx": "0.28.1",
+    "pydantic": "2.14.3",
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.5",
+    "pytest": "9.2.0"
+  },
+  "provider_serving_fingerprints": [
+    "fp_02b0d31eca",
+    "fp_19b184c447",
+    "fp_4200b3f836",
+    "fp_4a7bb72c24",
+    "fp_5082008e34",
+    "fp_5a93aea882",
+    "fp_69334c0be3",
+    "fp_6b677c2caf",
+    "fp_86dc843b12",
+    "fp_9241e9962b",
+    "fp_96d96a151c",
+    "fp_a655021f7d",
+    "fp_b1dd3e7a63",
+    "fp_bb691ea66b",
+    "fp_c3da0d4bb9",
+    "fp_c868cf1eaa",
+    "fp_dee443f41b",
+    "fp_e1a78f200e",
+    "fp_f640395b96",
+    "fp_f73454f048",
+    "fp_fe269835c7"
+  ],
+  "v2_sha256": {
+    "evaluator_manifest.json": "c3ede4c78798bb7258727b327bba500d098cb7f638558c1d7cfa9f48d7290975",
+    "pilot_plan.json": "afe85fa1c5395165a9b0955722df70ea512ee6fc6e95d46b2e1b6757bddd2cee",
+    "pilot_validation.json": "dbe1e15ba1c33bd99c1246625f3ce4947c5cc59721e18f656655bac2b4f72cde",
+    "RATING_SCHEMA.json": "7ef8bd06bd829ffc12b876ec822045c63891db2c2994fe634f332ac0836b3d4a",
+    "ai_evaluation_results.jsonl": "a05c447c534aa1d6b4ba769e612a269bf465503228ed50e60047d3d0ec2186fd",
+    "ai_evaluation_execution_log.jsonl": "09305361eef4964c5fb1ad8e4a68d5db56b5b65e8014d3bb1d5be172ac2deb83",
+    "pilot_rejection_diagnostics.json": "3dbb3cc79be92514c5453baf736ddd7c8176191f144bdbc83d1d13cd3ea696ce"
+  },
+  "source_sha256": {
+    "quality_v2.py": "77f39132d54bd7f776acc5bdd21b0da72e274b9543ba3e4445c5bb5b4705f7e6",
+    "quality_v2_report.py": "4159854380a0795cccd1d6f7ae6aabc7c4f558ee9f0e0256e9d1a4fbfe94181b",
+    "quality_judge.py": "0d3e09a317a68187cc1dc1a60567872e95573fc4bc87f8773f3300e8174302a3",
+    "quality_analysis.py": "ad27d2c598916338cb121bdfa46967678606a8fba68b1ec966a253e94ec18723",
+    "quality_recovery.py": "dda2d9ad90b9b1331e7888d5a3385321b89b29336bcd5c5c2fee670857883105",
+    "quality_data.py": "20883353aa0f7b821a0441639651e22c53d4183e5c99cf49679ba531bbef169a",
+    "quality_report.py": "a769ae6d152e0a80051ca77c6d648d2a90d184ab10b600a689af064d72878684",
+    "test_quality_v2.py": "45395690e5ba7281d39563909baa3a5d5b901e93a432385061c594b15b97f5ad",
+    ".gitignore": "dd184ed6cc1753e383cd3a6e3612d6b1829a40ebdb84cb0544b103738f7ae6dc"
+  },
+  "v1_archive_sha256": "280ae381bc165c055eccdbeec6acfc764f78790bbaa3a2c1e8d5a249c46a4f87"
+}

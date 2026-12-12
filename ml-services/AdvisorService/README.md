@@ -778,6 +778,8 @@ The handover records the frozen development configuration and separates automate
 
 [Final technical report](evaluation/handover/FINAL_TECHNICAL_REPORT.md) · [Final evaluation report](evaluation/handover/FINAL_EVALUATION_REPORT.md) · [Reviewer package](evaluation/handover/REVIEWER_PACKAGE.zip) · [Freeze and reproducibility instructions](evaluation/handover/REPRODUCIBILITY.md)
 
+Phase 4 audits the 216 saved development responses and adds a frozen answer-quality rubric, resumable AI-assisted scoring, question-level comparisons and a blinded review package. The completion report records scored coverage, missing data and the authorization gate for the held-out run. [Phase 4 completion report](evaluation/phase4/ADVISORSERVICE_EVALUATION_COMPLETION_REPORT.md) · [Artifact inventory](evaluation/phase4/ARTIFACT_INDEX.md) · [Blinded review package](evaluation/phase4/BLINDED_HUMAN_REVIEW.zip)
+
 Run the Python tests:
 
 ```powershell

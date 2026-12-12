@@ -1,0 +1,4 @@
+{"review_id": "d9c1f0f38161", "attempt": 1, "utc": "2026-12-12T06:53:06.955847+00:00", "stage": "smoke", "event": "request_started"}
+{"review_id": "d9c1f0f38161", "attempt": 1, "utc": "2026-12-12T06:53:06.955847+00:00", "stage": "smoke", "event": "request_finished", "outcome": "scored", "seconds": 2.5, "diagnostic": null, "retry_after_seconds": null, "rejected_output_sha256": null, "request_id": "req_01m9mgdspzea29mtqs3dg3arh3"}
+{"review_id": "7ec5b17b3ed6", "attempt": 1, "utc": "2026-12-12T06:53:31.958761+00:00", "stage": "smoke", "event": "request_started"}
+{"review_id": "7ec5b17b3ed6", "attempt": 1, "utc": "2026-12-12T06:53:31.958761+00:00", "stage": "smoke", "event": "request_finished", "outcome": "429_daily_quota", "seconds": 0.125, "diagnostic": null, "retry_after_seconds": 1175.0, "rejected_output_sha256": null, "request_id": "req_01m9mgehvwe23s8k296jfrj0m9"}

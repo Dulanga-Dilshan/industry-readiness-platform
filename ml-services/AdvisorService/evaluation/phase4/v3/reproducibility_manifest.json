@@ -1,0 +1,34 @@
+{
+  "python": "3.12.16",
+  "dependencies": {
+    "httpx": "0.28.1",
+    "pydantic": "2.14.3",
+    "pytest": "9.2.0"
+  },
+  "v3_sha256": {
+    "evaluator_manifest.json": "a60fe9b452e830576449e81e196aeaa53a12b8ba5910bbe664f670255ec57ea2",
+    "validation_plan.json": "7e0398a11e3df67573342f1734666b1ba8168aacc029ff25102f91294a0a79ef",
+    "validation_results.json": "1bbbd6da4aff89634e8fa8400f28ed9d0f64cfeceb3a3d0127ecf6f8b85b6629",
+    "RATING_SCHEMA.json": "75c5ce4abb238bea6bae685ea7e4f949e8ad54ebdecc1cba54404bd8970f55ed",
+    "ai_evaluation_results.jsonl": "d0df1d4182c616bf7d5e9a704840f258cb1d5ac40b3ff7e7dc7ba0f181442b76",
+    "ai_evaluation_execution_log.jsonl": "60a2da99659a61c778a7a1a7bfe642d5ef74c080e402f3ba5becc66901b566a3",
+    "rejection_replay.json": "147682643f8ab5ca62488d4dbceddb46c1a1c8b0532ee07347c30ef653d952bd"
+  },
+  "source_sha256": {
+    "quality_v3.py": "eebe8ffbfa69468da7e65646885327975d6043283c34e7688fda49b0867b6cc5",
+    "quality_v3_schema.py": "de20883f9811013047b02959c83e6c416c8e9176f83992b4b38e1350fe0550a2",
+    "quality_v3_report.py": "28312c09bd91fe060cdb83cbd1361c9638e68e194771acc7b982f951ee952747",
+    "quality_v3_replay.py": "2ce9ca2f3fd931a541cb3c16f992e5bfd7c6c2d3384d50b5062fef03e9799dea",
+    "test_quality_v3.py": "130e9c34c6e9443c8f5492323f01c266b576bbe4f26905cbdc7d205c9d3229e7",
+    "quality_judge.py": "1327d65c2e5c4658638a33bd09cf8063e584b7667ab781cb5024f1a4f0a88daa",
+    "quality_v2.py": "3a128faf8ba2e8dda3321d3e5ba93974c2a9bede2e960b1e781319dffb3be873",
+    "quality_data.py": "20883353aa0f7b821a0441639651e22c53d4183e5c99cf49679ba531bbef169a",
+    "quality_recovery.py": "dda2d9ad90b9b1331e7888d5a3385321b89b29336bcd5c5c2fee670857883105",
+    "quality_analysis.py": "ad27d2c598916338cb121bdfa46967678606a8fba68b1ec966a253e94ec18723",
+    "quality_report.py": "94c572e13b9669988637e4104925b9a885373153190f7e7cbce519c00203d1be",
+    "ANSWER_QUALITY_RUBRIC.md": "37b13bdc99a38b31de3336871a64383bdd6ddd617305e6b01555fb3e5700d892",
+    ".gitignore": "dd184ed6cc1753e383cd3a6e3612d6b1829a40ebdb84cb0544b103738f7ae6dc"
+  },
+  "v2_archive_sha256": "3378eabefd8bc8720f77bbc1809f99fbc49bd14668bb94f73f735fdff269909a",
+  "held_out": "reserved"
+}

@@ -1,0 +1,13 @@
+{
+  "model": "openai/gpt-oss-120b",
+  "prompt_version": "IRP-AQ-judge-1",
+  "prompt_sha256": "cc5397e2d5bc563cb519af31300af7c45f7844f640d716826bc48e42cf3e6670",
+  "rubric_sha256": "37b13bdc99a38b31de3336871a64383bdd6ddd617305e6b01555fb3e5700d892",
+  "input_packet_sha256": "c60434cde61aa82ddb5465a9b0d5a8d3258674e8b86d76df8d04d3b3a56c5171",
+  "temperature": 0,
+  "max_completion_tokens": 2200,
+  "seed": 20261209,
+  "expected_unique_requests": 216,
+  "max_requests_per_review": 3,
+  "estimated_base_usd_at_developer_rates": 1.0965
+}

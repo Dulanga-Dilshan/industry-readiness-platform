@@ -1,0 +1,5 @@
+﻿phase,configuration,finished_attempts,scored_attempts,source_applicability,answer_excerpt_mismatch,schema_validation,local_rejection_without_detail,provider_json_rejection,rejected_attempts,judge_returns,rejection_rate,rate_limited,other_provider_or_transport
+phase2,C,0,0,0,0,0,0,0,0,0,,0,0
+phase3,A,0,0,0,0,0,0,0,0,0,,0,0
+phase3,B,0,0,0,0,0,0,0,0,0,,0,0
+phase3,C,2,1,0,0,0,0,0,0,1,0.0,1,0

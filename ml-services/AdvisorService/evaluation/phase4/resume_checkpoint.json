@@ -1,0 +1,14 @@
+{
+  "accepted_ratings": 74,
+  "requests_started": 114,
+  "journals": {
+    "ai_evaluation_results.jsonl": {
+      "records": 74,
+      "sha256": "d17ad2a02adc645c86ca3819ef944253ef3924b1ae050e93275ea27147d510be"
+    },
+    "ai_evaluation_execution_log.jsonl": {
+      "records": 228,
+      "sha256": "01e4c78ca83170c05ef989aea17674a2440f13352363c6a41ef5c4ea2f78add1"
+    }
+  }
+}

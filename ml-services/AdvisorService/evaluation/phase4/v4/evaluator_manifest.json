@@ -1,0 +1,23 @@
+{
+  "model": "openai/gpt-oss-120b",
+  "prompt_version": "IRP-AQ-judge-4",
+  "prompt_sha256": "c0ee394d6483de22dcad54add905120913841de640db20b24c47f5d51e4195b5",
+  "rubric_sha256": "37b13bdc99a38b31de3336871a64383bdd6ddd617305e6b01555fb3e5700d892",
+  "input_packet_sha256": "1d55260032a170a09fb62550e8083714ac7876e1aab2547065e692a6a51a728e",
+  "temperature": 0,
+  "max_completion_tokens": 2200,
+  "seed": 20261209,
+  "expected_unique_requests": 216,
+  "max_requests_per_review": 3,
+  "estimated_base_usd_at_developer_rates": 1.1685,
+  "provider": "Groq",
+  "reasoning_effort": "low",
+  "response_format": "json_schema",
+  "strict": true,
+  "rubric_version": "IRP-AQ-1",
+  "statistics": "Phase 4 paired methodology",
+  "validation_plan_sha256": "27832d5ba96c0c10c58955519de324085173df2ccd630a804c5d0496bfec4b30",
+  "provider_schema_sha256": "79567d4f9bb147b310dd89f5add93a0739b26460abbdb67dc7e8401860651ca3",
+  "v3_snapshot_sha256": "a30705b74219604073e852509c8b581989378163e951c4992c8ffd456e92411a",
+  "retry_protocol": "at most three identical requests, no repairs or correction prompts"
+}

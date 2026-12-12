@@ -1,0 +1,39 @@
+{
+  "python": "3.12.16",
+  "dependencies": {
+    "httpx": "0.28.1",
+    "pydantic": "2.14.3",
+    "pytest": "9.2.0"
+  },
+  "v4_sha256": {
+    "evaluator_manifest.json": "be591132d99d93739225e629bfe71eaed8907ed844ebbffe30758a3773343eea",
+    "validation_plan.json": "27832d5ba96c0c10c58955519de324085173df2ccd630a804c5d0496bfec4b30",
+    "validation_results.json": "d0152891c96cde785de789eb5302b2dd840f4ef20efe0935227915237649e36c",
+    "RATING_SCHEMA.json": "6919d6045c41511e3d376d3cb75b9481967d0ff1f4e789b9d46bc9813c163b7a",
+    "ai_evaluation_results.jsonl": "0a1c44757271865a5c7038558b9a18b403123475a117da225b1b05c2c191c9ab",
+    "ai_evaluation_execution_log.jsonl": "22d3aa9a0968e687a087b777fe6f6bfb3e5932b637ff0c149ece5f9abd9b8552",
+    "archived_rejection_replay.json": "7913a287af9d1ab4245273329213aa3b72237514e72e896d7dd4d66b6612b82c",
+    "human-analysis/human_analysis_status.json": "142d9ff2722a67be8f636b2c636a213555c1a8f705b5f7c7a9cb95324602585d"
+  },
+  "source_sha256": {
+    "quality_v3.py": "eebe8ffbfa69468da7e65646885327975d6043283c34e7688fda49b0867b6cc5",
+    "quality_v3_schema.py": "3efaa62e375abce1f335fa288536512679d8cef5992fba257ccc0e847259feb0",
+    "quality_v3_report.py": "74098530e9f46b55c893dfca1131fadd87c113d00289e8357a63667f690b5c74",
+    "quality_v3_replay.py": "2ce9ca2f3fd931a541cb3c16f992e5bfd7c6c2d3384d50b5062fef03e9799dea",
+    "test_quality_v3.py": "130e9c34c6e9443c8f5492323f01c266b576bbe4f26905cbdc7d205c9d3229e7",
+    "quality_judge.py": "8b5ffbab77f1e9a604fbe09af21f01d43c711c2beb42fb6c73996fac05ecbd6c",
+    "quality_v2.py": "3a128faf8ba2e8dda3321d3e5ba93974c2a9bede2e960b1e781319dffb3be873",
+    "quality_data.py": "20883353aa0f7b821a0441639651e22c53d4183e5c99cf49679ba531bbef169a",
+    "quality_recovery.py": "dda2d9ad90b9b1331e7888d5a3385321b89b29336bcd5c5c2fee670857883105",
+    "quality_analysis.py": "ad27d2c598916338cb121bdfa46967678606a8fba68b1ec966a253e94ec18723",
+    "quality_report.py": "94c572e13b9669988637e4104925b9a885373153190f7e7cbce519c00203d1be",
+    "ANSWER_QUALITY_RUBRIC.md": "37b13bdc99a38b31de3336871a64383bdd6ddd617305e6b01555fb3e5700d892",
+    ".gitignore": "dd184ed6cc1753e383cd3a6e3612d6b1829a40ebdb84cb0544b103738f7ae6dc",
+    "quality_v4.py": "f3b21f17b323601495e46ac3651ba9f06710ec94725f19ff7de3f39abe738685",
+    "quality_v4_schema.py": "798e3f7df24b9b936707a7b382c623eaef5612820f38eceac4d9e7a81054824d",
+    "test_quality_v4.py": "4721d76a1c2a22540d780a796393b4281f81b69b9a4bb19541543d6070b9aa98",
+    "quality_human_analysis.py": "aefcb075f84715f72aafc85e638f3df736c896a5db5308385cee740854579913"
+  },
+  "v3_archive_sha256": "6fd72370efa0432138146eb639947af975876c8f83e746123937b091d9fe4f05",
+  "held_out": "reserved"
+}

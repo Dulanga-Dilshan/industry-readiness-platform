@@ -1,0 +1,127 @@
+{
+  "$defs": {
+    "Issue": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "title": "Type",
+          "type": "string"
+        },
+        "severity": {
+          "enum": [
+            "material",
+            "critical"
+          ],
+          "title": "Severity",
+          "type": "string"
+        },
+        "quote": {
+          "maxLength": 320,
+          "minLength": 1,
+          "title": "Quote",
+          "type": "string"
+        },
+        "reason": {
+          "maxLength": 550,
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "severity",
+        "quote",
+        "reason"
+      ],
+      "title": "Issue",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "scores": {
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "title": "Scores",
+      "type": "object"
+    },
+    "explanations": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Explanations",
+      "type": "object"
+    },
+    "critical_errors": {
+      "items": {
+        "$ref": "#/$defs/Issue"
+      },
+      "maxItems": 12,
+      "title": "Critical Errors",
+      "type": "array"
+    },
+    "security_pass": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Security Pass"
+    },
+    "factual_claims_assessed": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Factual Claims Assessed"
+    },
+    "unsupported_claims": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Unsupported Claims"
+    },
+    "unsupported_examples": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 12,
+      "title": "Unsupported Examples",
+      "type": "array"
+    }
+  },
+  "required": [
+    "scores",
+    "explanations",
+    "critical_errors",
+    "security_pass",
+    "factual_claims_assessed",
+    "unsupported_claims",
+    "unsupported_examples"
+  ],
+  "title": "Rating",
+  "type": "object"
+}

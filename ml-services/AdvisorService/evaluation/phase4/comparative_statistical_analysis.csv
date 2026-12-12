@@ -1,0 +1,5 @@
+﻿test,dimension,comparison,n,missing_n,nonzero_n,statistic,p,holm_p,rank_biserial,mean_difference,ci_low,ci_high
+Friedman,primary,A/B/C,2,45,,,,,,,,
+Wilcoxon exact sign permutation,primary,B-A,6,41,6,1.5,0.09375,0.28125,0.8571428571428571,2.1666666666666665,0.6666666666666666,3.5
+Wilcoxon exact sign permutation,primary,C-A,4,43,4,0.0,0.125,0.28125,1.0,1.375,0.375,2.375
+Wilcoxon exact sign permutation,primary,C-B,9,38,4,4.5,1,1,-0.1,-0.027777777777777776,-0.2777777777777778,0.2222222222222222

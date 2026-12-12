@@ -1,0 +1,25 @@
+{
+  "counts": {
+    "replayed": 27,
+    "wire_valid": 27,
+    "mismatched_null_claim_counts": 27
+  },
+  "by_stage_and_arm": {
+    "pilot": {
+      "C": {
+        "mismatched_null_claim_counts": 11
+      },
+      "B": {
+        "mismatched_null_claim_counts": 11
+      },
+      "A": {
+        "mismatched_null_claim_counts": 5
+      }
+    }
+  },
+  "rejected_e029_a": {
+    "wire_valid_returns": 1,
+    "fabricated_citation_flag_returns": 1
+  },
+  "body_hashes_without_sidecar_record": 0
+}

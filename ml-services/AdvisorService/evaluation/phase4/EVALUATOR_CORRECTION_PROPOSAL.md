@@ -1,0 +1,9 @@
+# Draft evaluator protocol IRP-AQ-judge-2-draft
+
+**Offline preview only.** V1 remains the official evaluator and keeps all 75 accepted ratings. The recovery and validation fixes do not require rescoring under V1.
+
+The proposed protocol makes the existing source gate explicit in each judge request. The runner computes the mask from the answer and its available source packet. The trusted system instructions would designate the independently generated mask as authoritative and require a nonempty explanation for every null score. The evaluator would still assess technical correctness, factual claims and unsupported statements with separate independent evidence. A recognized but unresolved marker would be presented for assessment, with no automatic score conversion or invented evidence. The same rubric, schema, score ranges, primary composite and verification gates would remain. The mask contains no configuration labels.
+
+`quality_applicability_v2.py` builds a separate offline preview with no provider code path. The preview found 50 forced-null packets and one unresolved marker. This checks deterministic construction. It does not measure V2 acceptance or bias. The frozen V1 request hash is unchanged. If authorized, freeze a new V2 system prompt and packet manifest, use separate outputs and perform a blinded validation pilot covering all three arms and atypical citations. Review score and missingness changes before interpreting any V2 result.
+
+Adding a prompt instruction or packet field may affect every dimension through context and evaluator behavior. A primary analysis under V2 requires scoring all 216 preserved responses under that version. A small paired pilot can quantify differences but would not justify pooling official V1 and V2 ratings. Provider or model changes require their own provenance and comparability checks. No migration or provider run was authorized.

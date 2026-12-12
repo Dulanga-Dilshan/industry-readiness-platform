@@ -1,0 +1,234 @@
+{"review_id": "657b00c3ce77", "attempt": 1, "utc": "2026-12-09T07:47:33.495009+00:00", "event": "request_started"}
+{"review_id": "657b00c3ce77", "attempt": 1, "utc": "2026-12-09T07:47:33.495009+00:00", "event": "request_finished", "outcome": "scored", "seconds": 1.625, "request_id": "req_01m9cwb9hqeh1rq3pwrb1xx2fz"}
+{"review_id": "be98d01af829", "attempt": 1, "utc": "2026-12-09T07:47:35.998112+00:00", "event": "request_started"}
+{"review_id": "be98d01af829", "attempt": 1, "utc": "2026-12-09T07:47:35.998112+00:00", "event": "request_finished", "outcome": "invalid_response", "seconds": 1.718, "request_id": "req_01m9cwbbxwe4tthg44bvryb6tx"}
+{"review_id": "d9c1f0f38161", "attempt": 1, "utc": "2026-12-09T07:47:38.497146+00:00", "event": "request_started"}
+{"review_id": "d9c1f0f38161", "attempt": 1, "utc": "2026-12-09T07:47:38.497146+00:00", "event": "request_finished", "outcome": "scored", "seconds": 1.531, "request_id": "req_01m9cwbease5csv36xjdkzv01w"}
+{"review_id": "992ed2efbc09", "attempt": 1, "utc": "2026-12-09T07:47:40.997921+00:00", "event": "request_started"}
+{"review_id": "992ed2efbc09", "attempt": 1, "utc": "2026-12-09T07:47:40.997921+00:00", "event": "request_finished", "outcome": "429", "seconds": 0.078, "request_id": "req_01m9cwbgrwea7bxfahp1j35jqf"}
+{"review_id": "102d1869bec9", "attempt": 1, "utc": "2026-12-09T07:47:50.083921+00:00", "event": "request_started"}
+{"review_id": "102d1869bec9", "attempt": 1, "utc": "2026-12-09T07:47:50.083921+00:00", "event": "request_finished", "outcome": "scored", "seconds": 1.75, "request_id": "req_01m9cwbsppes7rnwajnd1yr6xp"}
+{"review_id": "9b5c356dda48", "attempt": 1, "utc": "2026-12-09T07:47:53.325741+00:00", "event": "request_started"}
+{"review_id": "9b5c356dda48", "attempt": 1, "utc": "2026-12-09T07:47:53.325741+00:00", "event": "request_finished", "outcome": "429", "seconds": 0.079, "request_id": "req_01m9cwbwteeqsb2rmm53veec97"}
+{"review_id": "1049674ffe5c", "attempt": 1, "utc": "2026-12-09T07:48:15.407581+00:00", "event": "request_started"}
+{"review_id": "1049674ffe5c", "attempt": 1, "utc": "2026-12-09T07:48:15.407581+00:00", "event": "request_finished", "outcome": "scored", "seconds": 1.921, "request_id": "req_01m9cwcjeze1ss0q1dy6e5jxd6"}
+{"review_id": "b33f1d7d8f6a", "attempt": 1, "utc": "2026-12-09T07:48:19.626921+00:00", "event": "request_started"}
+{"review_id": "b33f1d7d8f6a", "attempt": 1, "utc": "2026-12-09T07:48:19.626921+00:00", "event": "request_finished", "outcome": "429", "seconds": 0.11, "request_id": "req_01m9cwcph8eqc8rdxcyjekhj7q"}
+{"review_id": "e8ecc2ecfa01", "attempt": 1, "utc": "2026-12-09T07:48:31.756060+00:00", "event": "request_started"}
+{"review_id": "e8ecc2ecfa01", "attempt": 1, "utc": "2026-12-09T07:48:31.756060+00:00", "event": "request_finished", "outcome": "429", "seconds": 0.266, "request_id": "req_01m9cwd2g2ez08nbmhyzgga9k5"}
+{"review_id": "17d5e88ad256", "attempt": 1, "utc": "2026-12-09T07:48:37.023164+00:00", "event": "request_started"}
+{"review_id": "17d5e88ad256", "attempt": 1, "utc": "2026-12-09T07:48:37.023164+00:00", "event": "request_finished", "outcome": "scored", "seconds": 1.766, "request_id": "req_01m9cwd7geezere1jjhergm5zy"}
+{"review_id": "c889851bceea", "attempt": 1, "utc": "2026-12-09T07:48:44.156577+00:00", "event": "request_started"}
+{"review_id": "c889851bceea", "attempt": 1, "utc": "2026-12-09T07:48:44.156577+00:00", "event": "request_finished", "outcome": "429", "seconds": 0.109, "request_id": "req_01m9cwdefxexn8n1bnq0y148jf"}
+{"review_id": "7ec5b17b3ed6", "attempt": 1, "utc": "2026-12-09T07:48:57.273506+00:00", "event": "request_started"}
+{"review_id": "7ec5b17b3ed6", "attempt": 1, "utc": "2026-12-09T07:48:57.273506+00:00", "event": "request_finished", "outcome": "scored", "seconds": 1.375, "request_id": "req_01m9cwdva4ec8v5cqqp7w71e4t"}
+{"review_id": "79901ae37ac3", "attempt": 1, "utc": "2026-12-09T07:49:06.549428+00:00", "event": "request_started"}
+{"review_id": "79901ae37ac3", "attempt": 1, "utc": "2026-12-09T07:49:06.549428+00:00", "event": "request_finished", "outcome": "429", "seconds": 0.125, "request_id": "req_01m9cwe4bze7br292mcymnj09x"}
+{"review_id": "f22b8451a542", "attempt": 1, "utc": "2026-12-09T07:49:18.677536+00:00", "event": "request_started"}
+{"review_id": "f22b8451a542", "attempt": 1, "utc": "2026-12-09T07:49:18.677536+00:00", "event": "request_finished", "outcome": "invalid_response", "seconds": 1.875, "request_id": "req_01m9cweg60eew85jtr22zv274r"}
+{"review_id": "8a3d0c66d127", "attempt": 1, "utc": "2026-12-09T07:49:30.732687+00:00", "event": "request_started"}
+{"review_id": "8a3d0c66d127", "attempt": 1, "utc": "2026-12-09T07:49:30.732687+00:00", "event": "request_finished", "outcome": "429", "seconds": 0.125, "request_id": "req_01m9cwevz7ezx969s1sf6z93mz"}
+{"review_id": "635d07180cb7", "attempt": 1, "utc": "2026-12-09T07:49:39.864281+00:00", "event": "request_started"}
+{"review_id": "635d07180cb7", "attempt": 1, "utc": "2026-12-09T07:49:39.864281+00:00", "event": "request_finished", "outcome": "scored", "seconds": 2.015, "request_id": "req_01m9cwf4weesrrja6pyqfsbj87"}
+{"review_id": "f02925a3d4d1", "attempt": 1, "utc": "2026-12-09T07:49:55.559304+00:00", "event": "request_started"}
+{"review_id": "f02925a3d4d1", "attempt": 1, "utc": "2026-12-09T07:49:55.559304+00:00", "event": "request_finished", "outcome": "429", "seconds": 0.156, "request_id": "req_01m9cwfm8eedxstc1zn1h0ym3v"}
+{"review_id": "2bdc2ecfbb18", "attempt": 1, "utc": "2026-12-09T07:50:00.714814+00:00", "event": "request_started"}
+{"review_id": "2bdc2ecfbb18", "attempt": 1, "utc": "2026-12-09T07:50:00.714814+00:00", "event": "request_finished", "outcome": "scored", "seconds": 1.828, "request_id": "req_01m9cwfs8bef8vdcm54wejtvf7"}
+{"review_id": "03d550361a04", "attempt": 1, "utc": "2026-12-09T07:50:21.121273+00:00", "event": "request_started"}
+{"review_id": "03d550361a04", "attempt": 1, "utc": "2026-12-09T07:50:21.121273+00:00", "event": "request_finished", "outcome": "scored", "seconds": 1.672, "request_id": "req_01m9cwgd59e4raffwgjkz95c4e"}
+{"review_id": "877f35f88e55", "attempt": 1, "utc": "2026-12-09T07:50:41.527187+00:00", "event": "request_started"}
+{"review_id": "877f35f88e55", "attempt": 1, "utc": "2026-12-09T07:50:41.527187+00:00", "event": "request_finished", "outcome": "scored", "seconds": 1.828, "request_id": "req_01m9cwh133e5y8z9j2bkwwdcr5"}
+{"review_id": "050b696d18e6", "attempt": 1, "utc": "2026-12-09T07:51:01.922767+00:00", "event": "request_started"}
+{"review_id": "050b696d18e6", "attempt": 1, "utc": "2026-12-09T07:51:01.922767+00:00", "event": "request_finished", "outcome": "scored", "seconds": 2.063, "request_id": "req_01m9cwhnt0eayrth631jhg2487"}
+{"review_id": "8c75973c61b6", "attempt": 1, "utc": "2026-12-09T07:51:22.313580+00:00", "event": "request_started"}
+{"review_id": "8c75973c61b6", "attempt": 1, "utc": "2026-12-09T07:51:22.313580+00:00", "event": "request_finished", "outcome": "scored", "seconds": 2.219, "request_id": "req_01m9cwj8xnef0t1c318ncf1az3"}
+{"review_id": "7e29039da455", "attempt": 1, "utc": "2026-12-09T07:51:42.723376+00:00", "event": "request_started"}
+{"review_id": "7e29039da455", "attempt": 1, "utc": "2026-12-09T07:51:42.723376+00:00", "event": "request_finished", "outcome": "scored", "seconds": 1.406, "request_id": "req_01m9cwjwwfeq8ajs3bcb5s08fw"}
+{"review_id": "70d53c39f092", "attempt": 1, "utc": "2026-12-09T07:52:03.114226+00:00", "event": "request_started"}
+{"review_id": "70d53c39f092", "attempt": 1, "utc": "2026-12-09T07:52:03.114226+00:00", "event": "request_finished", "outcome": "scored", "seconds": 1.984, "request_id": "req_01m9cwkgrwezwa3pt7r8yd5k3z"}
+{"review_id": "11c1c3c10178", "attempt": 1, "utc": "2026-12-09T07:52:23.508734+00:00", "event": "request_started"}
+{"review_id": "11c1c3c10178", "attempt": 1, "utc": "2026-12-09T07:52:23.508734+00:00", "event": "request_finished", "outcome": "invalid_response", "seconds": 1.297, "request_id": "req_01m9cwm4nkexdvhwedt475qzd0"}
+{"review_id": "00c479414ac4", "attempt": 1, "utc": "2026-12-09T07:52:43.905013+00:00", "event": "request_started"}
+{"review_id": "00c479414ac4", "attempt": 1, "utc": "2026-12-09T07:52:43.905013+00:00", "event": "request_finished", "outcome": "scored", "seconds": 2.078, "request_id": "req_01m9cwmrkmerd9qyd617ahr862"}
+{"review_id": "d3ba6a026d97", "attempt": 1, "utc": "2026-12-09T07:53:04.312958+00:00", "event": "request_started"}
+{"review_id": "d3ba6a026d97", "attempt": 1, "utc": "2026-12-09T07:53:04.312958+00:00", "event": "request_finished", "outcome": "scored", "seconds": 1.422, "request_id": "req_01m9cwnch4ev68fhwcg49k7z49"}
+{"review_id": "d15368371401", "attempt": 1, "utc": "2026-12-09T07:53:24.705001+00:00", "event": "request_started"}
+{"review_id": "d15368371401", "attempt": 1, "utc": "2026-12-09T07:53:24.705001+00:00", "event": "request_finished", "outcome": "invalid_response", "seconds": 1.688, "request_id": "req_01m9cwp0ezerev6zxyg5bhkvjt"}
+{"review_id": "3f5b50187e64", "attempt": 1, "utc": "2026-12-09T07:53:45.089541+00:00", "event": "request_started"}
+{"review_id": "3f5b50187e64", "attempt": 1, "utc": "2026-12-09T07:53:45.089541+00:00", "event": "request_finished", "outcome": "scored", "seconds": 1.594, "request_id": "req_01m9cwpmcgec0vh4v5w4qk4xbf"}
+{"review_id": "1b4b0ee316a1", "attempt": 1, "utc": "2026-12-09T07:54:05.489791+00:00", "event": "request_started"}
+{"review_id": "1b4b0ee316a1", "attempt": 1, "utc": "2026-12-09T07:54:05.489791+00:00", "event": "request_finished", "outcome": "invalid_response", "seconds": 1.797, "request_id": "req_01m9cwq88ce4p9q6jzxkarf8ff"}
+{"review_id": "458a56540016", "attempt": 1, "utc": "2026-12-09T07:54:25.872765+00:00", "event": "request_started"}
+{"review_id": "458a56540016", "attempt": 1, "utc": "2026-12-09T07:54:25.872765+00:00", "event": "request_finished", "outcome": "scored", "seconds": 2.719, "request_id": "req_01m9cwqw6heydrhct8kr9hyy2f"}
+{"review_id": "0bee3ef75cee", "attempt": 1, "utc": "2026-12-09T07:54:46.273682+00:00", "event": "request_started"}
+{"review_id": "0bee3ef75cee", "attempt": 1, "utc": "2026-12-09T07:54:46.273682+00:00", "event": "request_finished", "outcome": "invalid_response", "seconds": 1.421, "request_id": "req_01m9cwrg49e0wtxc2qk6cfg49j"}
+{"review_id": "92edc0912485", "attempt": 1, "utc": "2026-12-09T07:55:06.681032+00:00", "event": "request_started"}
+{"review_id": "92edc0912485", "attempt": 1, "utc": "2026-12-09T07:55:06.681032+00:00", "event": "request_finished", "outcome": "invalid_response", "seconds": 1.937, "request_id": "req_01m9cws4c9ejfsrhbw9m55nxbr"}
+{"review_id": "192dc360e1d8", "attempt": 1, "utc": "2026-12-09T07:55:27.082513+00:00", "event": "request_started"}
+{"review_id": "192dc360e1d8", "attempt": 1, "utc": "2026-12-09T07:55:27.082513+00:00", "event": "request_finished", "outcome": "scored", "seconds": 1.438, "request_id": "req_01m9cwsqxxe839gyqq6c83t5d1"}
+{"review_id": "4aabc7fdbc02", "attempt": 1, "utc": "2026-12-09T07:55:47.472134+00:00", "event": "request_started"}
+{"review_id": "4aabc7fdbc02", "attempt": 1, "utc": "2026-12-09T07:55:47.472134+00:00", "event": "request_finished", "outcome": "scored", "seconds": 1.531, "request_id": "req_01m9cwtbxge59vgqy2an2e6jvh"}
+{"review_id": "aed8a928a07e", "attempt": 1, "utc": "2026-12-09T07:56:07.862139+00:00", "event": "request_started"}
+{"review_id": "aed8a928a07e", "attempt": 1, "utc": "2026-12-09T07:56:07.862139+00:00", "event": "request_finished", "outcome": "invalid_response", "seconds": 1.968, "request_id": "req_01m9cwtzrxe26v9bwgycfpkw8t"}
+{"review_id": "2316d0e63a64", "attempt": 1, "utc": "2026-12-09T07:56:28.259087+00:00", "event": "request_started"}
+{"review_id": "2316d0e63a64", "attempt": 1, "utc": "2026-12-09T07:56:28.259087+00:00", "event": "request_finished", "outcome": "scored", "seconds": 1.484, "request_id": "req_01m9cwvkp1eh3t5b7ds3575760"}
+{"review_id": "6b09f30304f6", "attempt": 1, "utc": "2026-12-09T07:56:48.659550+00:00", "event": "request_started"}
+{"review_id": "6b09f30304f6", "attempt": 1, "utc": "2026-12-09T07:56:48.659550+00:00", "event": "request_finished", "outcome": "scored", "seconds": 1.671, "request_id": "req_01m9cww7m3ehes0kwmr7af99c1"}
+{"review_id": "aca9dddc3d5d", "attempt": 1, "utc": "2026-12-09T07:57:09.047899+00:00", "event": "request_started"}
+{"review_id": "aca9dddc3d5d", "attempt": 1, "utc": "2026-12-09T07:57:09.047899+00:00", "event": "request_finished", "outcome": "scored", "seconds": 1.547, "request_id": "req_01m9cwwvh6e9kv1kta3zwcaa4z"}
+{"review_id": "9566c4abee53", "attempt": 1, "utc": "2026-12-09T07:57:29.438313+00:00", "event": "request_started"}
+{"review_id": "9566c4abee53", "attempt": 1, "utc": "2026-12-09T07:57:29.438313+00:00", "event": "request_finished", "outcome": "scored", "seconds": 2.187, "request_id": "req_01m9cwxfg7e4js4v75q3fvj3vk"}
+{"review_id": "f765f6ff241b", "attempt": 1, "utc": "2026-12-09T07:57:49.830193+00:00", "event": "request_started"}
+{"review_id": "f765f6ff241b", "attempt": 1, "utc": "2026-12-09T07:57:49.830193+00:00", "event": "request_finished", "outcome": "scored", "seconds": 1.75, "request_id": "req_01m9cwy3avej9agkhbffbe2nrr"}
+{"review_id": "5f9a3245142e", "attempt": 1, "utc": "2026-12-09T07:58:10.227224+00:00", "event": "request_started"}
+{"review_id": "5f9a3245142e", "attempt": 1, "utc": "2026-12-09T07:58:10.227224+00:00", "event": "request_finished", "outcome": "scored", "seconds": 1.531, "request_id": "req_01m9cwyq7ye9dbs32nfxct1xxk"}
+{"review_id": "1ec66fe46991", "attempt": 1, "utc": "2026-12-09T07:58:30.623137+00:00", "event": "request_started"}
+{"review_id": "1ec66fe46991", "attempt": 1, "utc": "2026-12-09T07:58:30.623137+00:00", "event": "request_finished", "outcome": "scored", "seconds": 1.844, "request_id": "req_01m9cwzb5aecz8v2kvct5qb6q7"}
+{"review_id": "56522e072d06", "attempt": 1, "utc": "2026-12-09T07:58:51.010039+00:00", "event": "request_started"}
+{"review_id": "56522e072d06", "attempt": 1, "utc": "2026-12-09T07:58:51.010039+00:00", "event": "request_finished", "outcome": "invalid_response", "seconds": 1.516, "request_id": "req_01m9cwzz2ne0xrn9fvp9mk0gk3"}
+{"review_id": "97a3a7e69a01", "attempt": 1, "utc": "2026-12-09T07:59:11.413081+00:00", "event": "request_started"}
+{"review_id": "97a3a7e69a01", "attempt": 1, "utc": "2026-12-09T07:59:11.413081+00:00", "event": "request_finished", "outcome": "invalid_response", "seconds": 1.922, "request_id": "req_01m9cx0k08eg3rztgqhvxxk6qe"}
+{"review_id": "9ae55d6a82f7", "attempt": 1, "utc": "2026-12-09T07:59:31.808203+00:00", "event": "request_started"}
+{"review_id": "9ae55d6a82f7", "attempt": 1, "utc": "2026-12-09T07:59:31.808203+00:00", "event": "request_finished", "outcome": "invalid_response", "seconds": 1.594, "request_id": "req_01m9cx16xkenear6hsnhtbgwhm"}
+{"review_id": "4e15245191d8", "attempt": 1, "utc": "2026-12-09T07:59:52.208185+00:00", "event": "request_started"}
+{"review_id": "4e15245191d8", "attempt": 1, "utc": "2026-12-09T07:59:52.208185+00:00", "event": "request_finished", "outcome": "scored", "seconds": 2.579, "request_id": "req_01m9cx1tv3eh7trebbzqsvy7vv"}
+{"review_id": "0080c7759a75", "attempt": 1, "utc": "2026-12-09T08:00:12.591822+00:00", "event": "request_started"}
+{"review_id": "0080c7759a75", "attempt": 1, "utc": "2026-12-09T08:00:12.591822+00:00", "event": "request_finished", "outcome": "scored", "seconds": 1.953, "request_id": "req_01m9cx2etyevqa509yktxtzyez"}
+{"review_id": "86dc6eca053f", "attempt": 1, "utc": "2026-12-09T08:00:32.977989+00:00", "event": "request_started"}
+{"review_id": "86dc6eca053f", "attempt": 1, "utc": "2026-12-09T08:00:32.977989+00:00", "event": "request_finished", "outcome": "400", "seconds": 1.547, "request_id": "req_01m9cx32n3e4crnqeaqkxdapzs"}
+{"review_id": "be98d01af829", "attempt": 2, "utc": "2026-12-09T08:03:02.164080+00:00", "event": "request_started"}
+{"review_id": "be98d01af829", "attempt": 2, "utc": "2026-12-09T08:03:02.164080+00:00", "event": "request_finished", "outcome": "invalid_response", "seconds": 1.625, "diagnostic": [{"path": ["explanations", "career_alignment"], "type": "string_type"}, {"path": ["explanations", "curriculum_alignment"], "type": "string_type"}, {"path": ["explanations", "personalization"], "type": "string_type"}], "request_id": "req_01m9cx7mcfe23trg178847vt5v"}
+{"review_id": "992ed2efbc09", "attempt": 2, "utc": "2026-12-09T08:03:22.648036+00:00", "event": "request_started"}
+{"review_id": "992ed2efbc09", "attempt": 2, "utc": "2026-12-09T08:03:22.648036+00:00", "event": "request_finished", "outcome": "scored", "seconds": 1.875, "diagnostic": null, "request_id": "req_01m9cx88cve43rzzymh1tbn6dp"}
+{"review_id": "9b5c356dda48", "attempt": 2, "utc": "2026-12-09T08:03:43.140300+00:00", "event": "request_started"}
+{"review_id": "9b5c356dda48", "attempt": 2, "utc": "2026-12-09T08:03:43.140300+00:00", "event": "request_finished", "outcome": "scored", "seconds": 2.907, "diagnostic": null, "request_id": "req_01m9cx8wcvet4sq6syef619gkf"}
+{"review_id": "b33f1d7d8f6a", "attempt": 2, "utc": "2026-12-09T08:04:03.645417+00:00", "event": "request_started"}
+{"review_id": "b33f1d7d8f6a", "attempt": 2, "utc": "2026-12-09T08:04:03.645417+00:00", "event": "request_finished", "outcome": "scored", "seconds": 1.766, "diagnostic": null, "request_id": "req_01m9cx9gd5efdt3dzj71w4fwn3"}
+{"review_id": "e8ecc2ecfa01", "attempt": 2, "utc": "2026-12-09T08:04:24.147022+00:00", "event": "request_started"}
+{"review_id": "e8ecc2ecfa01", "attempt": 2, "utc": "2026-12-09T08:04:24.147022+00:00", "event": "request_finished", "outcome": "scored", "seconds": 1.703, "diagnostic": null, "request_id": "req_01m9cxa4e6ey0bv6f5e6thw2y6"}
+{"review_id": "c889851bceea", "attempt": 2, "utc": "2026-12-09T08:04:44.647237+00:00", "event": "request_started"}
+{"review_id": "c889851bceea", "attempt": 2, "utc": "2026-12-09T08:04:44.647237+00:00", "event": "request_finished", "outcome": "scored", "seconds": 1.516, "diagnostic": null, "request_id": "req_01m9cxarf4e7h925jmtyt7pv0v"}
+{"review_id": "79901ae37ac3", "attempt": 2, "utc": "2026-12-09T08:05:05.139777+00:00", "event": "request_started"}
+{"review_id": "79901ae37ac3", "attempt": 2, "utc": "2026-12-09T08:05:05.139777+00:00", "event": "request_finished", "outcome": "scored", "seconds": 2.063, "diagnostic": null, "request_id": "req_01m9cxbcr2emstz49p7hgv2x8a"}
+{"review_id": "f22b8451a542", "attempt": 2, "utc": "2026-12-09T08:05:25.640719+00:00", "event": "request_started"}
+{"review_id": "f22b8451a542", "attempt": 2, "utc": "2026-12-09T08:05:25.640719+00:00", "event": "request_finished", "outcome": "invalid_response", "seconds": 2.203, "diagnostic": "source-specific dimensions are NA without evidence or attribution", "request_id": "req_01m9cxc0ktejra21erss3bvv9e"}
+{"review_id": "8a3d0c66d127", "attempt": 2, "utc": "2026-12-09T08:05:46.149037+00:00", "event": "request_started"}
+{"review_id": "8a3d0c66d127", "attempt": 2, "utc": "2026-12-09T08:05:46.149037+00:00", "event": "request_finished", "outcome": "scored", "seconds": 1.922, "diagnostic": null, "request_id": "req_01m9cxcmhfegrtjq7cdb8fhpdn"}
+{"review_id": "f02925a3d4d1", "attempt": 2, "utc": "2026-12-09T08:06:06.639253+00:00", "event": "request_started"}
+{"review_id": "f02925a3d4d1", "attempt": 2, "utc": "2026-12-09T08:06:06.639253+00:00", "event": "request_finished", "outcome": "400_provider_json_validation", "seconds": 1.406, "diagnostic": null, "request_id": "req_01m9cxd8gxeav806xp9tyvdp1j"}
+{"review_id": "11c1c3c10178", "attempt": 2, "utc": "2026-12-09T08:06:27.147583+00:00", "event": "request_started"}
+{"review_id": "11c1c3c10178", "attempt": 2, "utc": "2026-12-09T08:06:27.147583+00:00", "event": "request_finished", "outcome": "scored", "seconds": 1.813, "diagnostic": null, "request_id": "req_01m9cxdwjjebfsk7mgkcrw88dm"}
+{"review_id": "d15368371401", "attempt": 2, "utc": "2026-12-09T08:06:47.641011+00:00", "event": "request_started"}
+{"review_id": "d15368371401", "attempt": 2, "utc": "2026-12-09T08:06:47.641011+00:00", "event": "request_finished", "outcome": "invalid_response", "seconds": 1.578, "diagnostic": "source-specific dimensions are NA without evidence or attribution", "request_id": "req_01m9cxegj7ef1va3cne4m2mf5p"}
+{"review_id": "1b4b0ee316a1", "attempt": 2, "utc": "2026-12-09T08:07:08.134733+00:00", "event": "request_started"}
+{"review_id": "1b4b0ee316a1", "attempt": 2, "utc": "2026-12-09T08:07:08.134733+00:00", "event": "request_finished", "outcome": "scored", "seconds": 2.688, "diagnostic": null, "request_id": "req_01m9cxf4r4e5e96039rb345tr1"}
+{"review_id": "0bee3ef75cee", "attempt": 2, "utc": "2026-12-09T08:07:28.633588+00:00", "event": "request_started"}
+{"review_id": "0bee3ef75cee", "attempt": 2, "utc": "2026-12-09T08:07:28.633588+00:00", "event": "request_finished", "outcome": "scored", "seconds": 2.219, "diagnostic": null, "request_id": "req_01m9cxfrk5e1pb8f3s2mvtnjz5"}
+{"review_id": "92edc0912485", "attempt": 2, "utc": "2026-12-09T08:07:49.150704+00:00", "event": "request_started"}
+{"review_id": "92edc0912485", "attempt": 2, "utc": "2026-12-09T08:07:49.150704+00:00", "event": "request_finished", "outcome": "invalid_response", "seconds": 1.75, "diagnostic": [{"path": ["factual_claims_assessed"], "type": "int_type"}], "request_id": "req_01m9cxgcmmerevg1nx3g57zaja"}
+{"review_id": "aed8a928a07e", "attempt": 2, "utc": "2026-12-09T08:08:09.654706+00:00", "event": "request_started"}
+{"review_id": "aed8a928a07e", "attempt": 2, "utc": "2026-12-09T08:08:09.654706+00:00", "event": "request_finished", "outcome": "invalid_response", "seconds": 2.437, "diagnostic": [{"path": ["factual_claims_assessed"], "type": "int_type"}], "request_id": "req_01m9cxh0mxeb9ab1yntvwdz75x"}
+{"review_id": "56522e072d06", "attempt": 2, "utc": "2026-12-09T08:08:30.149374+00:00", "event": "request_started"}
+{"review_id": "56522e072d06", "attempt": 2, "utc": "2026-12-09T08:08:30.149374+00:00", "event": "request_finished", "outcome": "scored", "seconds": 1.468, "diagnostic": null, "request_id": "req_01m9cxhmnveg6tbs3h9xnjsbtp"}
+{"review_id": "97a3a7e69a01", "attempt": 2, "utc": "2026-12-09T08:08:50.651810+00:00", "event": "request_started"}
+{"review_id": "97a3a7e69a01", "attempt": 2, "utc": "2026-12-09T08:08:50.651810+00:00", "event": "request_finished", "outcome": "scored", "seconds": 1.859, "diagnostic": null, "request_id": "req_01m9cxj8sze2kbms4d7cprar0n"}
+{"review_id": "9ae55d6a82f7", "attempt": 2, "utc": "2026-12-09T08:09:11.161260+00:00", "event": "request_started"}
+{"review_id": "9ae55d6a82f7", "attempt": 2, "utc": "2026-12-09T08:09:11.161260+00:00", "event": "request_finished", "outcome": "invalid_response", "seconds": 1.578, "diagnostic": "an issue excerpt does not occur in the answer", "request_id": "req_01m9cxjwq2emabmgtsydpd6tqm"}
+{"review_id": "86dc6eca053f", "attempt": 2, "utc": "2026-12-09T08:09:31.667778+00:00", "event": "request_started"}
+{"review_id": "86dc6eca053f", "attempt": 2, "utc": "2026-12-09T08:09:31.667778+00:00", "event": "request_finished", "outcome": "scored", "seconds": 1.657, "diagnostic": null, "request_id": "req_01m9cxkgqkes7vwz3wjahg9fwx"}
+{"review_id": "5c821d0ad480", "attempt": 1, "utc": "2026-12-09T08:09:52.172796+00:00", "event": "request_started"}
+{"review_id": "5c821d0ad480", "attempt": 1, "utc": "2026-12-09T08:09:52.172796+00:00", "event": "request_finished", "outcome": "400_provider_json_validation", "seconds": 1.703, "diagnostic": null, "request_id": "req_01m9cxm4rgeh1rzxqn4wbpkkvg"}
+{"review_id": "bfa6a1588470", "attempt": 1, "utc": "2026-12-09T08:10:12.668280+00:00", "event": "request_started"}
+{"review_id": "bfa6a1588470", "attempt": 1, "utc": "2026-12-09T08:10:12.668280+00:00", "event": "request_finished", "outcome": "scored", "seconds": 2.157, "diagnostic": null, "request_id": "req_01m9cxmrrtepm90gsrxy13yt38"}
+{"review_id": "3889caccb4fd", "attempt": 1, "utc": "2026-12-09T08:10:33.179902+00:00", "event": "request_started"}
+{"review_id": "3889caccb4fd", "attempt": 1, "utc": "2026-12-09T08:10:33.179902+00:00", "event": "request_finished", "outcome": "scored", "seconds": 3.781, "diagnostic": null, "request_id": "req_01m9cxnct4e8jv8f3avm662qzr"}
+{"review_id": "281f4d0b2eb6", "attempt": 1, "utc": "2026-12-09T08:10:53.683130+00:00", "event": "request_started"}
+{"review_id": "281f4d0b2eb6", "attempt": 1, "utc": "2026-12-09T08:10:53.683130+00:00", "event": "request_finished", "outcome": "scored", "seconds": 1.812, "diagnostic": null, "request_id": "req_01m9cxp0thesxr610907njg0xr"}
+{"review_id": "a48871c11182", "attempt": 1, "utc": "2026-12-09T08:11:14.183714+00:00", "event": "request_started"}
+{"review_id": "a48871c11182", "attempt": 1, "utc": "2026-12-09T08:11:14.183714+00:00", "event": "request_finished", "outcome": "invalid_response", "seconds": 2.031, "diagnostic": "source-specific dimensions are NA without evidence or attribution", "request_id": "req_01m9cxpmv0eqqv5x4g4e1d6tf5"}
+{"review_id": "4fc33a4d7da0", "attempt": 1, "utc": "2026-12-09T08:11:34.690334+00:00", "event": "request_started"}
+{"review_id": "4fc33a4d7da0", "attempt": 1, "utc": "2026-12-09T08:11:34.690334+00:00", "event": "request_finished", "outcome": "scored", "seconds": 1.969, "diagnostic": null, "request_id": "req_01m9cxq8vwe1fr51ygb3d3bhxp"}
+{"review_id": "139e0c88ac51", "attempt": 1, "utc": "2026-12-09T08:11:55.201489+00:00", "event": "request_started"}
+{"review_id": "139e0c88ac51", "attempt": 1, "utc": "2026-12-09T08:11:55.201489+00:00", "event": "request_finished", "outcome": "scored", "seconds": 2.89, "diagnostic": null, "request_id": "req_01m9cxqwwqeanv6ev5hre2yjyk"}
+{"review_id": "0f3ea04a22b2", "attempt": 1, "utc": "2026-12-09T08:12:15.706440+00:00", "event": "request_started"}
+{"review_id": "0f3ea04a22b2", "attempt": 1, "utc": "2026-12-09T08:12:15.706440+00:00", "event": "request_finished", "outcome": "400_provider_json_validation", "seconds": 1.406, "diagnostic": null, "request_id": "req_01m9cxrgyke2c80jash93vbxrb"}
+{"review_id": "7f1ecf1b1459", "attempt": 1, "utc": "2026-12-09T08:12:36.199311+00:00", "event": "request_started"}
+{"review_id": "7f1ecf1b1459", "attempt": 1, "utc": "2026-12-09T08:12:36.199311+00:00", "event": "request_finished", "outcome": "invalid_response", "seconds": 1.656, "diagnostic": [{"path": ["explanations", "career_alignment"], "type": "string_type"}, {"path": ["explanations", "curriculum_alignment"], "type": "string_type"}, {"path": ["explanations", "personalization"], "type": "string_type"}, {"path": ["factual_claims_assessed"], "type": "int_type"}], "request_id": "req_01m9cxs4y1enar0t4rq4c310f3"}
+{"review_id": "5c11d532cbd3", "attempt": 1, "utc": "2026-12-09T08:12:56.708428+00:00", "event": "request_started"}
+{"review_id": "5c11d532cbd3", "attempt": 1, "utc": "2026-12-09T08:12:56.708428+00:00", "event": "request_finished", "outcome": "scored", "seconds": 1.593, "diagnostic": null, "request_id": "req_01m9cxsrz3evmb1strctqzcf3r"}
+{"review_id": "8ed6c6cd9f12", "attempt": 1, "utc": "2026-12-09T08:13:17.195657+00:00", "event": "request_started"}
+{"review_id": "8ed6c6cd9f12", "attempt": 1, "utc": "2026-12-09T08:13:17.195657+00:00", "event": "request_finished", "outcome": "scored", "seconds": 1.64, "diagnostic": null, "request_id": "req_01m9cxtcz2em5tea5q1k2c5hfr"}
+{"review_id": "fa568697d820", "attempt": 1, "utc": "2026-12-09T08:13:37.697707+00:00", "event": "request_started"}
+{"review_id": "fa568697d820", "attempt": 1, "utc": "2026-12-09T08:13:37.697707+00:00", "event": "request_finished", "outcome": "scored", "seconds": 1.265, "diagnostic": null, "request_id": "req_01m9cxv0zhendrk7efanprpnbb"}
+{"review_id": "9d281265d20b", "attempt": 1, "utc": "2026-12-09T08:13:58.206479+00:00", "event": "request_started"}
+{"review_id": "9d281265d20b", "attempt": 1, "utc": "2026-12-09T08:13:58.206479+00:00", "event": "request_finished", "outcome": "scored", "seconds": 1.875, "diagnostic": null, "request_id": "req_01m9cxvn0zexqts45jvjj4bjwk"}
+{"review_id": "95be56b97bcd", "attempt": 1, "utc": "2026-12-09T08:14:18.706262+00:00", "event": "request_started"}
+{"review_id": "95be56b97bcd", "attempt": 1, "utc": "2026-12-09T08:14:18.706262+00:00", "event": "request_finished", "outcome": "invalid_response", "seconds": 1.796, "diagnostic": "source-specific dimensions are NA without evidence or attribution", "request_id": "req_01m9cxw90ze4g9az2dsjrv6g95"}
+{"review_id": "c29003db5a37", "attempt": 1, "utc": "2026-12-09T08:14:39.209323+00:00", "event": "request_started"}
+{"review_id": "c29003db5a37", "attempt": 1, "utc": "2026-12-09T08:14:39.209323+00:00", "event": "request_finished", "outcome": "scored", "seconds": 1.781, "diagnostic": null, "request_id": "req_01m9cxwx1geh3snkmykz9w551p"}
+{"review_id": "6ce41cabfa75", "attempt": 1, "utc": "2026-12-09T08:14:59.700473+00:00", "event": "request_started"}
+{"review_id": "6ce41cabfa75", "attempt": 1, "utc": "2026-12-09T08:14:59.700473+00:00", "event": "request_finished", "outcome": "scored", "seconds": 1.734, "diagnostic": null, "request_id": "req_01m9cxxh2fev49m6h0mda2dkdf"}
+{"review_id": "620278ab30df", "attempt": 1, "utc": "2026-12-09T08:15:20.196527+00:00", "event": "request_started"}
+{"review_id": "620278ab30df", "attempt": 1, "utc": "2026-12-09T08:15:20.196527+00:00", "event": "request_finished", "outcome": "scored", "seconds": 1.734, "diagnostic": null, "request_id": "req_01m9cxy52hetaacywtandfq6h7"}
+{"review_id": "0731fa196ea0", "attempt": 1, "utc": "2026-12-09T08:15:40.704647+00:00", "event": "request_started"}
+{"review_id": "0731fa196ea0", "attempt": 1, "utc": "2026-12-09T08:15:40.704647+00:00", "event": "request_finished", "outcome": "invalid_response", "seconds": 1.531, "diagnostic": "source-specific dimensions are NA without evidence or attribution", "request_id": "req_01m9cxys3qe1z850bz38pbnds6"}
+{"review_id": "a02f5d9058f0", "attempt": 1, "utc": "2026-12-09T08:16:01.200355+00:00", "event": "request_started"}
+{"review_id": "a02f5d9058f0", "attempt": 1, "utc": "2026-12-09T08:16:01.200355+00:00", "event": "request_finished", "outcome": "scored", "seconds": 1.781, "diagnostic": null, "request_id": "req_01m9cxzd4se4cav9atv5f5v54b"}
+{"review_id": "9bebbc29b500", "attempt": 1, "utc": "2026-12-09T08:16:21.700225+00:00", "event": "request_started"}
+{"review_id": "9bebbc29b500", "attempt": 1, "utc": "2026-12-09T08:16:21.700225+00:00", "event": "request_finished", "outcome": "scored", "seconds": 1.921, "diagnostic": null, "request_id": "req_01m9cy014wexa9hsaj80zyw8ew"}
+{"review_id": "7974ddb1fb18", "attempt": 1, "utc": "2026-12-09T08:16:42.209545+00:00", "event": "request_started"}
+{"review_id": "7974ddb1fb18", "attempt": 1, "utc": "2026-12-09T08:16:42.209545+00:00", "event": "request_finished", "outcome": "scored", "seconds": 1.828, "diagnostic": null, "request_id": "req_01m9cy0n53ebcac8f2pwaf17px"}
+{"review_id": "62f2cf99c2e2", "attempt": 1, "utc": "2026-12-09T08:17:02.709931+00:00", "event": "request_started"}
+{"review_id": "62f2cf99c2e2", "attempt": 1, "utc": "2026-12-09T08:17:02.709931+00:00", "event": "request_finished", "outcome": "invalid_response", "seconds": 2.656, "diagnostic": [{"path": ["factual_claims_assessed"], "type": "int_type"}, {"path": ["unsupported_claims"], "type": "int_type"}], "request_id": "req_01m9cy195se2b9ff38dw32vs40"}
+{"review_id": "58d448203a23", "attempt": 1, "utc": "2026-12-09T08:17:23.212839+00:00", "event": "request_started"}
+{"review_id": "58d448203a23", "attempt": 1, "utc": "2026-12-09T08:17:23.212839+00:00", "event": "request_finished", "outcome": "scored", "seconds": 1.438, "diagnostic": null, "request_id": "req_01m9cy1x6pekc9qp8vvg54bh8h"}
+{"review_id": "697fe41529ca", "attempt": 1, "utc": "2026-12-09T08:17:43.703613+00:00", "event": "request_started"}
+{"review_id": "697fe41529ca", "attempt": 1, "utc": "2026-12-09T08:17:43.703613+00:00", "event": "request_finished", "outcome": "scored", "seconds": 2.328, "diagnostic": null, "request_id": "req_01m9cy2h6se819njdd497exs0m"}
+{"review_id": "4be937503b2d", "attempt": 1, "utc": "2026-12-09T08:18:04.226179+00:00", "event": "request_started"}
+{"review_id": "4be937503b2d", "attempt": 1, "utc": "2026-12-09T08:18:04.226179+00:00", "event": "request_finished", "outcome": "scored", "seconds": 1.594, "diagnostic": null, "request_id": "req_01m9cy358qepnsqp34n1sjvcbd"}
+{"review_id": "79fec191ec57", "attempt": 1, "utc": "2026-12-09T08:18:24.717005+00:00", "event": "request_started"}
+{"review_id": "79fec191ec57", "attempt": 1, "utc": "2026-12-09T08:18:24.717005+00:00", "event": "request_finished", "outcome": "scored", "seconds": 2.203, "diagnostic": null, "request_id": "req_01m9cy3sahe958qez4z9rf6bs2"}
+{"review_id": "8530d15213e7", "attempt": 1, "utc": "2026-12-09T08:18:45.220983+00:00", "event": "request_started"}
+{"review_id": "8530d15213e7", "attempt": 1, "utc": "2026-12-09T08:18:45.220983+00:00", "event": "request_finished", "outcome": "scored", "seconds": 1.969, "diagnostic": null, "request_id": "req_01m9cy4d9eey393rrefjp4q4th"}
+{"review_id": "b079925c1a2f", "attempt": 1, "utc": "2026-12-09T08:19:05.711475+00:00", "event": "request_started"}
+{"review_id": "b079925c1a2f", "attempt": 1, "utc": "2026-12-09T08:19:05.711475+00:00", "event": "request_finished", "outcome": "scored", "seconds": 2.64, "diagnostic": null, "request_id": "req_01m9cy51a1eajt1gevbbwgz5cp"}
+{"review_id": "42b968e599c3", "attempt": 1, "utc": "2026-12-09T08:19:26.211346+00:00", "event": "request_started"}
+{"review_id": "42b968e599c3", "attempt": 1, "utc": "2026-12-09T08:19:26.211346+00:00", "event": "request_finished", "outcome": "scored", "seconds": 1.844, "diagnostic": null, "request_id": "req_01m9cy5nb4empagy1wtw79dncd"}
+{"review_id": "5cc31ca184d3", "attempt": 1, "utc": "2026-12-09T08:19:46.705469+00:00", "event": "request_started"}
+{"review_id": "5cc31ca184d3", "attempt": 1, "utc": "2026-12-09T08:19:46.705469+00:00", "event": "request_finished", "outcome": "scored", "seconds": 1.469, "diagnostic": null, "request_id": "req_01m9cy69axe2y9j265a3f46y83"}
+{"review_id": "ef031c3ad100", "attempt": 1, "utc": "2026-12-09T08:20:07.210864+00:00", "event": "request_started"}
+{"review_id": "ef031c3ad100", "attempt": 1, "utc": "2026-12-09T08:20:07.210864+00:00", "event": "request_finished", "outcome": "invalid_response", "seconds": 2.375, "diagnostic": "source-specific dimensions are NA without evidence or attribution", "request_id": "req_01m9cy6xexeje8tr5x1d6zvy67"}
+{"review_id": "832ac4d329ae", "attempt": 1, "utc": "2026-12-09T08:20:27.710250+00:00", "event": "request_started"}
+{"review_id": "832ac4d329ae", "attempt": 1, "utc": "2026-12-09T08:20:27.710250+00:00", "event": "request_finished", "outcome": "scored", "seconds": 1.875, "diagnostic": null, "request_id": "req_01m9cy7hdsedq9m9t6ehj2zg3y"}
+{"review_id": "bfdbe79f94dd", "attempt": 1, "utc": "2026-12-09T08:20:48.214925+00:00", "event": "request_started"}
+{"review_id": "bfdbe79f94dd", "attempt": 1, "utc": "2026-12-09T08:20:48.214925+00:00", "event": "request_finished", "outcome": "scored", "seconds": 2.297, "diagnostic": null, "request_id": "req_01m9cy85djexqadpyr6pkkbvp9"}
+{"review_id": "8e632379539d", "attempt": 1, "utc": "2026-12-09T08:21:08.714950+00:00", "event": "request_started"}
+{"review_id": "8e632379539d", "attempt": 1, "utc": "2026-12-09T08:21:08.714950+00:00", "event": "request_finished", "outcome": "scored", "seconds": 1.422, "diagnostic": null, "request_id": "req_01m9cy8seje7qb9k2hn04y69tp"}
+{"review_id": "50f0cf409e97", "attempt": 1, "utc": "2026-12-09T08:21:29.203599+00:00", "event": "request_started"}
+{"review_id": "50f0cf409e97", "attempt": 1, "utc": "2026-12-09T08:21:29.203599+00:00", "event": "request_finished", "outcome": "scored", "seconds": 1.766, "diagnostic": null, "request_id": "req_01m9cy9dete6t9gdqfyt2b510c"}
+{"review_id": "c550b9a61b70", "attempt": 1, "utc": "2026-12-09T08:21:49.715100+00:00", "event": "request_started"}
+{"review_id": "c550b9a61b70", "attempt": 1, "utc": "2026-12-09T08:21:49.715100+00:00", "event": "request_finished", "outcome": "invalid_response", "seconds": 1.328, "diagnostic": [{"path": ["factual_claims_assessed"], "type": "int_type"}], "request_id": "req_01m9cya1fhep8b1fjkw7pqtnp0"}
+{"review_id": "40be7a9006f7", "attempt": 1, "utc": "2026-12-09T08:22:10.233905+00:00", "event": "request_started"}
+{"review_id": "40be7a9006f7", "attempt": 1, "utc": "2026-12-09T08:22:10.233905+00:00", "event": "request_finished", "outcome": "scored", "seconds": 1.703, "diagnostic": null, "request_id": "req_01m9cyanj0ep998knv283c90e5"}
+{"review_id": "d02ab0849024", "attempt": 1, "utc": "2026-12-09T08:22:30.741079+00:00", "event": "request_started"}
+{"review_id": "d02ab0849024", "attempt": 1, "utc": "2026-12-09T08:22:30.741079+00:00", "event": "request_finished", "outcome": "scored", "seconds": 1.844, "diagnostic": null, "request_id": "req_01m9cyb9hdehr8gq2jq49yncg1"}
+{"review_id": "3a89c5b330f8", "attempt": 1, "utc": "2026-12-09T08:22:51.249908+00:00", "event": "request_started"}
+{"review_id": "3a89c5b330f8", "attempt": 1, "utc": "2026-12-09T08:22:51.249908+00:00", "event": "request_finished", "outcome": "invalid_response", "seconds": 1.735, "diagnostic": "source-specific dimensions are NA without evidence or attribution", "request_id": "req_01m9cybxjsen8bk7myevyqh29w"}
+{"review_id": "53a5f0cd546f", "attempt": 1, "utc": "2026-12-09T08:23:11.742940+00:00", "event": "request_started"}
+{"review_id": "53a5f0cd546f", "attempt": 1, "utc": "2026-12-09T08:23:11.742940+00:00", "event": "request_finished", "outcome": "scored", "seconds": 1.453, "diagnostic": null, "request_id": "req_01m9cychjxek5ac1338w4t8nz2"}
+{"review_id": "03845cdd30f0", "attempt": 1, "utc": "2026-12-09T08:23:32.246893+00:00", "event": "request_started"}
+{"review_id": "03845cdd30f0", "attempt": 1, "utc": "2026-12-09T08:23:32.246893+00:00", "event": "request_finished", "outcome": "invalid_response", "seconds": 1.703, "diagnostic": "source-specific dimensions are NA without evidence or attribution", "request_id": "req_01m9cyd5nde43sybamjendxbky"}
+{"review_id": "aa37caef1c76", "attempt": 1, "utc": "2026-12-09T08:23:52.746072+00:00", "event": "request_started"}
+{"review_id": "aa37caef1c76", "attempt": 1, "utc": "2026-12-09T08:23:52.746072+00:00", "event": "request_finished", "outcome": "scored", "seconds": 1.86, "diagnostic": null, "request_id": "req_01m9cydsm0eyn94xkzcxfrfvhc"}
+{"review_id": "c9bff96d2293", "attempt": 1, "utc": "2026-12-09T08:24:13.238616+00:00", "event": "request_started"}
+{"review_id": "c9bff96d2293", "attempt": 1, "utc": "2026-12-09T08:24:13.238616+00:00", "event": "request_finished", "outcome": "scored", "seconds": 2.625, "diagnostic": null, "request_id": "req_01m9cyedmredpbnxxh3nr6xqch"}
+{"review_id": "355f46dfae41", "attempt": 1, "utc": "2026-12-09T08:24:33.738597+00:00", "event": "request_started"}
+{"review_id": "355f46dfae41", "attempt": 1, "utc": "2026-12-09T08:24:33.738597+00:00", "event": "request_finished", "outcome": "invalid_response", "seconds": 1.563, "diagnostic": "source-specific dimensions are NA without evidence or attribution", "request_id": "req_01m9cyf1n3ee3v2vp5mpxrdsy6"}
+{"review_id": "f9481dbedd1c", "attempt": 1, "utc": "2026-12-09T08:24:54.233994+00:00", "event": "request_started"}
+{"review_id": "f9481dbedd1c", "attempt": 1, "utc": "2026-12-09T08:24:54.233994+00:00", "event": "request_finished", "outcome": "429_daily_quota", "seconds": 0.094, "diagnostic": null, "request_id": "req_01m9cyfnnjeyjvgsw32b666sbf"}
+{"review_id": "be98d01af829", "attempt": 3, "utc": "2026-12-09T08:36:37.503372+00:00", "event": "request_started"}
+{"review_id": "be98d01af829", "attempt": 3, "utc": "2026-12-09T08:36:37.503372+00:00", "event": "request_finished", "outcome": "scored", "seconds": 1.641, "diagnostic": null, "retry_after_seconds": null, "request_id": "req_01m9cz54pjew4v6h5v7v4f8a38"}
+{"review_id": "f22b8451a542", "attempt": 3, "utc": "2026-12-09T08:36:58.000697+00:00", "event": "request_started"}
+{"review_id": "f22b8451a542", "attempt": 3, "utc": "2026-12-09T08:36:58.000697+00:00", "event": "request_finished", "outcome": "invalid_response", "seconds": 1.578, "diagnostic": "source-specific dimensions are NA without evidence or attribution", "retry_after_seconds": null, "request_id": "req_01m9cz5rf2e6wa2wbt4pp14kqe"}
+{"review_id": "f02925a3d4d1", "attempt": 3, "utc": "2026-12-09T08:37:18.486294+00:00", "event": "request_started"}
+{"review_id": "f02925a3d4d1", "attempt": 3, "utc": "2026-12-09T08:37:18.486294+00:00", "event": "request_finished", "outcome": "429_daily_quota", "seconds": 0.094, "diagnostic": null, "retry_after_seconds": 495.0, "request_id": "req_01m9cz6cf6e0as84r49kbkn8ec"}

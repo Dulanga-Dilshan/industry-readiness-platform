@@ -1,0 +1,5 @@
+﻿phase,configuration,finished_attempts,scored_attempts,source_applicability,answer_excerpt_mismatch,schema_validation,local_rejection_without_detail,provider_json_rejection,rejected_attempts,judge_returns,rejection_rate,rate_limited,other_provider_or_transport
+phase2,C,42,27,0,0,4,1,3,8,35,0.22857142857142856,6,1
+phase3,A,31,11,10,1,1,7,0,19,30,0.6333333333333333,1,0
+phase3,B,21,20,0,0,0,1,0,1,21,0.047619047619047616,0,0
+phase3,C,23,17,0,0,1,2,0,3,20,0.15,3,0
