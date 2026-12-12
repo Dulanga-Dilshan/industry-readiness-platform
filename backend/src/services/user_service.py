@@ -1,10 +1,11 @@
 import logging
 
 from redis.asyncio import Redis
+from pydantic import ValidationError
 from sqlalchemy import delete, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from core.config import get_settings
+from core.exceptions import AppError
 from models.community import CommunityReply, CommunityTopic
 from models.user import User, UserProfile
 from schemas.user import ProfileIn
@@ -14,6 +15,21 @@ from services.grpc.advisor_client import AdvisorClient, AdvisorUnavailable
 log = logging.getLogger(__name__)
 SYNC_PREFIX = "advisor:synced:"
 SYNC_TTL = 3600  # re-push hourly: the advisor treats its copy as a cache and may have restarted
+VAVUNIYA_PROGRAM = "UOV-BICT-HONS"
+AFFILIATION_FIELDS = ("university", "university_name", "faculty")
+
+
+def advisor_profile(profile: UserProfile | None) -> dict:
+    eligible = profile is not None and profile.university == "vavuniya" and profile.faculty == "technological_studies"
+    return {
+        "program_id": VAVUNIYA_PROGRAM if eligible else "",
+        "current_semester": (profile.current_semester or "") if eligible else "",
+        "target_cluster": (profile.target_cluster or "") if profile else "",
+        "self_assessed_skills": list(profile.self_assessed_skills) if profile else [],
+        "goals": list(profile.goals) if profile else [],
+        "constraints": list(profile.constraints) if profile else [],
+        "consent": {"store_memory": False},
+    }
 
 
 async def get_profile(session: AsyncSession, user_id: str) -> UserProfile | None:
@@ -25,6 +41,17 @@ async def save_profile(session: AsyncSession, user_id: str, data: ProfileIn) -> 
     if profile is None:
         profile = UserProfile(user_id=user_id)
         session.add(profile)
+    elif not set(AFFILIATION_FIELDS).intersection(data.model_fields_set):
+        preserved = {field: getattr(profile, field) for field in AFFILIATION_FIELDS}
+        if profile.university and "current_semester" not in data.model_fields_set:
+            preserved["current_semester"] = profile.current_semester
+        try:
+            data = ProfileIn.model_validate({**data.model_dump(), **preserved})
+        except ValidationError as exc:
+            raise AppError("Check your university, faculty and semester selection.",
+                           code="invalid_academic_profile", status_code=422) from exc
+    for field in AFFILIATION_FIELDS:
+        setattr(profile, field, getattr(data, field))
     profile.current_semester = data.current_semester
     profile.target_cluster = data.target_cluster
     profile.self_assessed_skills = data.self_assessed_skills
@@ -39,14 +66,12 @@ async def sync_profile(
 ) -> bool:
     """Push the profile to the advisor (its copy is a cache). Never raises: the advisor is optional."""
     try:
+        context = advisor_profile(profile)
         await advisor.upsert_profile(
             user_id=user_id,
-            program_id=get_settings().program_id,
-            current_semester=profile.current_semester if profile else None,
-            target_cluster=profile.target_cluster if profile else None,
-            skills=list(profile.self_assessed_skills) if profile else [],
-            goals=list(profile.goals) if profile else [],
-            constraints=list(profile.constraints) if profile else [],
+            program_id=context["program_id"], current_semester=context["current_semester"],
+            target_cluster=context["target_cluster"], skills=context["self_assessed_skills"],
+            goals=context["goals"], constraints=context["constraints"],
         )
         await redis.set(SYNC_PREFIX + user_id, "1", ex=SYNC_TTL)
         return True
@@ -59,14 +84,14 @@ async def sync_profile(
         return False
 
 
-async def ensure_synced(advisor: AdvisorClient, redis: Redis, session: AsyncSession, user_id: str) -> None:
+async def ensure_synced(advisor: AdvisorClient, redis: Redis, user_id: str, profile: UserProfile | None) -> None:
     """Lazy re-push before chatting when the flag is missing (first chat, TTL expiry, failed sync)."""
     try:
         if await redis.exists(SYNC_PREFIX + user_id):
             return
     except Exception:  # noqa: BLE001
         pass
-    await sync_profile(advisor, redis, user_id, await get_profile(session, user_id))
+    await sync_profile(advisor, redis, user_id, profile)
 
 
 async def delete_account(session: AsyncSession, redis: Redis, advisor: AdvisorClient, user: User) -> None:

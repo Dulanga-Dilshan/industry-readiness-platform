@@ -7,6 +7,10 @@ from advisor.tools.web_search import FakeWebProvider
 from advisor.memory.extract import merge_facts, validate_facts
 
 
+def programme_profile(app, **fields):
+    return {"program_id": app.curriculum_state.curriculum.program_id, **fields}
+
+
 async def test_easy_knowledge_question_one_llm_call_and_source():
     app, brain = await make_app()
     events = await ask(app, "What is Docker?")
@@ -34,7 +38,7 @@ async def test_research_curriculum_and_market_route_to_their_own_tools():
         ("In semester 3.1, is Software Engineering listed?", "curriculum", "get_curriculum_progress"),
         ("How has cybersecurity demand changed over six months?", "data", "get_demand_trend"),
     ]:
-        events = await ask(app, question)
+        events = await ask(app, question, profile=programme_profile(app))
         assert done(events)["intent"] == intent
         assert of_type(events, ev.TOOL)[0].data["name"] == tool
         assert ("search_knowledge" in done(events)["tools"]) == (intent == "knowledge")
@@ -47,7 +51,7 @@ async def test_platform_and_handbook_questions_use_knowledge_evidence():
         ("Which course teaches subnetting?", "curriculum"),
     ]:
         trace = []
-        events = await ask(app, question, evaluation_tools=trace)
+        events = await ask(app, question, evaluation_tools=trace, profile=programme_profile(app))
         assert done(events)["intent"] == "knowledge"
         assert trace[0]["name"] == "search_knowledge"
         assert trace[0]["args"].get("type") == expected_kind
@@ -128,14 +132,14 @@ async def test_invalid_citation_marker_removed():
 
 async def test_curriculum_without_semester_asks_without_llm():
     app, brain = await make_app()
-    events = await ask(app, "Which of my modules cover the market skills?")
+    events = await ask(app, "Which of my modules cover the market skills?", profile=programme_profile(app))
     assert "Which semester" in text_of(events) and done(events)["llm_calls"] == 0
 
 
 async def test_curriculum_with_profile():
     app, brain = await make_app()
-    await app.upsert_profile({"user_id": "u1", "current_semester": "3.1", "target_cluster": "Software Engineering",
-                              "consent": {"store_memory": True}})
+    await app.upsert_profile(programme_profile(app, user_id="u1", current_semester="3.1",
+                                             target_cluster="Software Engineering", consent={"store_memory": True}))
     brain.writer = "You have covered Python and SQL [S2]."
     events = await ask(app, "What are my skill gaps?", user_id="u1")
     d = done(events)
@@ -145,7 +149,8 @@ async def test_curriculum_with_profile():
 
 async def test_unknown_semester_in_profile_gives_error_note():
     app, brain = await make_app()
-    await app.upsert_profile({"user_id": "u1", "current_semester": "9.9", "consent": {"store_memory": True}})
+    await app.upsert_profile(programme_profile(app, user_id="u1", current_semester="9.9",
+                                             consent={"store_memory": True}))
     events = await ask(app, "Which of my modules am I missing?", user_id="u1")
     notes = " ".join(n.data["text"] for n in of_type(events, ev.NOTE))
     assert "curriculum" in notes.lower()
@@ -153,8 +158,9 @@ async def test_unknown_semester_in_profile_gives_error_note():
 
 async def test_advice_flow_uses_all_agents_in_order():
     app, brain = await make_app()
-    await app.upsert_profile({"user_id": "u1", "current_semester": "3.1", "target_cluster": "DevOps/Cloud",
-                              "goals": ["become a cloud engineer soon"], "consent": {"store_memory": True}})
+    await app.upsert_profile(programme_profile(app, user_id="u1", current_semester="3.1",
+                                             target_cluster="DevOps/Cloud", goals=["become a cloud engineer soon"],
+                                             consent={"store_memory": True}))
     events = await ask(app, "What should I learn next for DevOps?", user_id="u1")
     d = done(events)
     assert d["difficulty"] == "hard" and d["llm_calls"] == 3       # advice + writer + verifier
@@ -166,9 +172,26 @@ async def test_advice_flow_uses_all_agents_in_order():
 
 async def test_advice_without_cluster_or_semester_asks():
     app, _ = await make_app()
-    assert "Which semester" in text_of(await ask(app, "What should I learn next?"))
-    await app.upsert_profile({"user_id": "u2", "current_semester": "3.1", "consent": {"store_memory": True}})
+    assert "Which semester" in text_of(await ask(app, "What should I learn next?", profile=programme_profile(app)))
+    await app.upsert_profile(programme_profile(app, user_id="u2", current_semester="3.1",
+                                             consent={"store_memory": True}))
     assert "Which career cluster" in text_of(await ask(app, "What should I learn next?", user_id="u2"))
+
+
+@pytest.mark.parametrize("question", ["What are my skill gaps?", "Which course teaches subnetting?",
+                                      "What should I learn next?", "List my modules in semester 3.1"])
+async def test_general_academic_guidance_ignores_cached_programme(question):
+    app, brain = await make_app()
+    await app.upsert_profile(programme_profile(app, user_id="u1", current_semester="3.1",
+                                             target_cluster="DevOps/Cloud"))
+    trace = []
+    events = await ask(app, question, user_id="u1", profile={"program_id": "", "current_semester": "3.1"},
+                       evaluation_tools=trace)
+    assert done(events)["intent"] == "knowledge" and "asked" not in done(events)
+    assert [entry["name"] for entry in trace] == ["search_knowledge"]
+    assert "type" not in trace[0]["args"]
+    assert "Give general IT learning and career guidance" in brain.seen[-1]["messages"][0]["content"]
+    assert "Which semester" not in text_of(events)
 
 
 async def test_personal_data_dropped_when_no_private_provider():

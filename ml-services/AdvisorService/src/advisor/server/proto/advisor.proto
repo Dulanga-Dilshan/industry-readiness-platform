@@ -78,6 +78,7 @@ message AskRequest {
   repeated Turn turns = 4;         // last N turns (default 6)
   string tier_override = 5;        // optional: small | large | local-fast | local-reason
   optional bool remember = 6;      // unset means true
+  UserProfile profile = 7;         // current server-owned profile for this request
 }
 
 // Same event set as the SSE stream. `data_json` is the JSON object of the event.

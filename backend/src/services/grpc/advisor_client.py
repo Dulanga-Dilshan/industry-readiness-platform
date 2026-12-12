@@ -72,7 +72,7 @@ class AdvisorClient:
                            code="cv_comparison_unavailable", status_code=503) from exc
 
     def ask(self, *, user_id: str, session_id: str, question: str, turns: list[dict],
-            remember: bool | None = None, timeout: float = 180.0):
+            remember: bool | None = None, timeout: float = 180.0, profile: dict | None = None):
         """Returns the grpc.aio call object: iterate it, and call .cancel() to stop the advisor."""
         req = pb.AskRequest(
             question=question, user_id=user_id, session_id=session_id,
@@ -80,6 +80,8 @@ class AdvisorClient:
         )
         if remember is not None:
             req.remember = remember
+        if profile is not None:
+            req.profile.CopyFrom(pb.UserProfile(user_id=user_id, **profile))
         return self._stub.Ask(req, metadata=self._md(), timeout=timeout)
 
     async def upsert_profile(self, *, user_id: str, program_id: str, current_semester: str | None,

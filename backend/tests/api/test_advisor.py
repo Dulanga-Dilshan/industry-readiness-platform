@@ -81,11 +81,22 @@ async def test_profile_is_pushed_before_the_first_question(client, student, advi
 
 async def test_lazy_resync_when_flag_missing(client, student, advisor, redis):
     user_id, h = student
-    await client.put("/api/v1/me/profile", json={"current_semester": "2.2"}, headers=h)
+    await client.put("/api/v1/me/profile",
+                     json={"university": "vavuniya", "faculty": "technological_studies", "current_semester": "2.2"},
+                     headers=h)
     await redis.delete(f"advisor:synced:{user_id}")
     advisor.fake.profiles.clear()
     await ask(client, h)
     assert len(advisor.fake.profiles) == 1 and advisor.fake.profiles[0].current_semester == "2.2"
+
+
+async def test_unconfirmed_legacy_semester_does_not_enable_curriculum(client, student, advisor):
+    _, h = student
+    await client.put("/api/v1/me/profile", json={"current_semester": "2.2"}, headers=h)
+    response = await ask(client, h, "What are my modules?", profile={"program_id": "UOV-BICT-HONS"})
+    assert response.status_code == 200
+    assert advisor.fake.asks[-1].HasField("profile")
+    assert advisor.fake.asks[-1].profile.program_id == advisor.fake.asks[-1].profile.current_semester == ""
 
 
 async def test_last_turns_are_passed_back_per_session(client, student, advisor):

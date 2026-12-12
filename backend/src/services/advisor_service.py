@@ -64,9 +64,10 @@ async def relay(
     user_id: str,
     session_id: str,
     question: str,
+    profile: dict | None = None,
 ) -> AsyncIterator[str]:
     events = relay_events(
-        advisor, history, user_id=user_id, session_id=session_id, question=question
+        advisor, history, user_id=user_id, session_id=session_id, question=question, profile=profile
     )
     async with aclosing(events):
         async for event, data in events:
@@ -80,11 +81,12 @@ async def relay_events(
     user_id: str,
     session_id: str,
     question: str,
+    profile: dict | None = None,
 ) -> AsyncIterator[tuple[str, str]]:
     """Relays advisor events unchanged. Cancels the gRPC call if the browser goes away (the advisor
     then stops all work and spends no more quota)."""
     turns = await history.get(user_id, session_id)
-    call = advisor.ask(user_id=user_id, session_id=session_id, question=question, turns=turns)
+    call = advisor.ask(user_id=user_id, session_id=session_id, question=question, turns=turns, profile=profile)
     answer: list[str] = []
     finished = failed = False
     try:

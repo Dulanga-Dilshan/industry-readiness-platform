@@ -8,8 +8,9 @@ from core.config import get_settings
 from core.exceptions import AppError, UnauthorizedError
 from core.security import create_token, decode_token, hash_password, verify_password
 from core.timeutil import utcnow
-from models.user import User
+from models.user import User, UserProfile
 from schemas.token import TokenPair
+from schemas.user import AcademicProfile
 
 log = logging.getLogger(__name__)
 DENY_PREFIX = "deny:refresh:"
@@ -19,13 +20,19 @@ def normalize_email(email: str) -> str:
     return email.strip().lower()
 
 
-async def register(session: AsyncSession, email: str, password: str, role: str = "student") -> User:
+async def register(session: AsyncSession, email: str, password: str, role: str = "student",
+                   *, academic: AcademicProfile | None = None) -> User:
     email = normalize_email(email)
     exists = (await session.execute(select(User.id).where(User.email == email))).first()
     if exists:
         raise AppError("an account with this email already exists", code="email_taken", status_code=409)
     user = User(email=email, password_hash=hash_password(password), role=role)
     session.add(user)
+    if academic is not None and (academic.university or academic.target_cluster or academic.current_semester):
+        await session.flush()
+        session.add(UserProfile(user_id=user.id, university=academic.university,
+                                university_name=academic.university_name, faculty=academic.faculty,
+                                current_semester=academic.current_semester, target_cluster=academic.target_cluster))
     await session.commit()
     return user
 

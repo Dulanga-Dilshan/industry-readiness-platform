@@ -4,6 +4,7 @@ from __future__ import annotations
 import asyncio
 import json
 import logging
+import re
 import time
 import uuid
 from dataclasses import dataclass, field
@@ -32,6 +33,7 @@ OUT_OF_SCOPE = ("I can only help with IT careers, skills, learning paths and the
                 "so I can't help with that one. Is there something about your IT career I can help with?")
 ASK_SEMESTER = "Which semester are you in right now (for example 3.1)? I need it to compare the market with your modules."
 ASK_CLUSTER = ("Which career cluster do you mean? " + ", ".join(CLUSTERS) + ".")
+ACADEMIC_TOPICS = re.compile(r"\b(curricul(?:um|a)|syllabus|semesters?|modules?|course codes?|credits)\b", re.I)
 
 
 class BudgetExceeded(Exception):
@@ -62,6 +64,8 @@ class AskInput:
     knowledge_ranks: list[list[str]] | None = None
     evaluation_tools: list[dict] | None = None
     knowledge_candidates: list[list[dict]] | None = None
+    profile: dict | None = None
+    curriculum_evaluation: bool = False
 
 
 class Orchestrator:
@@ -108,7 +112,11 @@ class Orchestrator:
             yield Event(ev.CORRECTED, {"original": question, "corrected": sp.corrected})
             question = sp.corrected
 
-        profile = app.profiles.get(req.user_id) if req.user_id else None
+        profile = req.profile if req.profile is not None else app.profiles.get(req.user_id) if req.user_id else None
+        curriculum = app.curriculum_state.curriculum
+        curriculum_enabled = req.curriculum_evaluation or bool(
+            curriculum and profile and profile.get("program_id") == curriculum.program_id
+        )
         triage = classify(question, self.cfg("difficulty", "long_question_words", default=25),
                           self.cfg("difficulty", "hard_words"), app.known_terms)
         budgets = self.cfg("budgets", "llm_calls", default={"easy": 2, "medium": 4, "hard": 7})
@@ -133,13 +141,20 @@ class Orchestrator:
                 return
 
             tier = req.tier_override or tier_map.get(triage.difficulty, "small")
-            semester = triage.semester or (profile or {}).get("current_semester") or None
-            cluster = triage.cluster or (profile or {}).get("target_cluster") or None
+            semester = (triage.semester or (profile or {}).get("current_semester")) if curriculum_enabled else None
+            saved_cluster = (profile or {}).get("target_cluster") if curriculum_enabled else None
+            cluster = triage.cluster or saved_cluster or None
+            general_academic = not curriculum_enabled and (
+                triage.intent in ("curriculum", "advice") or bool(ACADEMIC_TOPICS.search(question))
+                or bool(HANDBOOK_LOOKUP.search(question))
+            )
+            if not curriculum_enabled and triage.intent in ("curriculum", "advice"):
+                triage.intent = "knowledge"
 
             # ---- semantic cache (knowledge questions without personal data) ----
-            cache_scope = f"{app.kb.content_hash}:{sorted(all_versions().items())}:{tier}"
+            cache_scope = f"{app.kb.content_hash}:{sorted(all_versions().items())}:{tier}:academic-v2:{curriculum_enabled}"
             use_cache = (req.knowledge_ranks is None and bool(app.rc.get("cache", "enabled"))
-                         and triage.intent == "knowledge")
+                         and triage.intent == "knowledge" and not (semester or saved_cluster or general_academic))
             if use_cache:
                 hit = await app.cache.get(question, cache_scope)
                 if hit:
@@ -168,7 +183,8 @@ class Orchestrator:
             personal_ok = app.router.can_serve(tier, personal=True)
             ctx = ToolContext(user_id=req.user_id, session_id=req.session_id, trace_id=trace, profile=profile,
                               max_tool_calls=budget.tool_max, knowledge_ranks=req.knowledge_ranks,
-                              evaluation_tools=req.evaluation_tools, knowledge_candidates=req.knowledge_candidates)
+                              evaluation_tools=req.evaluation_tools, knowledge_candidates=req.knowledge_candidates,
+                              curriculum_enabled=curriculum_enabled)
             if personal_rows and not personal_ok:
                 notes.append(("personal_dropped", "Personalised details were not used because no private model is "
                                                   "enabled. The answer is general."))
@@ -181,7 +197,8 @@ class Orchestrator:
             yield ev.status("Gathering information")
             tool_events: list[Event] = []
             try:
-                await self._gather(triage, question, semester, cluster, ctx, budget, tool_events, trace, tier_map)
+                await self._gather(triage, question, semester, cluster, ctx, budget, tool_events, trace, tier_map,
+                                   general_academic=general_academic)
             except ToolFailure:
                 for e in tool_events:
                     yield e
@@ -215,7 +232,8 @@ class Orchestrator:
 
             # ---- writer (streamed) ----
             yield ev.status("Writing the answer")
-            prompt = self._writer_prompt(question, req, evidence, advice_text)
+            prompt = self._writer_prompt(question, req, evidence, advice_text, curriculum_enabled=curriculum_enabled,
+                                         general_academic=general_academic)
             answer = ""
             usage_providers: list[str] = []
             wreq = ChatRequest(tier=tier, prompt=prompt, max_tokens=self.cfg("budgets", "max_output_tokens", "writer", default=900),
@@ -283,7 +301,8 @@ class Orchestrator:
                                   "tier": tier, "llm_calls": budget.llm_used, "tools": [c[0] for c in ctx.calls],
                                   "providers": usage_providers, "cache": False,
                                   "seconds": round(time.monotonic() - started, 2),
-                                  "trimmed": prompt.trimmed, "profile": safe_profile_summary(profile)})
+                                  "trimmed": prompt.trimmed,
+                                  "profile": safe_profile_summary(profile if curriculum_enabled else None)})
         except ToolFailure:
             yield ev.token(self.cfg("tool_failure_message"))
             yield Event(ev.DONE, {"trace_id": trace, "tool_failure": True})
@@ -314,13 +333,15 @@ class Orchestrator:
             return []
         return [f"Earlier conversation: {h['text']}" for h in res.data.get("hits", [])]
 
-    async def _gather(self, t: Triage, question, semester, cluster, ctx, budget, out, trace, tier_map) -> None:
+    async def _gather(self, t: Triage, question, semester, cluster, ctx, budget, out, trace, tier_map,
+                      *, general_academic: bool = False) -> None:
         app = self.app
         run = lambda name, args: self.run_tool(name, args, ctx, budget, out)
         tasks = []
         if t.intent == "knowledge":
-            await self._knowledge(question, cluster, run,
-                                  document_type="curriculum" if HANDBOOK_LOOKUP.search(question) else None)
+            await self._knowledge(question, cluster, run, web_fallback=not general_academic,
+                                  document_type="curriculum" if ctx.curriculum_enabled and
+                                  HANDBOOK_LOOKUP.search(question) else None)
             return
         if t.intent == "curriculum":
             tasks.append(run("get_curriculum_progress", {"semester": semester}))
@@ -431,8 +452,13 @@ class Orchestrator:
             agent="advice", trace_id=trace, personal=personal))
         return comp.text.strip()
 
-    def _writer_prompt(self, question: str, req: AskInput, evidence: Evidence, advice: str) -> Prompt:
+    def _writer_prompt(self, question: str, req: AskInput, evidence: Evidence, advice: str,
+                       *, curriculum_enabled: bool = True, general_academic: bool = False) -> Prompt:
         system = load_prompt("system_core") + "\n\n" + load_prompt("writer", OUTPUT_FORMAT=self.cfg("output_format", default=""))
+        if not curriculum_enabled:
+            system += ("\n\nGive general IT learning and career guidance for academic questions. "
+                       "Do not ask which semester the user is in, assume their institution, or use institution-specific "
+                       "module codes, credits, or semester mappings. Explain how to check their institution's handbook when helpful.")
         blocks = list(evidence.blocks)
         if evidence.notes:
             blocks.insert(0, Block("profile", "System notes (always true, do not contradict):",
@@ -441,7 +467,7 @@ class Orchestrator:
             blocks.append(Block("tool", "Planning notes (internal):", rows=[advice]))
         n = self.cfg("history_turns", default=6)
         history = [{"role": t["role"], "content": t["content"][:1200]} for t in req.turns[-n:]
-                   if t.get("role") in ("user", "assistant")]
+                   if t.get("role") in ("user", "assistant") and not (general_academic and t["role"] == "assistant")]
         return Prompt(system=system, question=question, history=history, blocks=blocks)
 
     async def _llm_verify(self, answer: str, evidence: Evidence, budget, trace) -> bool:

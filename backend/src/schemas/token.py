@@ -1,4 +1,5 @@
 from pydantic import BaseModel, EmailStr, Field
+from schemas.user import AcademicProfile
 
 
 class Credentials(BaseModel):
@@ -6,7 +7,7 @@ class Credentials(BaseModel):
     password: str = Field(min_length=1, max_length=128)
 
 
-class RegisterIn(BaseModel):
+class RegisterIn(AcademicProfile):
     email: EmailStr
     password: str = Field(min_length=8, max_length=128)
 

@@ -24,10 +24,11 @@ async def ask(body: AskIn, user: CurrentUser, db: DbDep, redis: RedisDep, adviso
     The student is always the authenticated user; the client cannot choose a user_id."""
     await hit(redis, f"ask:{user.id}", get_settings().advisor_asks_per_minute, 60)
     session_id = body.session_id or uuid.uuid4().hex
-    await user_service.ensure_synced(advisor, redis, db, user.id)
+    profile = await user_service.get_profile(db, user.id)
+    await user_service.ensure_synced(advisor, redis, user.id, profile)
     stream = advisor_service.relay(
         advisor, advisor_service.ChatHistory(redis),
-        user_id=user.id, session_id=session_id, question=body.question,
+        user_id=user.id, session_id=session_id, question=body.question, profile=user_service.advisor_profile(profile),
     )
     return StreamingResponse(
         stream,
@@ -87,13 +88,15 @@ async def chat(websocket: WebSocket) -> None:
             body = AskIn.model_validate(message)
             user_id = user.id
             await hit(state.redis, f"ask:{user_id}", settings.advisor_asks_per_minute, 60)
-            await user_service.ensure_synced(state.advisor, state.redis, db, user_id)
+            profile = await user_service.get_profile(db, user_id)
+            await user_service.ensure_synced(state.advisor, state.redis, user_id, profile)
+            context = user_service.advisor_profile(profile)
 
         session_id = body.session_id or uuid.uuid4().hex
         await websocket.send_json({"event": "session", "data": {"id": session_id}})
         events = advisor_service.relay_events(
             state.advisor, advisor_service.ChatHistory(state.redis),
-            user_id=user_id, session_id=session_id, question=body.question,
+            user_id=user_id, session_id=session_id, question=body.question, profile=context,
         )
         async with aclosing(events):
             async for event, data in events:

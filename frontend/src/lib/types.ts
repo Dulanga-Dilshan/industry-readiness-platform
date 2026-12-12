@@ -21,9 +21,18 @@ export type Window = (typeof WINDOWS)[number]['value'];
 export interface TokenInfo { access_token: string; expires_in: number }
 export interface User { id: string; email: string; role: 'student' | 'admin'; created_at: string }
 
-export interface Profile {
+export type University = 'vavuniya' | 'other' | 'not_enrolled';
+export type Faculty = 'technological_studies' | 'applied_science' | 'business_studies';
+
+export interface AcademicProfile {
+	university: University | null;
+	university_name: string | null;
+	faculty: Faculty | null;
 	current_semester: string | null;
 	target_cluster: ClusterName | null;
+}
+
+export interface Profile extends AcademicProfile {
 	self_assessed_skills: string[];
 	goals: string[];
 	constraints: string[];

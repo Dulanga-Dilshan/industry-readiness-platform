@@ -113,7 +113,7 @@ class KnowledgeIndex:
         return self.state == "ready"
 
     async def search(self, query: str, cluster: str | None = None, type: str | None = None,
-                     limit: int = 5) -> list[ChunkHit]:
+                     limit: int = 5, *, include_curriculum: bool = True) -> list[ChunkHit]:
         if not self.ready:
             raise RuntimeError("knowledge index is not ready")
         if self._meta and self._meta.get("model_id") != self.embedder.model_id:
@@ -122,15 +122,20 @@ class KnowledgeIndex:
 
         clusters = tuple(dict.fromkeys((cluster, "all", "core"))) if cluster else ()
         filters = {"type": type} if type else {}
+        blocked = set() if include_curriculum else {
+            cid for cid, c in self.chunks.items() if c.payload["type"] == "curriculum"
+            or c.payload["file_id"] == "recommendations-semester_based_recommendations"
+        }
         allowed_ids = {cid for cid, c in self.chunks.items()
-                       if (not type or c.payload["type"] == type)
-                       and (not clusters or c.payload["cluster"] in clusters)} if filters or clusters else None
+                       if cid not in blocked and (not type or c.payload["type"] == type)
+                       and (not clusters or c.payload["cluster"] in clusters)} if filters or clusters or blocked else None
         qv = (await self.embedder.embed([query], "query"))[0]
         candidate_limit = limit * 4
         vector_filters = [{**filters, "cluster": value} for value in clusters] if clusters else [filters]
-        groups = await asyncio.gather(*(self.store.search(self.collection, qv, candidate_limit, filter=f)
+        groups = await asyncio.gather(*(self.store.search(self.collection, qv, candidate_limit + len(blocked), filter=f)
                                         for f in vector_filters))
-        vec_hits = sorted((hit for group in groups for hit in group), key=lambda h: -h.score)[:candidate_limit]
+        vec_hits = sorted((hit for group in groups for hit in group if hit.id not in blocked),
+                          key=lambda h: -h.score)[:candidate_limit]
         kw_hits = self.keyword.search(query, candidate_limit, allowed_ids)
         fused: dict[str, ChunkHit] = {}
         for rank, h in enumerate(vec_hits):

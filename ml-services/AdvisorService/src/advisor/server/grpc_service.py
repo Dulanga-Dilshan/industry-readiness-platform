@@ -65,10 +65,13 @@ class AdvisorServicer(pbg.AdvisorServiceServicer):
         self.app = app
 
     async def Ask(self, request, context):
+        profile = profile_from_pb(request.profile) if request.HasField("profile") else None
+        if profile is not None:
+            profile["user_id"] = request.user_id
         inp = AskInput(question=request.question, user_id=request.user_id, session_id=request.session_id,
                        turns=[{"role": t.role, "content": t.content} for t in request.turns],
                        tier_override=request.tier_override,
-                       remember=request.remember if request.HasField("remember") else True)
+                       remember=request.remember if request.HasField("remember") else True, profile=profile)
         try:
             async for e in self.app.ask_events(inp):
                 if e.public:

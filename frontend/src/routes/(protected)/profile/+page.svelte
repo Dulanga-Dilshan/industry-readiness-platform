@@ -6,14 +6,14 @@
 	import { chat } from '$lib/chat.svelte';
 	import { ApiError } from '$lib/errors';
 	import { profileStore } from '$lib/profile.svelte';
-	import { CLUSTERS, type Profile } from '$lib/types';
+	import { academicPayload, academicSelection } from '$lib/academic-profile';
+	import AcademicFields from '$lib/components/AcademicFields.svelte';
 	import TagInput from '$lib/components/TagInput.svelte';
 	import { Check } from '@lucide/svelte';
 	import CvSection from './CvSection.svelte';
 
 	const initial = profileStore.data;
-	let semester = $state(initial?.current_semester ?? '');
-	let target = $state(initial?.target_cluster ?? '');
+	let academic = $state(academicSelection(initial));
 	let skills = $state<string[]>([...(initial?.self_assessed_skills ?? [])]);
 	let goals = $state<string[]>([...(initial?.goals ?? [])]);
 	let constraints = $state<string[]>([...(initial?.constraints ?? [])]);
@@ -21,16 +21,29 @@
 	let saving = $state(false);
 	let saved = $state(false);
 	let error = $state('');
-	let semesterError = $derived(semester && !/^\d\.\d$/.test(semester) ? 'Use the format year.semester, e.g. 3.2' : '');
+	let initialized = $state(initial !== null);
+
+	$effect(() => {
+		const profile = profileStore.data;
+		if (!initialized && profile) {
+			academic = academicSelection(profile);
+			skills = [...profile.self_assessed_skills];
+			goals = [...profile.goals];
+			constraints = [...profile.constraints];
+			initialized = true;
+		}
+	});
 
 	async function save(e: SubmitEvent) {
 		e.preventDefault();
-		if (semesterError) return;
+		if (academic.university === 'other' && !academic.universityName.trim()) {
+			error = 'Enter your university name.';
+			return;
+		}
 		saving = true; error = ''; saved = false;
 		try {
 			await profileStore.save({
-				current_semester: semester || null,
-				target_cluster: (target || null) as Profile['target_cluster'],
+				...academicPayload(academic),
 				self_assessed_skills: skills, goals, constraints
 			});
 			saved = true;
@@ -69,25 +82,12 @@
 
 	<form class="card stack" onsubmit={save}>
 		{#if error}<div class="alert alert-error" role="alert">{error}</div>{/if}
-		<div class="grid grid-2">
-			<div class="field">
-				<label for="sem">Current semester</label>
-				<input id="sem" class="input" placeholder="3.2" bind:value={semester} aria-invalid={!!semesterError} aria-describedby="sem-err" />
-				<span id="sem-err" class="field-error">{semesterError}</span>
-			</div>
-			<div class="field">
-				<label for="target">Target cluster</label>
-				<select id="target" class="input" bind:value={target}>
-					<option value="">Not decided</option>
-					{#each CLUSTERS as c (c)}<option value={c}>{c}</option>{/each}
-				</select>
-			</div>
-		</div>
+		<AcademicFields bind:selection={academic} />
 		<TagInput label="Skills you have" bind:values={skills} max={50} maxLength={64} placeholder="e.g. Python" />
 		<TagInput label="Goals" bind:values={goals} max={10} maxLength={200} placeholder="e.g. Land an internship by December" />
 		<TagInput label="Constraints" bind:values={constraints} max={10} maxLength={200} placeholder="e.g. Only remote roles" />
 		<div class="row">
-			<button class="btn btn-primary" disabled={saving || !!semesterError}>{saving ? 'Saving…' : 'Save profile'}</button>
+			<button class="btn btn-primary" disabled={saving}>{saving ? 'Saving…' : 'Save profile'}</button>
 			{#if saved}<span class="row small" style="color:var(--color-accent);gap:4px" role="status"><Check size={16} aria-hidden="true" /> Saved</span>{/if}
 		</div>
 	</form>

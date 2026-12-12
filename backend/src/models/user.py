@@ -37,6 +37,9 @@ class UserProfile(Base):
     user_id: Mapped[str] = mapped_column(
         ForeignKey("users.id", ondelete="CASCADE"), primary_key=True
     )
+    university: Mapped[str | None] = mapped_column(String(20), default=None)
+    university_name: Mapped[str | None] = mapped_column(String(120), default=None)
+    faculty: Mapped[str | None] = mapped_column(String(30), default=None)
     current_semester: Mapped[str | None] = mapped_column(String(10), default=None)  # "3.1"
     target_cluster: Mapped[str | None] = mapped_column(String(60), default=None)
     self_assessed_skills: Mapped[list] = mapped_column(JSON, default=list)

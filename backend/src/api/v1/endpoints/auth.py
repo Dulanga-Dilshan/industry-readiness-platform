@@ -29,7 +29,7 @@ async def _login(request: Request, db: DbDep, redis: RedisDep, email: str, passw
 async def register(body: RegisterIn, request: Request, db: DbDep, redis: RedisDep) -> UserOut:
     """Create a student account. (Not in the first plan draft: students need a way to sign up.)"""
     await hit(redis, f"register:ip:{_ip(request)}", get_settings().register_per_hour_ip, 3600)
-    return await auth_service.register(db, body.email, body.password)
+    return await auth_service.register(db, body.email, body.password, academic=body)
 
 
 @router.post("/login", response_model=TokenPair)

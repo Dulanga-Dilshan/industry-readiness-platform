@@ -205,7 +205,8 @@ class EvalRunner:
                         data = {**profile, "user_id": user, "consent": {"store_memory": False}} if development else profile
                         await self.app.upsert_profile(data)
                     request = AskInput(q["question"], user, session_id=user if development else "",
-                                       remember=not development, knowledge_ranks=ranks, evaluation_tools=trace)
+                                       remember=not development, knowledge_ranks=ranks, evaluation_tools=trace,
+                                       curriculum_evaluation=True)
                     async for e in self.app.ask_events(request):
                         events.append(e)
                 except Exception as e:

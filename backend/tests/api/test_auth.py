@@ -20,6 +20,40 @@ async def test_register_login_me(client):
     assert me.status_code == 200 and me.json()["email"] == "mixed.case@example.com"
 
 
+@pytest.mark.parametrize(("academic", "program", "semester"), [
+    ({"university": "vavuniya", "faculty": "technological_studies", "current_semester": "4.2"}, "UOV-BICT-HONS", "4.2"),
+    ({"university": "vavuniya", "faculty": "applied_science"}, "", ""),
+    ({"university": "other", "university_name": "Another University"}, "", ""),
+    ({"university": "not_enrolled"}, "", ""),
+])
+async def test_registration_saves_study_details_and_sends_advisor_context(client, advisor, academic, program, semester):
+    response = await client.post("/api/v1/auth/register", json={
+        "email": "new@example.com", "password": "long-enough-pw", "target_cluster": "Data & AI", **academic,
+    })
+    assert response.status_code == 201
+    token = (await login(client)).json()["access_token"]
+    headers = {"Authorization": f"Bearer {token}"}
+    profile = (await client.get("/api/v1/me/profile", headers=headers)).json()
+    assert all(profile[key] == value for key, value in academic.items())
+    assert (await client.post("/api/v1/advisor/ask", headers=headers, json={"question": "What should I study?"})).status_code == 200
+    request_profile = advisor.fake.asks[-1].profile
+    assert (request_profile.program_id, request_profile.current_semester, request_profile.target_cluster) == (
+        program, semester, "Data & AI")
+
+
+@pytest.mark.parametrize("academic", [
+    {"university": "vavuniya"}, {"university": "other", "university_name": " "},
+    {"university": "vavuniya", "faculty": "technological_studies", "current_semester": "5.1"},
+    {"university": "other", "university_name": "Another University", "faculty": "technological_studies",
+     "current_semester": "2.1"},
+])
+async def test_registration_rejects_invalid_academic_combinations(client, academic):
+    response = await client.post("/api/v1/auth/register", json={
+        "email": "new@example.com", "password": "long-enough-pw", **academic,
+    })
+    assert response.status_code == 422
+
+
 async def test_cannot_register_as_admin(client):
     r = await client.post("/api/v1/auth/register",
                           json={"email": "x@example.com", "password": "long-enough-pw", "role": "admin"})

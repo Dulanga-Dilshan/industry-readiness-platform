@@ -127,7 +127,8 @@ async def attempt(app: AdvisorApp, q: dict, arm: str, provider: str, pacer: Pace
     try:
         if arm == "C":
             request = AskInput(q["question"], f"comparison-{attempt_id}", session_id=attempt_id, remember=False,
-                               knowledge_ranks=ranks, evaluation_tools=tool_trace, knowledge_candidates=candidates)
+                               knowledge_ranks=ranks, evaluation_tools=tool_trace, knowledge_candidates=candidates,
+                               curriculum_evaluation=True)
             profile = q.get("profile")
             try:
                 if profile:

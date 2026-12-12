@@ -149,7 +149,8 @@ class AdvisorApp:
         register_backend_tools(r, self.backend)
 
         async def sk(a, ctx):
-            return await search_knowledge(self.kb, a, ctx.knowledge_ranks, ctx.knowledge_candidates)
+            return await search_knowledge(self.kb, a, ctx.knowledge_ranks, ctx.knowledge_candidates,
+                                          include_curriculum=ctx.curriculum_enabled)
 
         async def wsr(a, ctx):
             return await self.web.search(a["query"], a.get("kind", "general"), ctx.profile)

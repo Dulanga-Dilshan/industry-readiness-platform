@@ -1,6 +1,7 @@
 import pytest
 
-PROFILE = {"current_semester": "3.1", "target_cluster": "Data & AI", "self_assessed_skills": ["Python", "python"],
+PROFILE = {"university": "vavuniya", "faculty": "technological_studies",
+           "current_semester": "3.1", "target_cluster": "Data & AI", "self_assessed_skills": ["Python", "python"],
            "goals": ["get an internship"], "constraints": ["no weekends"]}
 
 
@@ -31,7 +32,7 @@ async def test_profile_is_pushed_to_advisor_without_memory_consent(client, stude
     await client.put("/api/v1/me/profile", json=PROFILE, headers=h)
     sent = advisor.fake.profiles[-1]
     assert sent.user_id == user_id and sent.current_semester == "3.1" and sent.target_cluster == "Data & AI"
-    assert sent.program_id == "EXAMPLE-PROGRAM"
+    assert sent.program_id == "UOV-BICT-HONS"
     assert dict(sent.consent) == {"store_memory": False}
 
 

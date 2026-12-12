@@ -9,13 +9,14 @@ from .bootstrap import IndexMismatchError, KnowledgeIndex
 
 async def search_knowledge(index: KnowledgeIndex, args: dict,
                            ranks: list[list[str]] | None = None,
-                           candidates: list[list[dict]] | None = None) -> ToolResult:
+                           candidates: list[list[dict]] | None = None, *, include_curriculum: bool = True) -> ToolResult:
     if not index.ready:
         reason = "the knowledge base is still being prepared" if index.state == "building" else \
             f"the knowledge base is unavailable ({index.error or 'index failed'})"
         return ToolResult.unavailable(reason)
     try:
-        hits = await index.search(args["query"], args.get("cluster"), args.get("type"), limit=5)
+        hits = await index.search(args["query"], args.get("cluster"), args.get("type"), limit=5,
+                                  include_curriculum=include_curriculum)
     except IndexMismatchError as e:
         return ToolResult.unavailable(f"knowledge index must be rebuilt: {e}")
     if ranks is not None:

@@ -23,6 +23,7 @@ class ToolContext:
     knowledge_ranks: list[list[str]] | None = None       # opt-in evaluation trace
     evaluation_tools: list[dict] | None = None
     knowledge_candidates: list[list[dict]] | None = None
+    curriculum_enabled: bool = True
 
 
 @dataclass

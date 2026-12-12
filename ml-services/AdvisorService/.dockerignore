@@ -5,6 +5,9 @@
 .pytest_cache
 tests
 scripts
+# The Dockerfile extracts development cases from this dataset.
+evaluation/*
+!evaluation/evaluation_questions.json
 *.zip
 README.md
 Dockerfile
