@@ -12,6 +12,7 @@ dependencies = [
     "uvicorn",
     "grpcio-health-checking",
     "ddgs>=9.16.1",
+    "prometheus-client>=0.20,<1",
 ]
 
 [dependency-groups]

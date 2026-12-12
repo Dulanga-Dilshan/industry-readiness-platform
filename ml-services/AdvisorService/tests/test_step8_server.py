@@ -255,6 +255,17 @@ async def test_rest_auth(rest):
     assert (await c.get("/advisor/admin/usage", headers=HA)).status_code == 200
 
 
+async def test_prometheus_metrics_are_exposed_without_admin_data(rest):
+    app, brain, c = rest
+    await c.get("/advisor/health")
+    response = await c.get("/metrics")
+
+    assert response.status_code == 200
+    assert "http_requests_total" in response.text
+    assert 'handler="/advisor/health"' in response.text
+    assert "provider" not in response.text
+
+
 async def test_rest_sse_ask(rest):
     app, brain, c = rest
     async with c.stream("POST", "/advisor/ask", json={"question": "What is Docker?"}, headers=H) as r:

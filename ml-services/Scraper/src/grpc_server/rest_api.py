@@ -4,6 +4,7 @@ from fastapi import APIRouter, FastAPI, HTTPException
 from pydantic import BaseModel, Field
 
 from . import converters
+from .metrics import instrument_http_metrics
 from .services import classify_items, scrape_latest
 
 app = FastAPI(title="Scraper and classifier: test API")
@@ -68,4 +69,5 @@ async def classify_endpoint(body: ClassifyBody):
 
 
 app.include_router(router)
+instrument_http_metrics(app)
 

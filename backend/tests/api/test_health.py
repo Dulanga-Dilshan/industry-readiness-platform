@@ -21,6 +21,15 @@ async def test_liveness(client):
     assert r.status_code == 200 and r.json() == {"status": "ok"}
 
 
+async def test_prometheus_metrics_are_exposed(client):
+    await client.get("/api/v1/health")
+    response = await client.get("/metrics")
+
+    assert response.status_code == 200
+    assert "http_requests_total" in response.text
+    assert 'handler="/health"' in response.text
+
+
 async def test_ready_all_ok(client, wire):
     r = await client.get("/api/v1/health/ready")
     assert r.status_code == 200

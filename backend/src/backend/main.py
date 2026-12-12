@@ -11,6 +11,7 @@ from api.v1.router import api_router
 from core.config import get_settings
 from core.exceptions import register_exception_handlers
 from core.logging import setup_logging
+from core.metrics import instrument_http_metrics
 from db.redis import create_redis
 from db.session import create_engine, create_session_factory
 from proto import advisor_pb2_grpc
@@ -97,6 +98,7 @@ def create_app() -> FastAPI:
         )
 
     app.include_router(api_router)
+    instrument_http_metrics(app)
     return app
 
 

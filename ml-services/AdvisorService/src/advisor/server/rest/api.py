@@ -17,6 +17,7 @@ from advisor.curriculum.validator import load_curriculum
 from advisor.knowledge.bootstrap import validate_dir
 from advisor.orchestrator import AskInput
 from ml_common.auth import secrets_match
+from ml_common.metrics import instrument_http_metrics
 from ml_common.quota.metrics import render_metrics
 
 log = logging.getLogger("advisor.rest")
@@ -214,4 +215,5 @@ def create_rest_app(app) -> FastAPI:
     async def capacity(body: dict | None = None):
         return await runner.capacity_test(body or {})
 
+    instrument_http_metrics(api)
     return api

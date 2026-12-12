@@ -13,6 +13,7 @@ dependencies = [
     "rank-bm25",
     "pyspellchecker",
     "qdrant-client",
+    "prometheus-client>=0.20,<1",
 ]
 
 [dependency-groups]

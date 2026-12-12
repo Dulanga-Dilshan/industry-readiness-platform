@@ -704,8 +704,15 @@ The backend Compose project starts:
 - Backend API.
 - Celery worker.
 - Celery beat.
+- Prometheus and Grafana for backend, Scraper, and Advisor HTTP metrics.
 
 ML services are optional for API startup but required for ingestion and Advisor features.
+Set a unique `GRAFANA_ADMIN_PASSWORD` in `secrets.txt` before starting the stack. Prometheus
+and Grafana are bound to localhost; open Prometheus at `http://localhost:9090` and Grafana at
+`http://localhost:3001`. Grafana provisions a Prometheus datasource and IRP Services, Backend API,
+and ML Services dashboards.
+The application metrics endpoints expose HTTP request counts and latency at `/metrics`; they do
+not expose Advisor's admin-only usage metrics.
 
 Published backend ports:
 

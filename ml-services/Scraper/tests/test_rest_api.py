@@ -18,6 +18,15 @@ def test_health():
     assert client.get("/scraper/health").json() == {"status": "ok"}
 
 
+def test_prometheus_metrics_are_exposed():
+    client.get("/scraper/health")
+    response = client.get("/metrics")
+
+    assert response.status_code == 200
+    assert "http_requests_total" in response.text
+    assert 'handler="/scraper/health"' in response.text
+
+
 def test_scrape_latest_endpoint():
     with patch.dict(scraper_service.SCRAPERS, {"a": source_a}, clear=True):
         data = client.post("/scraper/scrape-latest", json={"sources": ["a"]}).json()

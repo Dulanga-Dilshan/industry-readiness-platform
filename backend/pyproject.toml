@@ -23,6 +23,7 @@ dependencies = [
     "python-multipart>=0.0.34",
     "minio>=7.2,<8",
     "pypdf>=6,<7",
+    "prometheus-client>=0.20,<1",
 ]
 
 [dependency-groups]
