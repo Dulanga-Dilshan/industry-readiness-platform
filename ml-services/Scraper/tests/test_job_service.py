@@ -60,7 +60,7 @@ def test_failed_source_is_reported_not_raised():
         raise RuntimeError("blocked")
     with patch.dict(scraper_service.SCRAPERS, {"a": source_a, "x": boom}, clear=True):
         res = run(scrape_latest(sources=["a", "x"]))
-    assert len(res.jobs) == 2 and "blocked" in res.errors["x"]
+    assert len(res.jobs) == 2 and res.errors["x"] == "RuntimeError"
 
 
 def test_unknown_source_raises():
@@ -72,3 +72,17 @@ def test_unknown_source_raises():
 def test_classify_items():
     out = run(classify_items([("k1", "SOC Analyst", "SIEM"), ("k2", "HR Intern", "")]))
     assert [(k, c.cluster) for k, c in out] == [("k1", "cybersecurity"), ("k2", "other")]
+
+
+def test_logo_failure_does_not_change_collected_jobs(monkeypatch):
+    from grpc_server.services import job_service
+
+    async def failed_lookup(names):
+        raise RuntimeError("provider temporarily unavailable")
+
+    monkeypatch.setattr(job_service, "find_logos", failed_lookup)
+    monkeypatch.setattr(job_service.config, "ENABLE_LOGOS", True)
+    with patch.dict(scraper_service.SCRAPERS, {"a": source_a}, clear=True):
+        result = run(scrape_latest(sources=["a"]))
+    assert result.new_count == 2
+    assert all(row.job.company_logo_url is None and row.classification for row in result.jobs)

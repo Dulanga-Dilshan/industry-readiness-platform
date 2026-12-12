@@ -151,3 +151,14 @@ def test_provisional_curriculum_cannot_claim_coverage_from_an_unmatched_label(tm
     state = load_curriculum(str(fixture), GLOSS)
     assert state.status == "unavailable"
     assert any("skills must match the canonical handbook mapping" in issue.message for issue in state.issues)
+
+
+def test_new_taxonomy_vocabulary_does_not_expand_reviewed_curriculum(tmp_path):
+    data = yaml.safe_load(Path(FX, "curriculum_ok.yaml").read_text(encoding="utf-8"))
+    module = data["semesters"][0]["modules"][0]
+    module["handbook_skills"] = ["Python", "Grafana"]
+    fixture = tmp_path / "curriculum.yaml"
+    fixture.write_text(yaml.safe_dump(data), encoding="utf-8")
+    state = load_curriculum(str(fixture), GLOSS)
+    assert state.status == "ok"
+    assert state.curriculum.semesters[0].modules[0].skills == ["Python"]

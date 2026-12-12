@@ -5,7 +5,11 @@
 .pytest_cache
 tests
 scripts
+docs
 *.json
+!src/classifier/taxonomy/skills.json
+!src/classifier/taxonomy/skills.schema.json
+!src/classifier/legacy/manifest.json
 *.zip
 README.md
 Dockerfile

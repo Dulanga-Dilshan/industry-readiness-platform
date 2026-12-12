@@ -459,7 +459,7 @@ After editing the corpus, call `POST /advisor/admin/validate`, then `POST /advis
 
 The curriculum is read from `curriculum/curriculum.yaml`. It contains a program and semester modules, each with skills, topics, clusters, level, and optional status.
 
-The skill glossary is at `data/skills_glossary.txt`. Curriculum validation ensures:
+The skill glossary at `data/skills_glossary.txt` is generated from the [IRP taxonomy owned by Scraper](../Scraper/src/classifier/taxonomy/skills.json). Run `python ml-services/Scraper/scripts/export_taxonomy.py --check` from the repository root to check consistency. Curriculum validation ensures:
 
 - Semester IDs follow `year.semester`.
 - Skills exist in the canonical glossary.

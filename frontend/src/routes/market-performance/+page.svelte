@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { api } from '$lib/api';
+	import { skillIdentity } from '$lib/skill-taxonomy';
 
 	import { resource } from '$lib/resource.svelte';
 	import { profileStore } from '$lib/profile.svelte';
@@ -28,7 +29,7 @@
 			: undefined;
 	});
 
-	const mySkills = $derived(new Set((profileStore.data?.self_assessed_skills ?? []).map((s) => s.toLowerCase())));
+	const mySkills = $derived(new Set((profileStore.data?.self_assessed_skills ?? []).map(skillIdentity)));
 	const asOf = $derived(demand.data?.as_of ?? skills.data?.as_of);
 
 	const total = $derived(demand.data?.items.reduce((sum, item) => sum + item.count, 0));
@@ -137,7 +138,7 @@
 						type="bar" horizontal height={Math.max(260, d.items.length * 26)}
 						labels={d.items.map((i) => i.skill)}
 						values={d.items.map((i) => i.count)}
-						colors={d.items.map((i) => (mySkills.has(i.skill.toLowerCase()) ? 'var(--color-accent)' : 'var(--color-primary)'))}
+						colors={d.items.map((i) => (mySkills.has(skillIdentity(i.skill)) ? 'var(--color-accent)' : 'var(--color-primary)'))}
 						ariaLabel="Most requested skills: {d.items.map((i) => `${i.skill} ${i.count}`).join(', ')}"
 					/>
 				{/snippet}

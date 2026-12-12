@@ -3,6 +3,7 @@
 	import { replaceState } from '$app/navigation';
 	import { page } from '$app/state';
 	import { api } from '$lib/api';
+	import { skillIdentity } from '$lib/skill-taxonomy';
 	import { auth } from '$lib/auth.svelte';
 	import { formatDate, relativeDays } from '$lib/format';
 	import { profileStore } from '$lib/profile.svelte';
@@ -72,14 +73,14 @@
 	const loadingDetail = $derived(!!selectedKey && !fullDetail && detail.loading);
 	const comparableJob = $derived(fullDetail?.description?.trim() ? fullDetail : null);
 
-	const mine = $derived(new Set((profileStore.data?.self_assessed_skills ?? []).map((s) => s.toLowerCase())));
-	const matched = $derived(job?.skills?.filter((s) => mine.has(s.toLowerCase())).length ?? 0);
+	const mine = $derived(new Set((profileStore.data?.self_assessed_skills ?? []).map(skillIdentity)));
+	const matched = $derived(job?.skills?.filter((s) => mine.has(skillIdentity(s))).length ?? 0);
 	const total = $derived(jobs.data?.total ?? 0);
 	const hasFilters = $derived(!!(q || cluster || location || days || skillFilter.length));
 
 	function addSkill() {
 		const v = skillDraft.trim();
-		if (v && !skillFilter.some((s) => s.toLowerCase() === v.toLowerCase())) { skillFilter = [...skillFilter, v]; resetPage(); }
+		if (v && !skillFilter.some((s) => skillIdentity(s) === skillIdentity(v))) { skillFilter = [...skillFilter, v]; resetPage(); }
 		skillDraft = '';
 	}
 	function clearAll() {
@@ -148,7 +149,7 @@
 							</span>
 							{#if j.cluster}<span class="badge cluster">{j.cluster}</span>{/if}
 							<span class="skills">
-								{#each (j.skills ?? []).slice(0, 6) as s (s)}<span class="badge" class:badge-hit={mine.has(s.toLowerCase())}>{s}</span>{/each}
+								{#each (j.skills ?? []).slice(0, 6) as s (s)}<span class="badge" class:badge-hit={mine.has(skillIdentity(s))}>{s}</span>{/each}
 								{#if (j.skills?.length ?? 0) > 6}<span class="more">+{(j.skills?.length ?? 0) - 6}</span>{/if}
 							</span>
 							<span class="meta">
@@ -192,7 +193,7 @@
 							{#if auth.user && mine.size}<span class="small muted">You have {matched} of {job.skills.length}</span>{/if}
 						</div>
 						<div class="row wrap" style="gap:8px">
-							{#each job.skills as s (s)}<span class="badge sk" class:badge-hit={mine.has(s.toLowerCase())}>{s}</span>{/each}
+							{#each job.skills as s (s)}<span class="badge sk" class:badge-hit={mine.has(skillIdentity(s))}>{s}</span>{/each}
 						</div>
 					</section>
 				{/if}

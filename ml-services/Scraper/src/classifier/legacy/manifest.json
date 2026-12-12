@@ -1,0 +1,11 @@
+{
+  "version": "legacy-1.0.0",
+  "fingerprint": "cedec163dfe8d29a5aeae477c0b77b75ec8268e21366cf6fd0a71157d55b4810",
+  "files": {
+    "__init__.py": "b2ea1e947b8eda094222b6754c20bf74604b8475aea9b09c25a75ae2ef0c014d",
+    "classifier.py": "0c2a06cf60a87452e5540d293bcb5cdf2092838b4b36384d72c0c36d05bad68e",
+    "clusters.py": "42c56b210574d4e7b39688225cb3b08ba34b0ab9d60d4a538ff1030160807aef",
+    "rules.py": "8472908a6332c9a36b9fca9c6c8807a5497bc6d91a59c46dded14b1e983a87c3",
+    "skills.py": "047c548cd907fa5806f665519d70cd2a1e46a8a00eeedad465b00a1b467f242e"
+  }
+}

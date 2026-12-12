@@ -1,0 +1,2739 @@
+{
+  "version": "1.0.0",
+  "clusters": [
+    "software_engineering",
+    "devops_cloud",
+    "cybersecurity",
+    "networking_infrastructure",
+    "data_ai",
+    "other"
+  ],
+  "skills": [
+    {
+      "id": "python",
+      "name": "Python",
+      "category": "language",
+      "domain": "programming",
+      "aliases": [],
+      "weights": {
+        "software_engineering": 0.5,
+        "data_ai": 0.6,
+        "devops_cloud": 0.3
+      },
+      "relationships": [
+        {
+          "type": "transferable",
+          "target": "r_language"
+        }
+      ]
+    },
+    {
+      "id": "java",
+      "name": "Java",
+      "category": "language",
+      "domain": "programming",
+      "aliases": [],
+      "weights": {
+        "software_engineering": 1
+      },
+      "relationships": []
+    },
+    {
+      "id": "javascript",
+      "name": "JavaScript",
+      "category": "language",
+      "domain": "programming",
+      "aliases": [
+        "JS"
+      ],
+      "weights": {
+        "software_engineering": 1
+      },
+      "relationships": []
+    },
+    {
+      "id": "ecmascript",
+      "name": "ECMAScript",
+      "category": "standard",
+      "domain": "programming",
+      "aliases": [],
+      "weights": {
+        "software_engineering": 1
+      },
+      "relationships": []
+    },
+    {
+      "id": "typescript",
+      "name": "TypeScript",
+      "category": "language",
+      "domain": "programming",
+      "aliases": [],
+      "weights": {
+        "software_engineering": 1
+      },
+      "relationships": []
+    },
+    {
+      "id": "c_sharp",
+      "name": "C#",
+      "category": "language",
+      "domain": "programming",
+      "aliases": [],
+      "weights": {
+        "software_engineering": 1
+      },
+      "relationships": []
+    },
+    {
+      "id": "cpp",
+      "name": "C++",
+      "category": "language",
+      "domain": "programming",
+      "aliases": [],
+      "weights": {
+        "software_engineering": 0.8
+      },
+      "relationships": []
+    },
+    {
+      "id": "php",
+      "name": "PHP",
+      "category": "language",
+      "domain": "programming",
+      "aliases": [],
+      "weights": {
+        "software_engineering": 1
+      },
+      "relationships": []
+    },
+    {
+      "id": "go",
+      "name": "Go",
+      "category": "language",
+      "domain": "programming",
+      "aliases": [
+        "Golang"
+      ],
+      "weights": {
+        "software_engineering": 0.5,
+        "devops_cloud": 0.5
+      },
+      "relationships": [],
+      "match": "short_language"
+    },
+    {
+      "id": "kotlin",
+      "name": "Kotlin",
+      "category": "language",
+      "domain": "programming",
+      "aliases": [],
+      "weights": {
+        "software_engineering": 1
+      },
+      "relationships": []
+    },
+    {
+      "id": "swift",
+      "name": "Swift",
+      "category": "language",
+      "domain": "programming",
+      "aliases": [
+        "Swift programming"
+      ],
+      "weights": {
+        "software_engineering": 1
+      },
+      "relationships": []
+    },
+    {
+      "id": "swiftui",
+      "name": "SwiftUI",
+      "category": "framework",
+      "domain": "programming",
+      "aliases": [],
+      "weights": {
+        "software_engineering": 1
+      },
+      "relationships": []
+    },
+    {
+      "id": "flutter",
+      "name": "Flutter",
+      "category": "framework",
+      "domain": "programming",
+      "aliases": [],
+      "weights": {
+        "software_engineering": 1
+      },
+      "relationships": []
+    },
+    {
+      "id": "dart",
+      "name": "Dart",
+      "category": "language",
+      "domain": "programming",
+      "aliases": [],
+      "weights": {
+        "software_engineering": 1
+      },
+      "relationships": [
+        {
+          "type": "related",
+          "target": "flutter"
+        }
+      ]
+    },
+    {
+      "id": "react",
+      "name": "React",
+      "category": "framework",
+      "domain": "programming",
+      "aliases": [
+        "ReactJS",
+        "React.js"
+      ],
+      "weights": {
+        "software_engineering": 1
+      },
+      "relationships": [],
+      "match": "react"
+    },
+    {
+      "id": "react_native",
+      "name": "React Native",
+      "category": "framework",
+      "domain": "programming",
+      "aliases": [
+        "ReactNative"
+      ],
+      "weights": {
+        "software_engineering": 1
+      },
+      "relationships": [
+        {
+          "type": "related",
+          "target": "react"
+        }
+      ]
+    },
+    {
+      "id": "angular",
+      "name": "Angular",
+      "category": "framework",
+      "domain": "programming",
+      "aliases": [],
+      "weights": {
+        "software_engineering": 1
+      },
+      "relationships": []
+    },
+    {
+      "id": "angularjs",
+      "name": "AngularJS",
+      "category": "framework",
+      "domain": "programming",
+      "aliases": [],
+      "weights": {
+        "software_engineering": 1
+      },
+      "relationships": [
+        {
+          "type": "related",
+          "target": "angular"
+        }
+      ]
+    },
+    {
+      "id": "vue_js",
+      "name": "Vue.js",
+      "category": "framework",
+      "domain": "programming",
+      "aliases": [
+        "Vue",
+        "VueJS"
+      ],
+      "weights": {
+        "software_engineering": 1
+      },
+      "relationships": []
+    },
+    {
+      "id": "node_js",
+      "name": "Node.js",
+      "category": "platform",
+      "domain": "programming",
+      "aliases": [
+        "NodeJS",
+        "Node JS"
+      ],
+      "weights": {
+        "software_engineering": 1
+      },
+      "relationships": []
+    },
+    {
+      "id": "spring_boot",
+      "name": "Spring Boot",
+      "category": "framework",
+      "domain": "programming",
+      "aliases": [],
+      "weights": {
+        "software_engineering": 1
+      },
+      "relationships": [
+        {
+          "type": "related",
+          "target": "spring_framework"
+        }
+      ]
+    },
+    {
+      "id": "spring_framework",
+      "name": "Spring Framework",
+      "category": "framework",
+      "domain": "programming",
+      "aliases": [],
+      "weights": {
+        "software_engineering": 1
+      },
+      "relationships": []
+    },
+    {
+      "id": "dotnet",
+      "name": ".NET",
+      "category": "framework",
+      "domain": "programming",
+      "aliases": [
+        "dotnet"
+      ],
+      "weights": {
+        "software_engineering": 1
+      },
+      "relationships": []
+    },
+    {
+      "id": "asp_net",
+      "name": "ASP.NET",
+      "category": "framework",
+      "domain": "programming",
+      "aliases": [],
+      "weights": {
+        "software_engineering": 1
+      },
+      "relationships": []
+    },
+    {
+      "id": "asp_net_core",
+      "name": "ASP.NET Core",
+      "category": "framework",
+      "domain": "programming",
+      "aliases": [],
+      "weights": {
+        "software_engineering": 1
+      },
+      "relationships": []
+    },
+    {
+      "id": "laravel",
+      "name": "Laravel",
+      "category": "framework",
+      "domain": "programming",
+      "aliases": [],
+      "weights": {
+        "software_engineering": 1
+      },
+      "relationships": []
+    },
+    {
+      "id": "django",
+      "name": "Django",
+      "category": "framework",
+      "domain": "programming",
+      "aliases": [],
+      "weights": {
+        "software_engineering": 1
+      },
+      "relationships": []
+    },
+    {
+      "id": "flask",
+      "name": "Flask",
+      "category": "framework",
+      "domain": "programming",
+      "aliases": [],
+      "weights": {
+        "software_engineering": 0.8
+      },
+      "relationships": []
+    },
+    {
+      "id": "fastapi",
+      "name": "FastAPI",
+      "category": "framework",
+      "domain": "programming",
+      "aliases": [],
+      "weights": {
+        "software_engineering": 0.8
+      },
+      "relationships": []
+    },
+    {
+      "id": "android",
+      "name": "Android",
+      "category": "platform",
+      "domain": "programming",
+      "aliases": [],
+      "weights": {
+        "software_engineering": 1
+      },
+      "relationships": []
+    },
+    {
+      "id": "ios",
+      "name": "iOS",
+      "category": "platform",
+      "domain": "programming",
+      "aliases": [],
+      "weights": {
+        "software_engineering": 1
+      },
+      "relationships": []
+    },
+    {
+      "id": "html_css",
+      "name": "HTML/CSS",
+      "category": "standard",
+      "domain": "programming",
+      "aliases": [],
+      "weights": {
+        "software_engineering": 0.6
+      },
+      "relationships": []
+    },
+    {
+      "id": "html",
+      "name": "HTML",
+      "category": "standard",
+      "domain": "programming",
+      "aliases": [],
+      "weights": {
+        "software_engineering": 0.6
+      },
+      "relationships": []
+    },
+    {
+      "id": "css",
+      "name": "CSS",
+      "category": "standard",
+      "domain": "programming",
+      "aliases": [],
+      "weights": {
+        "software_engineering": 0.6
+      },
+      "relationships": []
+    },
+    {
+      "id": "rest_api",
+      "name": "REST API",
+      "category": "standard",
+      "domain": "programming",
+      "aliases": [
+        "REST APIs",
+        "RESTful API",
+        "RESTful APIs"
+      ],
+      "weights": {
+        "software_engineering": 0.7
+      },
+      "relationships": []
+    },
+    {
+      "id": "graphql",
+      "name": "GraphQL",
+      "category": "standard",
+      "domain": "programming",
+      "aliases": [],
+      "weights": {
+        "software_engineering": 0.7
+      },
+      "relationships": []
+    },
+    {
+      "id": "microservices",
+      "name": "Microservices",
+      "category": "competency",
+      "domain": "programming",
+      "aliases": [
+        "Microservice"
+      ],
+      "weights": {
+        "software_engineering": 0.6,
+        "devops_cloud": 0.3
+      },
+      "relationships": []
+    },
+    {
+      "id": "sql",
+      "name": "SQL",
+      "category": "language",
+      "domain": "programming",
+      "aliases": [],
+      "weights": {
+        "software_engineering": 0.5,
+        "data_ai": 1
+      },
+      "relationships": []
+    },
+    {
+      "id": "mysql",
+      "name": "MySQL",
+      "category": "tool",
+      "domain": "programming",
+      "aliases": [],
+      "weights": {
+        "software_engineering": 0.5,
+        "data_ai": 0.3
+      },
+      "relationships": []
+    },
+    {
+      "id": "postgresql",
+      "name": "PostgreSQL",
+      "category": "tool",
+      "domain": "programming",
+      "aliases": [
+        "Postgres"
+      ],
+      "weights": {
+        "software_engineering": 0.5,
+        "data_ai": 0.4
+      },
+      "relationships": []
+    },
+    {
+      "id": "mongodb",
+      "name": "MongoDB",
+      "category": "tool",
+      "domain": "programming",
+      "aliases": [],
+      "weights": {
+        "software_engineering": 0.5,
+        "data_ai": 0.3
+      },
+      "relationships": []
+    },
+    {
+      "id": "redis",
+      "name": "Redis",
+      "category": "tool",
+      "domain": "programming",
+      "aliases": [],
+      "weights": {
+        "software_engineering": 0.4,
+        "devops_cloud": 0.3
+      },
+      "relationships": []
+    },
+    {
+      "id": "git",
+      "name": "Git",
+      "category": "tool",
+      "domain": "programming",
+      "aliases": [],
+      "weights": {
+        "software_engineering": 0.3,
+        "devops_cloud": 0.3
+      },
+      "relationships": [
+        {
+          "type": "broader",
+          "target": "version_control"
+        }
+      ]
+    },
+    {
+      "id": "github",
+      "name": "GitHub",
+      "category": "platform",
+      "domain": "programming",
+      "aliases": [],
+      "weights": {
+        "software_engineering": 0.3,
+        "devops_cloud": 0.3
+      },
+      "relationships": []
+    },
+    {
+      "id": "gitlab",
+      "name": "GitLab",
+      "category": "platform",
+      "domain": "programming",
+      "aliases": [],
+      "weights": {
+        "software_engineering": 0.3,
+        "devops_cloud": 0.3
+      },
+      "relationships": []
+    },
+    {
+      "id": "bitbucket",
+      "name": "Bitbucket",
+      "category": "platform",
+      "domain": "programming",
+      "aliases": [],
+      "weights": {
+        "software_engineering": 0.3,
+        "devops_cloud": 0.3
+      },
+      "relationships": []
+    },
+    {
+      "id": "selenium",
+      "name": "Selenium",
+      "category": "tool",
+      "domain": "testing",
+      "aliases": [],
+      "weights": {
+        "software_engineering": 1
+      },
+      "relationships": []
+    },
+    {
+      "id": "cypress",
+      "name": "Cypress",
+      "category": "tool",
+      "domain": "testing",
+      "aliases": [],
+      "weights": {
+        "software_engineering": 1
+      },
+      "relationships": []
+    },
+    {
+      "id": "playwright",
+      "name": "Playwright",
+      "category": "tool",
+      "domain": "testing",
+      "aliases": [],
+      "weights": {
+        "software_engineering": 1
+      },
+      "relationships": []
+    },
+    {
+      "id": "junit",
+      "name": "JUnit",
+      "category": "framework",
+      "domain": "testing",
+      "aliases": [],
+      "weights": {
+        "software_engineering": 1
+      },
+      "relationships": []
+    },
+    {
+      "id": "testng",
+      "name": "TestNG",
+      "category": "framework",
+      "domain": "testing",
+      "aliases": [],
+      "weights": {
+        "software_engineering": 1
+      },
+      "relationships": []
+    },
+    {
+      "id": "postman",
+      "name": "Postman",
+      "category": "tool",
+      "domain": "testing",
+      "aliases": [],
+      "weights": {
+        "software_engineering": 0.8
+      },
+      "relationships": []
+    },
+    {
+      "id": "jmeter",
+      "name": "JMeter",
+      "category": "tool",
+      "domain": "testing",
+      "aliases": [],
+      "weights": {
+        "software_engineering": 1
+      },
+      "relationships": []
+    },
+    {
+      "id": "appium",
+      "name": "Appium",
+      "category": "tool",
+      "domain": "testing",
+      "aliases": [],
+      "weights": {
+        "software_engineering": 1
+      },
+      "relationships": []
+    },
+    {
+      "id": "test_automation",
+      "name": "Test Automation",
+      "category": "competency",
+      "domain": "testing",
+      "aliases": [
+        "Automation Testing",
+        "Automated Testing"
+      ],
+      "weights": {
+        "software_engineering": 1
+      },
+      "relationships": [
+        {
+          "type": "broader",
+          "target": "software_testing"
+        }
+      ]
+    },
+    {
+      "id": "manual_testing",
+      "name": "Manual Testing",
+      "category": "competency",
+      "domain": "testing",
+      "aliases": [],
+      "weights": {
+        "software_engineering": 1
+      },
+      "relationships": []
+    },
+    {
+      "id": "docker",
+      "name": "Docker",
+      "category": "tool",
+      "domain": "cloud_operations",
+      "aliases": [],
+      "weights": {
+        "devops_cloud": 1.2,
+        "software_engineering": 0.3
+      },
+      "relationships": []
+    },
+    {
+      "id": "kubernetes",
+      "name": "Kubernetes",
+      "category": "tool",
+      "domain": "cloud_operations",
+      "aliases": [
+        "K8s"
+      ],
+      "weights": {
+        "devops_cloud": 1.5
+      },
+      "relationships": []
+    },
+    {
+      "id": "terraform",
+      "name": "Terraform",
+      "category": "tool",
+      "domain": "cloud_operations",
+      "aliases": [],
+      "weights": {
+        "devops_cloud": 1.5
+      },
+      "relationships": []
+    },
+    {
+      "id": "ansible",
+      "name": "Ansible",
+      "category": "tool",
+      "domain": "cloud_operations",
+      "aliases": [],
+      "weights": {
+        "devops_cloud": 1.2
+      },
+      "relationships": []
+    },
+    {
+      "id": "jenkins",
+      "name": "Jenkins",
+      "category": "tool",
+      "domain": "cloud_operations",
+      "aliases": [],
+      "weights": {
+        "devops_cloud": 1.2
+      },
+      "relationships": []
+    },
+    {
+      "id": "ci_cd",
+      "name": "CI/CD",
+      "category": "competency",
+      "domain": "cloud_operations",
+      "aliases": [
+        "CICD",
+        "CI-CD",
+        "Continuous Integration and Continuous Delivery",
+        "Continuous Integration and Continuous Deployment"
+      ],
+      "weights": {
+        "devops_cloud": 1.2,
+        "software_engineering": 0.2
+      },
+      "relationships": []
+    },
+    {
+      "id": "github_actions",
+      "name": "GitHub Actions",
+      "category": "tool",
+      "domain": "cloud_operations",
+      "aliases": [],
+      "weights": {
+        "devops_cloud": 1.2,
+        "software_engineering": 0.2
+      },
+      "relationships": []
+    },
+    {
+      "id": "gitlab_ci",
+      "name": "GitLab CI",
+      "category": "tool",
+      "domain": "cloud_operations",
+      "aliases": [
+        "GitLab CI/CD"
+      ],
+      "weights": {
+        "devops_cloud": 1.2,
+        "software_engineering": 0.2
+      },
+      "relationships": []
+    },
+    {
+      "id": "continuous_integration",
+      "name": "Continuous Integration",
+      "category": "competency",
+      "domain": "cloud_operations",
+      "aliases": [
+        "Continuous Integration (CI)"
+      ],
+      "weights": {
+        "devops_cloud": 1.2,
+        "software_engineering": 0.2
+      },
+      "relationships": []
+    },
+    {
+      "id": "aws",
+      "name": "AWS",
+      "category": "platform",
+      "domain": "cloud_operations",
+      "aliases": [
+        "Amazon Web Services"
+      ],
+      "weights": {
+        "devops_cloud": 1.2
+      },
+      "relationships": []
+    },
+    {
+      "id": "azure",
+      "name": "Azure",
+      "category": "platform",
+      "domain": "cloud_operations",
+      "aliases": [
+        "Microsoft Azure"
+      ],
+      "weights": {
+        "devops_cloud": 1.2
+      },
+      "relationships": []
+    },
+    {
+      "id": "google_cloud",
+      "name": "Google Cloud",
+      "category": "platform",
+      "domain": "cloud_operations",
+      "aliases": [
+        "GCP",
+        "Google Cloud Platform"
+      ],
+      "weights": {
+        "devops_cloud": 1.2
+      },
+      "relationships": []
+    },
+    {
+      "id": "linux",
+      "name": "Linux",
+      "category": "platform",
+      "domain": "cloud_operations",
+      "aliases": [],
+      "weights": {
+        "devops_cloud": 0.6,
+        "networking_infrastructure": 0.6
+      },
+      "relationships": []
+    },
+    {
+      "id": "ubuntu",
+      "name": "Ubuntu",
+      "category": "platform",
+      "domain": "cloud_operations",
+      "aliases": [],
+      "weights": {
+        "devops_cloud": 0.6,
+        "networking_infrastructure": 0.6
+      },
+      "relationships": []
+    },
+    {
+      "id": "centos",
+      "name": "CentOS",
+      "category": "platform",
+      "domain": "cloud_operations",
+      "aliases": [],
+      "weights": {
+        "devops_cloud": 0.6,
+        "networking_infrastructure": 0.6
+      },
+      "relationships": []
+    },
+    {
+      "id": "red_hat_enterprise_linux",
+      "name": "Red Hat Enterprise Linux",
+      "category": "platform",
+      "domain": "cloud_operations",
+      "aliases": [],
+      "weights": {
+        "devops_cloud": 0.6,
+        "networking_infrastructure": 0.6
+      },
+      "relationships": []
+    },
+    {
+      "id": "helm",
+      "name": "Helm",
+      "category": "tool",
+      "domain": "cloud_operations",
+      "aliases": [],
+      "weights": {
+        "devops_cloud": 1
+      },
+      "relationships": []
+    },
+    {
+      "id": "prometheus",
+      "name": "Prometheus",
+      "category": "tool",
+      "domain": "cloud_operations",
+      "aliases": [],
+      "weights": {
+        "devops_cloud": 1
+      },
+      "relationships": []
+    },
+    {
+      "id": "grafana",
+      "name": "Grafana",
+      "category": "tool",
+      "domain": "cloud_operations",
+      "aliases": [],
+      "weights": {
+        "devops_cloud": 1
+      },
+      "relationships": [
+        {
+          "type": "related",
+          "target": "prometheus"
+        }
+      ]
+    },
+    {
+      "id": "infrastructure_as_code",
+      "name": "Infrastructure as Code",
+      "category": "competency",
+      "domain": "cloud_operations",
+      "aliases": [
+        "IaC"
+      ],
+      "weights": {
+        "devops_cloud": 1.3
+      },
+      "relationships": []
+    },
+    {
+      "id": "aws_cloudformation",
+      "name": "AWS CloudFormation",
+      "category": "tool",
+      "domain": "cloud_operations",
+      "aliases": [],
+      "weights": {
+        "devops_cloud": 1.3
+      },
+      "relationships": []
+    },
+    {
+      "id": "bash",
+      "name": "Bash",
+      "category": "tool",
+      "domain": "cloud_operations",
+      "aliases": [],
+      "weights": {
+        "devops_cloud": 0.6,
+        "networking_infrastructure": 0.2
+      },
+      "relationships": []
+    },
+    {
+      "id": "shell_scripting",
+      "name": "Shell Scripting",
+      "category": "competency",
+      "domain": "cloud_operations",
+      "aliases": [],
+      "weights": {
+        "devops_cloud": 0.6,
+        "networking_infrastructure": 0.2
+      },
+      "relationships": []
+    },
+    {
+      "id": "siem",
+      "name": "SIEM",
+      "category": "competency",
+      "domain": "security",
+      "aliases": [
+        "Security Information and Event Management"
+      ],
+      "weights": {
+        "cybersecurity": 1.5
+      },
+      "relationships": []
+    },
+    {
+      "id": "splunk",
+      "name": "Splunk",
+      "category": "tool",
+      "domain": "security",
+      "aliases": [],
+      "weights": {
+        "cybersecurity": 1.5
+      },
+      "relationships": []
+    },
+    {
+      "id": "qradar",
+      "name": "QRadar",
+      "category": "tool",
+      "domain": "security",
+      "aliases": [
+        "IBM QRadar"
+      ],
+      "weights": {
+        "cybersecurity": 1.5
+      },
+      "relationships": []
+    },
+    {
+      "id": "penetration_testing",
+      "name": "Penetration Testing",
+      "category": "competency",
+      "domain": "security",
+      "aliases": [
+        "Pentest",
+        "Pen Testing",
+        "Penetration Tests",
+        "Penetration Test"
+      ],
+      "weights": {
+        "cybersecurity": 2
+      },
+      "relationships": []
+    },
+    {
+      "id": "owasp",
+      "name": "OWASP",
+      "category": "standard",
+      "domain": "security",
+      "aliases": [],
+      "weights": {
+        "cybersecurity": 1.5,
+        "software_engineering": 0.2
+      },
+      "relationships": []
+    },
+    {
+      "id": "vulnerability_assessment",
+      "name": "Vulnerability Assessment",
+      "category": "competency",
+      "domain": "security",
+      "aliases": [],
+      "weights": {
+        "cybersecurity": 1.5
+      },
+      "relationships": []
+    },
+    {
+      "id": "vulnerability_management",
+      "name": "Vulnerability Management",
+      "category": "competency",
+      "domain": "security",
+      "aliases": [],
+      "weights": {
+        "cybersecurity": 1.5
+      },
+      "relationships": []
+    },
+    {
+      "id": "nessus",
+      "name": "Nessus",
+      "category": "tool",
+      "domain": "security",
+      "aliases": [],
+      "weights": {
+        "cybersecurity": 1.5
+      },
+      "relationships": []
+    },
+    {
+      "id": "qualys",
+      "name": "Qualys",
+      "category": "tool",
+      "domain": "security",
+      "aliases": [],
+      "weights": {
+        "cybersecurity": 1.5
+      },
+      "relationships": []
+    },
+    {
+      "id": "metasploit",
+      "name": "Metasploit",
+      "category": "tool",
+      "domain": "security",
+      "aliases": [],
+      "weights": {
+        "cybersecurity": 1.5
+      },
+      "relationships": [
+        {
+          "type": "broader",
+          "target": "penetration_testing"
+        }
+      ]
+    },
+    {
+      "id": "burp_suite",
+      "name": "Burp Suite",
+      "category": "tool",
+      "domain": "security",
+      "aliases": [],
+      "weights": {
+        "cybersecurity": 1.5
+      },
+      "relationships": [
+        {
+          "type": "related",
+          "target": "metasploit"
+        },
+        {
+          "type": "broader",
+          "target": "application_security"
+        }
+      ]
+    },
+    {
+      "id": "kali_linux",
+      "name": "Kali Linux",
+      "category": "tool",
+      "domain": "security",
+      "aliases": [],
+      "weights": {
+        "cybersecurity": 1.5
+      },
+      "relationships": []
+    },
+    {
+      "id": "iso_27001",
+      "name": "ISO 27001",
+      "category": "standard",
+      "domain": "security",
+      "aliases": [
+        "ISO27001",
+        "ISO/IEC 27001"
+      ],
+      "weights": {
+        "cybersecurity": 1.2
+      },
+      "relationships": []
+    },
+    {
+      "id": "nist_cybersecurity_framework",
+      "name": "NIST Cybersecurity Framework",
+      "category": "standard",
+      "domain": "security",
+      "aliases": [
+        "NIST CSF"
+      ],
+      "weights": {
+        "cybersecurity": 1.2
+      },
+      "relationships": [
+        {
+          "type": "related",
+          "target": "iso_27001"
+        },
+        {
+          "type": "related",
+          "target": "nist"
+        },
+        {
+          "type": "broader",
+          "target": "nist_frameworks"
+        }
+      ]
+    },
+    {
+      "id": "soc_2",
+      "name": "SOC 2",
+      "category": "standard",
+      "domain": "security",
+      "aliases": [
+        "SOC2"
+      ],
+      "weights": {
+        "cybersecurity": 1.2
+      },
+      "relationships": []
+    },
+    {
+      "id": "incident_response",
+      "name": "Incident Response",
+      "category": "competency",
+      "domain": "security",
+      "aliases": [],
+      "weights": {
+        "cybersecurity": 1.5
+      },
+      "relationships": []
+    },
+    {
+      "id": "threat_hunting",
+      "name": "Threat Hunting",
+      "category": "competency",
+      "domain": "security",
+      "aliases": [],
+      "weights": {
+        "cybersecurity": 1.5
+      },
+      "relationships": []
+    },
+    {
+      "id": "threat_detection",
+      "name": "Threat Detection",
+      "category": "competency",
+      "domain": "security",
+      "aliases": [],
+      "weights": {
+        "cybersecurity": 1.5
+      },
+      "relationships": []
+    },
+    {
+      "id": "malware_analysis",
+      "name": "Malware Analysis",
+      "category": "competency",
+      "domain": "security",
+      "aliases": [],
+      "weights": {
+        "cybersecurity": 1.5
+      },
+      "relationships": []
+    },
+    {
+      "id": "firewall",
+      "name": "Firewall",
+      "category": "competency",
+      "domain": "security",
+      "aliases": [
+        "Firewalls"
+      ],
+      "weights": {
+        "cybersecurity": 0.6,
+        "networking_infrastructure": 0.6
+      },
+      "relationships": []
+    },
+    {
+      "id": "security_certifications",
+      "name": "Security Certifications",
+      "category": "certification",
+      "domain": "security",
+      "aliases": [],
+      "weights": {
+        "cybersecurity": 1.2
+      },
+      "relationships": []
+    },
+    {
+      "id": "ceh",
+      "name": "CEH",
+      "category": "certification",
+      "domain": "security",
+      "aliases": [],
+      "weights": {
+        "cybersecurity": 1.2
+      },
+      "relationships": []
+    },
+    {
+      "id": "cissp",
+      "name": "CISSP",
+      "category": "certification",
+      "domain": "security",
+      "aliases": [],
+      "weights": {
+        "cybersecurity": 1.2
+      },
+      "relationships": []
+    },
+    {
+      "id": "security",
+      "name": "Security+",
+      "category": "certification",
+      "domain": "security",
+      "aliases": [
+        "CompTIA Security+"
+      ],
+      "weights": {
+        "cybersecurity": 1.2
+      },
+      "relationships": []
+    },
+    {
+      "id": "iam",
+      "name": "IAM",
+      "category": "competency",
+      "domain": "security",
+      "aliases": [
+        "Identity and Access Management"
+      ],
+      "weights": {
+        "cybersecurity": 0.8,
+        "devops_cloud": 0.3
+      },
+      "relationships": []
+    },
+    {
+      "id": "cybersecurity",
+      "name": "Cybersecurity",
+      "category": "competency",
+      "domain": "security",
+      "aliases": [
+        "Cyber Security"
+      ],
+      "weights": {
+        "cybersecurity": 1.5
+      },
+      "relationships": []
+    },
+    {
+      "id": "ccna",
+      "name": "CCNA",
+      "category": "certification",
+      "domain": "networking",
+      "aliases": [
+        "Cisco Certified Network Associate"
+      ],
+      "weights": {
+        "networking_infrastructure": 1.5
+      },
+      "relationships": []
+    },
+    {
+      "id": "ccnp",
+      "name": "CCNP",
+      "category": "certification",
+      "domain": "networking",
+      "aliases": [
+        "Cisco Certified Network Professional"
+      ],
+      "weights": {
+        "networking_infrastructure": 1.5
+      },
+      "relationships": [
+        {
+          "type": "related",
+          "target": "ccna"
+        }
+      ]
+    },
+    {
+      "id": "ccie",
+      "name": "CCIE",
+      "category": "certification",
+      "domain": "networking",
+      "aliases": [
+        "Cisco Certified Internetwork Expert"
+      ],
+      "weights": {
+        "networking_infrastructure": 1.5
+      },
+      "relationships": [
+        {
+          "type": "related",
+          "target": "ccnp"
+        }
+      ]
+    },
+    {
+      "id": "cisco",
+      "name": "Cisco",
+      "category": "platform",
+      "domain": "networking",
+      "aliases": [],
+      "weights": {
+        "networking_infrastructure": 1
+      },
+      "relationships": [
+        {
+          "type": "related",
+          "target": "ccna"
+        }
+      ]
+    },
+    {
+      "id": "tcp_ip",
+      "name": "TCP/IP",
+      "category": "standard",
+      "domain": "networking",
+      "aliases": [
+        "TCP IP"
+      ],
+      "weights": {
+        "networking_infrastructure": 1
+      },
+      "relationships": []
+    },
+    {
+      "id": "ospf",
+      "name": "OSPF",
+      "category": "standard",
+      "domain": "networking",
+      "aliases": [],
+      "weights": {
+        "networking_infrastructure": 1
+      },
+      "relationships": []
+    },
+    {
+      "id": "bgp",
+      "name": "BGP",
+      "category": "standard",
+      "domain": "networking",
+      "aliases": [],
+      "weights": {
+        "networking_infrastructure": 1
+      },
+      "relationships": []
+    },
+    {
+      "id": "routing_switching",
+      "name": "Routing & Switching",
+      "category": "competency",
+      "domain": "networking",
+      "aliases": [
+        "Routing and Switching",
+        "Switching and Routing"
+      ],
+      "weights": {
+        "networking_infrastructure": 1
+      },
+      "relationships": []
+    },
+    {
+      "id": "vlan",
+      "name": "VLAN",
+      "category": "standard",
+      "domain": "networking",
+      "aliases": [
+        "VLANs",
+        "Virtual LAN"
+      ],
+      "weights": {
+        "networking_infrastructure": 1
+      },
+      "relationships": [
+        {
+          "type": "related",
+          "target": "network_security"
+        }
+      ]
+    },
+    {
+      "id": "active_directory",
+      "name": "Active Directory",
+      "category": "tool",
+      "domain": "networking",
+      "aliases": [],
+      "weights": {
+        "networking_infrastructure": 1
+      },
+      "relationships": []
+    },
+    {
+      "id": "group_policy",
+      "name": "Group Policy",
+      "category": "competency",
+      "domain": "networking",
+      "aliases": [],
+      "weights": {
+        "networking_infrastructure": 1
+      },
+      "relationships": []
+    },
+    {
+      "id": "dns_dhcp",
+      "name": "DNS/DHCP",
+      "category": "standard",
+      "domain": "networking",
+      "aliases": [],
+      "weights": {
+        "networking_infrastructure": 0.8
+      },
+      "relationships": []
+    },
+    {
+      "id": "dns",
+      "name": "DNS",
+      "category": "standard",
+      "domain": "networking",
+      "aliases": [
+        "Domain Name System"
+      ],
+      "weights": {
+        "networking_infrastructure": 0.8
+      },
+      "relationships": []
+    },
+    {
+      "id": "dhcp",
+      "name": "DHCP",
+      "category": "standard",
+      "domain": "networking",
+      "aliases": [
+        "Dynamic Host Configuration Protocol"
+      ],
+      "weights": {
+        "networking_infrastructure": 0.8
+      },
+      "relationships": []
+    },
+    {
+      "id": "vpn",
+      "name": "VPN",
+      "category": "competency",
+      "domain": "networking",
+      "aliases": [
+        "Virtual Private Network"
+      ],
+      "weights": {
+        "networking_infrastructure": 0.6,
+        "cybersecurity": 0.3
+      },
+      "relationships": []
+    },
+    {
+      "id": "windows_server",
+      "name": "Windows Server",
+      "category": "platform",
+      "domain": "networking",
+      "aliases": [],
+      "weights": {
+        "networking_infrastructure": 1
+      },
+      "relationships": []
+    },
+    {
+      "id": "network_monitoring",
+      "name": "Network Monitoring",
+      "category": "competency",
+      "domain": "networking",
+      "aliases": [],
+      "weights": {
+        "networking_infrastructure": 1
+      },
+      "relationships": []
+    },
+    {
+      "id": "nagios",
+      "name": "Nagios",
+      "category": "tool",
+      "domain": "networking",
+      "aliases": [],
+      "weights": {
+        "networking_infrastructure": 1
+      },
+      "relationships": []
+    },
+    {
+      "id": "zabbix",
+      "name": "Zabbix",
+      "category": "tool",
+      "domain": "networking",
+      "aliases": [],
+      "weights": {
+        "networking_infrastructure": 1
+      },
+      "relationships": []
+    },
+    {
+      "id": "solarwinds",
+      "name": "SolarWinds",
+      "category": "tool",
+      "domain": "networking",
+      "aliases": [],
+      "weights": {
+        "networking_infrastructure": 1
+      },
+      "relationships": []
+    },
+    {
+      "id": "prtg",
+      "name": "PRTG",
+      "category": "tool",
+      "domain": "networking",
+      "aliases": [],
+      "weights": {
+        "networking_infrastructure": 1
+      },
+      "relationships": []
+    },
+    {
+      "id": "mikrotik",
+      "name": "MikroTik",
+      "category": "platform",
+      "domain": "networking",
+      "aliases": [],
+      "weights": {
+        "networking_infrastructure": 1,
+        "cybersecurity": 0.3
+      },
+      "relationships": []
+    },
+    {
+      "id": "juniper",
+      "name": "Juniper",
+      "category": "platform",
+      "domain": "networking",
+      "aliases": [
+        "Juniper Networks"
+      ],
+      "weights": {
+        "networking_infrastructure": 1,
+        "cybersecurity": 0.3
+      },
+      "relationships": [
+        {
+          "type": "related",
+          "target": "mikrotik"
+        }
+      ]
+    },
+    {
+      "id": "fortinet",
+      "name": "Fortinet",
+      "category": "platform",
+      "domain": "networking",
+      "aliases": [],
+      "weights": {
+        "networking_infrastructure": 1,
+        "cybersecurity": 0.3
+      },
+      "relationships": []
+    },
+    {
+      "id": "fortigate",
+      "name": "FortiGate",
+      "category": "tool",
+      "domain": "networking",
+      "aliases": [],
+      "weights": {
+        "networking_infrastructure": 1,
+        "cybersecurity": 0.3
+      },
+      "relationships": []
+    },
+    {
+      "id": "vmware",
+      "name": "VMware",
+      "category": "platform",
+      "domain": "networking",
+      "aliases": [],
+      "weights": {
+        "networking_infrastructure": 0.8,
+        "devops_cloud": 0.4
+      },
+      "relationships": []
+    },
+    {
+      "id": "hyper_v",
+      "name": "Hyper-V",
+      "category": "tool",
+      "domain": "networking",
+      "aliases": [],
+      "weights": {
+        "networking_infrastructure": 0.8,
+        "devops_cloud": 0.4
+      },
+      "relationships": []
+    },
+    {
+      "id": "virtualization",
+      "name": "Virtualization",
+      "category": "competency",
+      "domain": "networking",
+      "aliases": [
+        "Virtualisation"
+      ],
+      "weights": {
+        "networking_infrastructure": 0.8,
+        "devops_cloud": 0.4
+      },
+      "relationships": []
+    },
+    {
+      "id": "hardware_support",
+      "name": "Hardware Support",
+      "category": "competency",
+      "domain": "networking",
+      "aliases": [],
+      "weights": {
+        "networking_infrastructure": 1
+      },
+      "relationships": []
+    },
+    {
+      "id": "help_desk",
+      "name": "Help Desk",
+      "category": "competency",
+      "domain": "networking",
+      "aliases": [
+        "Helpdesk"
+      ],
+      "weights": {
+        "networking_infrastructure": 1
+      },
+      "relationships": []
+    },
+    {
+      "id": "desktop_support",
+      "name": "Desktop Support",
+      "category": "competency",
+      "domain": "networking",
+      "aliases": [],
+      "weights": {
+        "networking_infrastructure": 1
+      },
+      "relationships": []
+    },
+    {
+      "id": "technical_support",
+      "name": "Technical Support",
+      "category": "competency",
+      "domain": "networking",
+      "aliases": [],
+      "weights": {
+        "networking_infrastructure": 1
+      },
+      "relationships": []
+    },
+    {
+      "id": "microsoft_365",
+      "name": "Microsoft 365",
+      "category": "platform",
+      "domain": "networking",
+      "aliases": [
+        "M365"
+      ],
+      "weights": {
+        "networking_infrastructure": 0.5
+      },
+      "relationships": []
+    },
+    {
+      "id": "office_365",
+      "name": "Office 365",
+      "category": "platform",
+      "domain": "networking",
+      "aliases": [
+        "O365"
+      ],
+      "weights": {
+        "networking_infrastructure": 0.5
+      },
+      "relationships": []
+    },
+    {
+      "id": "pandas",
+      "name": "Pandas",
+      "category": "framework",
+      "domain": "data_ai",
+      "aliases": [],
+      "weights": {
+        "data_ai": 1
+      },
+      "relationships": []
+    },
+    {
+      "id": "numpy",
+      "name": "NumPy",
+      "category": "framework",
+      "domain": "data_ai",
+      "aliases": [],
+      "weights": {
+        "data_ai": 1
+      },
+      "relationships": []
+    },
+    {
+      "id": "scikit_learn",
+      "name": "scikit-learn",
+      "category": "framework",
+      "domain": "data_ai",
+      "aliases": [
+        "sklearn"
+      ],
+      "weights": {
+        "data_ai": 1.2
+      },
+      "relationships": []
+    },
+    {
+      "id": "tensorflow",
+      "name": "TensorFlow",
+      "category": "framework",
+      "domain": "data_ai",
+      "aliases": [],
+      "weights": {
+        "data_ai": 1.5
+      },
+      "relationships": []
+    },
+    {
+      "id": "pytorch",
+      "name": "PyTorch",
+      "category": "framework",
+      "domain": "data_ai",
+      "aliases": [],
+      "weights": {
+        "data_ai": 1.5
+      },
+      "relationships": []
+    },
+    {
+      "id": "keras",
+      "name": "Keras",
+      "category": "framework",
+      "domain": "data_ai",
+      "aliases": [],
+      "weights": {
+        "data_ai": 1.2
+      },
+      "relationships": []
+    },
+    {
+      "id": "machine_learning",
+      "name": "Machine Learning",
+      "category": "competency",
+      "domain": "data_ai",
+      "aliases": [
+        "ML"
+      ],
+      "weights": {
+        "data_ai": 2
+      },
+      "relationships": [
+        {
+          "type": "broader",
+          "target": "artificial_intelligence"
+        }
+      ],
+      "match": "uppercase"
+    },
+    {
+      "id": "deep_learning",
+      "name": "Deep Learning",
+      "category": "competency",
+      "domain": "data_ai",
+      "aliases": [],
+      "weights": {
+        "data_ai": 1.5
+      },
+      "relationships": [
+        {
+          "type": "broader",
+          "target": "machine_learning"
+        }
+      ]
+    },
+    {
+      "id": "neural_networks",
+      "name": "Neural Networks",
+      "category": "competency",
+      "domain": "data_ai",
+      "aliases": [
+        "Neural Network"
+      ],
+      "weights": {
+        "data_ai": 1.5
+      },
+      "relationships": [
+        {
+          "type": "related",
+          "target": "deep_learning"
+        }
+      ]
+    },
+    {
+      "id": "nlp",
+      "name": "NLP",
+      "category": "competency",
+      "domain": "data_ai",
+      "aliases": [
+        "Natural Language Processing"
+      ],
+      "weights": {
+        "data_ai": 1.5
+      },
+      "relationships": []
+    },
+    {
+      "id": "computer_vision",
+      "name": "Computer Vision",
+      "category": "competency",
+      "domain": "data_ai",
+      "aliases": [],
+      "weights": {
+        "data_ai": 1.5
+      },
+      "relationships": []
+    },
+    {
+      "id": "opencv",
+      "name": "OpenCV",
+      "category": "framework",
+      "domain": "data_ai",
+      "aliases": [],
+      "weights": {
+        "data_ai": 1.5
+      },
+      "relationships": []
+    },
+    {
+      "id": "llm",
+      "name": "LLM",
+      "category": "competency",
+      "domain": "data_ai",
+      "aliases": [
+        "LLMs",
+        "Large Language Model",
+        "Large Language Models"
+      ],
+      "weights": {
+        "data_ai": 1.5
+      },
+      "relationships": [
+        {
+          "type": "broader",
+          "target": "artificial_intelligence"
+        }
+      ]
+    },
+    {
+      "id": "generative_ai",
+      "name": "Generative AI",
+      "category": "competency",
+      "domain": "data_ai",
+      "aliases": [
+        "GenAI",
+        "Generative Artificial Intelligence"
+      ],
+      "weights": {
+        "data_ai": 1.5
+      },
+      "relationships": []
+    },
+    {
+      "id": "langchain",
+      "name": "LangChain",
+      "category": "framework",
+      "domain": "data_ai",
+      "aliases": [],
+      "weights": {
+        "data_ai": 1.5
+      },
+      "relationships": []
+    },
+    {
+      "id": "rag",
+      "name": "RAG",
+      "category": "competency",
+      "domain": "data_ai",
+      "aliases": [
+        "Retrieval Augmented Generation",
+        "Retrieval-Augmented Generation"
+      ],
+      "weights": {
+        "data_ai": 1.2
+      },
+      "relationships": []
+    },
+    {
+      "id": "vector_database",
+      "name": "Vector Database",
+      "category": "competency",
+      "domain": "data_ai",
+      "aliases": [
+        "Vector Databases"
+      ],
+      "weights": {
+        "data_ai": 1.2
+      },
+      "relationships": []
+    },
+    {
+      "id": "power_bi",
+      "name": "Power BI",
+      "category": "tool",
+      "domain": "data_ai",
+      "aliases": [
+        "PowerBI"
+      ],
+      "weights": {
+        "data_ai": 1.5
+      },
+      "relationships": []
+    },
+    {
+      "id": "tableau",
+      "name": "Tableau",
+      "category": "tool",
+      "domain": "data_ai",
+      "aliases": [],
+      "weights": {
+        "data_ai": 1.5
+      },
+      "relationships": []
+    },
+    {
+      "id": "spark",
+      "name": "Spark",
+      "category": "tool",
+      "domain": "data_ai",
+      "aliases": [
+        "Apache Spark"
+      ],
+      "weights": {
+        "data_ai": 1.5
+      },
+      "relationships": []
+    },
+    {
+      "id": "pyspark",
+      "name": "PySpark",
+      "category": "tool",
+      "domain": "data_ai",
+      "aliases": [],
+      "weights": {
+        "data_ai": 1.5
+      },
+      "relationships": [
+        {
+          "type": "related",
+          "target": "spark"
+        }
+      ]
+    },
+    {
+      "id": "hadoop",
+      "name": "Hadoop",
+      "category": "tool",
+      "domain": "data_ai",
+      "aliases": [],
+      "weights": {
+        "data_ai": 1.5
+      },
+      "relationships": []
+    },
+    {
+      "id": "airflow",
+      "name": "Airflow",
+      "category": "tool",
+      "domain": "data_ai",
+      "aliases": [
+        "Apache Airflow"
+      ],
+      "weights": {
+        "data_ai": 1.2
+      },
+      "relationships": [
+        {
+          "type": "broader",
+          "target": "data_engineering"
+        }
+      ]
+    },
+    {
+      "id": "dbt",
+      "name": "dbt",
+      "category": "tool",
+      "domain": "data_ai",
+      "aliases": [],
+      "weights": {
+        "data_ai": 1.2
+      },
+      "relationships": [
+        {
+          "type": "related",
+          "target": "airflow"
+        },
+        {
+          "type": "broader",
+          "target": "data_engineering"
+        }
+      ]
+    },
+    {
+      "id": "etl",
+      "name": "ETL",
+      "category": "competency",
+      "domain": "data_ai",
+      "aliases": [
+        "Extract Transform Load",
+        "Extract, Transform, Load"
+      ],
+      "weights": {
+        "data_ai": 1.5
+      },
+      "relationships": []
+    },
+    {
+      "id": "data_pipelines",
+      "name": "Data Pipelines",
+      "category": "competency",
+      "domain": "data_ai",
+      "aliases": [
+        "Data Pipeline"
+      ],
+      "weights": {
+        "data_ai": 1.5
+      },
+      "relationships": []
+    },
+    {
+      "id": "data_warehousing",
+      "name": "Data Warehousing",
+      "category": "competency",
+      "domain": "data_ai",
+      "aliases": [
+        "Data Warehouse"
+      ],
+      "weights": {
+        "data_ai": 1.5
+      },
+      "relationships": []
+    },
+    {
+      "id": "snowflake",
+      "name": "Snowflake",
+      "category": "tool",
+      "domain": "data_ai",
+      "aliases": [],
+      "weights": {
+        "data_ai": 1.5
+      },
+      "relationships": []
+    },
+    {
+      "id": "bigquery",
+      "name": "BigQuery",
+      "category": "tool",
+      "domain": "data_ai",
+      "aliases": [],
+      "weights": {
+        "data_ai": 1.5
+      },
+      "relationships": []
+    },
+    {
+      "id": "redshift",
+      "name": "Redshift",
+      "category": "tool",
+      "domain": "data_ai",
+      "aliases": [],
+      "weights": {
+        "data_ai": 1.5
+      },
+      "relationships": []
+    },
+    {
+      "id": "databricks",
+      "name": "Databricks",
+      "category": "platform",
+      "domain": "data_ai",
+      "aliases": [],
+      "weights": {
+        "data_ai": 1.5
+      },
+      "relationships": []
+    },
+    {
+      "id": "kafka",
+      "name": "Kafka",
+      "category": "tool",
+      "domain": "data_ai",
+      "aliases": [],
+      "weights": {
+        "data_ai": 0.7,
+        "software_engineering": 0.3
+      },
+      "relationships": []
+    },
+    {
+      "id": "data_analysis",
+      "name": "Data Analysis",
+      "category": "competency",
+      "domain": "data_ai",
+      "aliases": [],
+      "weights": {
+        "data_ai": 1
+      },
+      "relationships": []
+    },
+    {
+      "id": "statistics",
+      "name": "Statistics",
+      "category": "competency",
+      "domain": "data_ai",
+      "aliases": [],
+      "weights": {
+        "data_ai": 1
+      },
+      "relationships": []
+    },
+    {
+      "id": "data_visualization",
+      "name": "Data Visualization",
+      "category": "competency",
+      "domain": "data_ai",
+      "aliases": [
+        "Data Visualisation"
+      ],
+      "weights": {
+        "data_ai": 1
+      },
+      "relationships": []
+    },
+    {
+      "id": "c",
+      "name": "C",
+      "category": "language",
+      "domain": "programming",
+      "aliases": [
+        "C Language",
+        "C Programming"
+      ],
+      "weights": {},
+      "relationships": [],
+      "match": "short_language"
+    },
+    {
+      "id": "r_language",
+      "name": "R",
+      "category": "language",
+      "domain": "programming",
+      "aliases": [
+        "R Language",
+        "R Programming"
+      ],
+      "weights": {},
+      "relationships": [],
+      "match": "short_language"
+    },
+    {
+      "id": "rust",
+      "name": "Rust",
+      "category": "language",
+      "domain": "programming",
+      "aliases": [],
+      "weights": {},
+      "relationships": []
+    },
+    {
+      "id": "version_control",
+      "name": "Version Control",
+      "category": "competency",
+      "domain": "programming",
+      "aliases": [
+        "Source Control"
+      ],
+      "weights": {},
+      "relationships": []
+    },
+    {
+      "id": "software_testing",
+      "name": "Software Testing",
+      "category": "competency",
+      "domain": "testing",
+      "aliases": [],
+      "weights": {},
+      "relationships": [
+        {
+          "type": "narrower",
+          "target": "manual_testing"
+        }
+      ]
+    },
+    {
+      "id": "software_architecture",
+      "name": "Software Architecture",
+      "category": "competency",
+      "domain": "programming",
+      "aliases": [],
+      "weights": {},
+      "relationships": []
+    },
+    {
+      "id": "docker_compose",
+      "name": "Docker Compose",
+      "category": "tool",
+      "domain": "cloud_operations",
+      "aliases": [],
+      "weights": {},
+      "relationships": [
+        {
+          "type": "related",
+          "target": "docker"
+        }
+      ]
+    },
+    {
+      "id": "opentelemetry",
+      "name": "OpenTelemetry",
+      "category": "tool",
+      "domain": "cloud_operations",
+      "aliases": [],
+      "weights": {},
+      "relationships": [
+        {
+          "type": "related",
+          "target": "prometheus"
+        }
+      ]
+    },
+    {
+      "id": "nist",
+      "name": "NIST",
+      "category": "platform",
+      "domain": "security",
+      "aliases": [
+        "National Institute of Standards and Technology"
+      ],
+      "weights": {},
+      "relationships": []
+    },
+    {
+      "id": "network_security",
+      "name": "Network Security",
+      "category": "competency",
+      "domain": "security",
+      "aliases": [],
+      "weights": {},
+      "relationships": []
+    },
+    {
+      "id": "application_security",
+      "name": "Application Security",
+      "category": "competency",
+      "domain": "security",
+      "aliases": [],
+      "weights": {},
+      "relationships": []
+    },
+    {
+      "id": "digital_forensics",
+      "name": "Digital Forensics",
+      "category": "competency",
+      "domain": "security",
+      "aliases": [],
+      "weights": {},
+      "relationships": []
+    },
+    {
+      "id": "cryptography",
+      "name": "Cryptography",
+      "category": "competency",
+      "domain": "security",
+      "aliases": [],
+      "weights": {},
+      "relationships": []
+    },
+    {
+      "id": "routing",
+      "name": "Routing",
+      "category": "competency",
+      "domain": "networking",
+      "aliases": [],
+      "weights": {},
+      "relationships": [
+        {
+          "type": "broader",
+          "target": "routing_switching"
+        }
+      ]
+    },
+    {
+      "id": "switching",
+      "name": "Switching",
+      "category": "competency",
+      "domain": "networking",
+      "aliases": [],
+      "weights": {},
+      "relationships": [
+        {
+          "type": "broader",
+          "target": "routing_switching"
+        }
+      ]
+    },
+    {
+      "id": "network_automation",
+      "name": "Network Automation",
+      "category": "competency",
+      "domain": "networking",
+      "aliases": [],
+      "weights": {},
+      "relationships": []
+    },
+    {
+      "id": "networking",
+      "name": "Networking",
+      "category": "competency",
+      "domain": "networking",
+      "aliases": [],
+      "weights": {},
+      "relationships": []
+    },
+    {
+      "id": "wireshark",
+      "name": "Wireshark",
+      "category": "tool",
+      "domain": "networking",
+      "aliases": [],
+      "weights": {},
+      "relationships": []
+    },
+    {
+      "id": "artificial_intelligence",
+      "name": "Artificial Intelligence",
+      "category": "competency",
+      "domain": "data_ai",
+      "aliases": [
+        "AI"
+      ],
+      "weights": {},
+      "relationships": [],
+      "match": "uppercase"
+    },
+    {
+      "id": "mlops",
+      "name": "MLOps",
+      "category": "competency",
+      "domain": "data_ai",
+      "aliases": [
+        "ML Ops",
+        "Machine Learning Operations"
+      ],
+      "weights": {},
+      "relationships": []
+    },
+    {
+      "id": "github_copilot",
+      "name": "GitHub Copilot",
+      "category": "tool",
+      "domain": "ai_development",
+      "aliases": [],
+      "weights": {},
+      "relationships": [
+        {
+          "type": "related",
+          "target": "github"
+        },
+        {
+          "type": "broader",
+          "target": "ai_assisted_coding"
+        }
+      ]
+    },
+    {
+      "id": "chatgpt",
+      "name": "ChatGPT",
+      "category": "tool",
+      "domain": "ai_development",
+      "aliases": [],
+      "weights": {},
+      "relationships": []
+    },
+    {
+      "id": "cursor",
+      "name": "Cursor",
+      "category": "tool",
+      "domain": "ai_development",
+      "aliases": [],
+      "weights": {},
+      "relationships": [
+        {
+          "type": "broader",
+          "target": "ai_assisted_coding"
+        }
+      ]
+    },
+    {
+      "id": "ai_assisted_coding",
+      "name": "AI-assisted Coding",
+      "category": "competency",
+      "domain": "ai_development",
+      "aliases": [
+        "AI Assisted Coding"
+      ],
+      "weights": {},
+      "relationships": [
+        {
+          "type": "broader",
+          "target": "ai_assisted_development"
+        }
+      ]
+    },
+    {
+      "id": "prompt_engineering",
+      "name": "Prompt Engineering",
+      "category": "competency",
+      "domain": "ai_development",
+      "aliases": [],
+      "weights": {},
+      "relationships": []
+    },
+    {
+      "id": "ai_output_verification",
+      "name": "AI Output Verification",
+      "category": "competency",
+      "domain": "ai_development",
+      "aliases": [],
+      "weights": {},
+      "relationships": [
+        {
+          "type": "related",
+          "target": "software_testing"
+        }
+      ]
+    },
+    {
+      "id": "communication",
+      "name": "Communication",
+      "category": "competency",
+      "domain": "professional",
+      "aliases": [],
+      "weights": {},
+      "relationships": []
+    },
+    {
+      "id": "teamwork",
+      "name": "Teamwork",
+      "category": "competency",
+      "domain": "professional",
+      "aliases": [],
+      "weights": {},
+      "relationships": []
+    },
+    {
+      "id": "problem_solving",
+      "name": "Problem-solving",
+      "category": "competency",
+      "domain": "professional",
+      "aliases": [
+        "Problem Solving"
+      ],
+      "weights": {},
+      "relationships": []
+    },
+    {
+      "id": "critical_thinking",
+      "name": "Critical Thinking",
+      "category": "competency",
+      "domain": "professional",
+      "aliases": [],
+      "weights": {},
+      "relationships": []
+    },
+    {
+      "id": "documentation",
+      "name": "Documentation",
+      "category": "competency",
+      "domain": "professional",
+      "aliases": [],
+      "weights": {},
+      "relationships": []
+    },
+    {
+      "id": "agile",
+      "name": "Agile",
+      "category": "competency",
+      "domain": "professional",
+      "aliases": [
+        "Agile Development"
+      ],
+      "weights": {},
+      "relationships": []
+    },
+    {
+      "id": "scrum",
+      "name": "Scrum",
+      "category": "competency",
+      "domain": "professional",
+      "aliases": [],
+      "weights": {},
+      "relationships": []
+    },
+    {
+      "id": "project_management",
+      "name": "Project Management",
+      "category": "competency",
+      "domain": "professional",
+      "aliases": [],
+      "weights": {},
+      "relationships": []
+    },
+    {
+      "id": "nginx",
+      "name": "Nginx",
+      "category": "tool",
+      "domain": "networking",
+      "aliases": [],
+      "weights": {},
+      "relationships": []
+    },
+    {
+      "id": "rabbitmq",
+      "name": "RabbitMQ",
+      "category": "tool",
+      "domain": "data_ai",
+      "aliases": [],
+      "weights": {},
+      "relationships": []
+    },
+    {
+      "id": "jira",
+      "name": "Jira",
+      "category": "tool",
+      "domain": "professional",
+      "aliases": [],
+      "weights": {},
+      "relationships": []
+    },
+    {
+      "id": "data_engineering",
+      "name": "Data Engineering",
+      "category": "competency",
+      "domain": "data_ai",
+      "aliases": [],
+      "weights": {},
+      "relationships": []
+    },
+    {
+      "id": "quality_assurance",
+      "name": "Quality Assurance",
+      "category": "competency",
+      "domain": "testing",
+      "aliases": [
+        "QA"
+      ],
+      "weights": {},
+      "relationships": []
+    },
+    {
+      "id": "unit_testing",
+      "name": "Unit Testing",
+      "category": "competency",
+      "domain": "testing",
+      "aliases": [],
+      "weights": {},
+      "relationships": [
+        {
+          "type": "broader",
+          "target": "software_testing"
+        }
+      ]
+    },
+    {
+      "id": "nist_frameworks",
+      "name": "NIST Frameworks",
+      "category": "standard",
+      "domain": "security",
+      "aliases": [
+        "NIST Framework"
+      ],
+      "weights": {
+        "cybersecurity": 1.2
+      },
+      "relationships": [
+        {
+          "type": "related",
+          "target": "nist"
+        }
+      ]
+    },
+    {
+      "id": "ai_assisted_development",
+      "name": "AI-assisted Development",
+      "category": "competency",
+      "domain": "ai_development",
+      "aliases": [
+        "AI Assisted Development"
+      ],
+      "weights": {},
+      "relationships": []
+    },
+    {
+      "id": "helm_charts",
+      "name": "Helm Charts",
+      "category": "competency",
+      "domain": "cloud_operations",
+      "aliases": [
+        "Helm Chart"
+      ],
+      "weights": {
+        "devops_cloud": 1
+      },
+      "relationships": [
+        {
+          "type": "related",
+          "target": "helm"
+        }
+      ]
+    },
+    {
+      "id": "data_analytics",
+      "name": "Data Analytics",
+      "category": "competency",
+      "domain": "data_ai",
+      "aliases": [],
+      "weights": {
+        "data_ai": 1
+      },
+      "relationships": [
+        {
+          "type": "related",
+          "target": "data_analysis"
+        }
+      ]
+    }
+  ]
+}

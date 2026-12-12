@@ -78,7 +78,7 @@ paths:
                     items:
                       type: object
                       required: [skill, count]
-                      properties: {skill: {type: string, description: "canonical name from classifier/skills.py"}, count: {type: integer}}
+                      properties: {skill: {type: string, description: "stored skill display label"}, count: {type: integer}}
   /api/v1/analytics/demand-trend:
     get:
       summary: Monthly counts for one cluster OR one skill

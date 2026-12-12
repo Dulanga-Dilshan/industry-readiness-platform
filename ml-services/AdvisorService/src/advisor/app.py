@@ -11,6 +11,7 @@ from pathlib import Path
 
 import httpx
 
+from irp_taxonomy import active
 from ml_common.embeddings.base import Embedder
 from ml_common.embeddings.fake import FakeEmbedder
 from ml_common.embeddings.registry import build_embedder
@@ -110,6 +111,7 @@ class AdvisorApp:
         glossary = self.skill_glossary = load_glossary(settings.glossary_path)
         self.known_terms = {g.lower() for g in glossary}
         self.spell = SpellCorrector(glossary)
+        self.spell.add_terms(active().aliases)
         self._add_spell_terms()
         lim = self.rc.get("limits", default={})
         self.limiter = RateLimiter(lim.get("per_user_per_10min", 20), 600, lim.get("global_per_day", 2000))

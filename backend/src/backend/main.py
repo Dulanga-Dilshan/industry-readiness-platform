@@ -18,6 +18,8 @@ from proto import advisor_pb2_grpc
 from services.auth_service import seed_admin
 from services.grpc.advisor_client import AdvisorClient, AdvisorUnavailable
 from services.grpc.market_server import MarketDataServicer
+from services.grpc.job_index_server import JobIndexServicer
+from proto import jobs_pb2_grpc
 from services.grpc.scraper_client import ScraperClient
 from services.health_service import HealthService
 from services.settings_service import SettingsService
@@ -64,6 +66,9 @@ async def lifespan(app: FastAPI):
     market_grpc = grpc.aio.server()
     advisor_pb2_grpc.add_MarketDataServiceServicer_to_server(
         MarketDataServicer(session_factory, settings.advisor_service_secret), market_grpc
+    )
+    jobs_pb2_grpc.add_JobIndexServiceServicer_to_server(
+        JobIndexServicer(session_factory, settings.scraper_job_index_secret), market_grpc
     )
     try:
         market_grpc.add_insecure_port(settings.market_grpc_bind)

@@ -9,6 +9,7 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 
 import grpc
+from google.protobuf.json_format import MessageToDict
 from grpc_health.v1 import health_pb2, health_pb2_grpc
 
 from proto import jobs_pb2, jobs_pb2_grpc
@@ -36,6 +37,8 @@ class ScrapedJob:
     confidence: float
     skills: list[str] = field(default_factory=list)
     company_logo_url: str = ""
+    duplicate_candidate_keys: tuple[str, ...] = ()
+    evidence: dict | None = None
 
 
 @dataclass
@@ -44,6 +47,12 @@ class ScrapeSummary:
     new_jobs: int = 0
     counts: dict[str, int] = field(default_factory=dict)
     errors: dict[str, str] = field(default_factory=dict)
+    job_index_status: str = ""
+    diagnostics: dict[str, dict] = field(default_factory=dict)
+    taxonomy_version: str = ""
+    taxonomy_fingerprint: str = ""
+    classifier_version: str = ""
+    extraction_version: str = ""
 
 
 def _ts(msg, field_name: str) -> datetime | None:
@@ -59,6 +68,8 @@ def _job(msg: jobs_pb2.ClassifiedJob) -> ScrapedJob:
         posted_at=_ts(msg, "posted_at"), scraped_at=_ts(msg, "scraped_at"), is_new=msg.is_new,
         cluster=msg.cluster, confidence=msg.confidence, skills=list(msg.skills),
         company_logo_url=msg.company_logo_url,
+        duplicate_candidate_keys=tuple(msg.duplicate_candidate_keys),
+        evidence=MessageToDict(msg.evidence, preserving_proto_field_name=True) if msg.HasField("evidence") else None,
     )
 
 
@@ -67,7 +78,8 @@ class ScraperUnavailable(Exception):
 
 
 class ScraperClient:
-    def __init__(self, target: str, *, retries: int = 3, backoff_seconds: float = 2.0) -> None:
+    def __init__(self, target: str, *, retries: int = 3, backoff_seconds: float = 2.0,
+                 use_job_index: bool = False) -> None:
         self._channel = grpc.aio.insecure_channel(
             target,
             options=[
@@ -79,6 +91,7 @@ class ScraperClient:
         self._health = health_pb2_grpc.HealthStub(self._channel)
         self._retries = retries
         self._backoff = backoff_seconds
+        self._use_job_index = use_job_index
 
     async def close(self) -> None:
         await self._channel.close()
@@ -118,7 +131,8 @@ class ScraperClient:
 
     async def _scrape_once(self, known_keys, max_age_days, sources, limit, timeout):
         request = jobs_pb2.ScrapeLatestRequest(
-            sources=sources or [], known_keys=known_keys, limit=limit, max_age_days=max_age_days
+            sources=sources or [], known_keys=known_keys, limit=limit, max_age_days=max_age_days,
+            use_job_index=self._use_job_index,
         )
         jobs: list[ScrapedJob] = []
         summary: ScrapeSummary | None = None
@@ -128,7 +142,18 @@ class ScraperClient:
                 jobs.append(_job(event.job))
             elif kind == "summary":
                 s = event.summary
-                summary = ScrapeSummary(s.total, s.new_jobs, dict(s.counts), dict(s.errors))
+                summary = ScrapeSummary(
+                    s.total, s.new_jobs, dict(s.counts), dict(s.errors), s.job_index_status,
+                    {name: MessageToDict(data, preserving_proto_field_name=True)
+                     for name, data in s.diagnostics.items()}, s.taxonomy_version, s.taxonomy_fingerprint,
+                    s.classifier_version, s.extraction_version,
+                )
+                if self._use_job_index:
+                    if s.job_index_status == "complete":
+                        log.info("Advisory job index complete: %d of %d jobs had hints",
+                                 sum(bool(job.duplicate_candidate_keys) for job in jobs), len(jobs))
+                    else:
+                        log.warning("Advisory job index status: %s", s.job_index_status or "unsupported by scraper")
         if summary is None:
             raise ScraperUnavailable("stream ended without a summary")
         return jobs, summary

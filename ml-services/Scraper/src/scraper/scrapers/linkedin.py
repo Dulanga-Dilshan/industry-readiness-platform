@@ -15,12 +15,13 @@ Usage (everything is a default argument of run()):
 import asyncio
 import heapq
 import re
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
+from email.utils import parsedate_to_datetime
 
 import aiohttp
 from bs4 import BeautifulSoup
 
-from ..models import Job
+from ..models import Job, SourceCollectionError, SourceJobs, SourceRecords, parse_dt, public_link
 
 SEARCH_API = "https://www.linkedin.com/jobs-guest/jobs/api/seeMoreJobPostings/search"
 DETAIL_API = "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/{job_id}"
@@ -100,7 +101,9 @@ ID_PATTERN = re.compile(r"(\d{6,})")
 def extract_job_id(card, link):
     urn_holder = card.find(attrs={"data-entity-urn": True})
     if urn_holder:
-        return urn_holder["data-entity-urn"].split(":")[-1]
+        identifier = urn_holder["data-entity-urn"].split(":")[-1]
+        if re.fullmatch(r"[0-9]{1,30}", identifier):
+            return identifier
     match = ID_PATTERN.findall(link.split("?")[0])
     return match[-1] if match else None
 
@@ -116,19 +119,23 @@ def parse_search_page(html):
         if not link_el:
             continue
 
-        link = link_el["href"].split("?")[0]
-        job_id = extract_job_id(card, link_el["href"])
+        candidate = public_link(link_el["href"].split("?")[0], "https://www.linkedin.com",
+                                ("linkedin.com", "www.linkedin.com", "lk.linkedin.com"))
+        job_id = extract_job_id(card, candidate if candidate and "/jobs/view/" in candidate else "")
         if not job_id:
             continue
+        link = candidate if candidate and "/jobs/view/" in candidate else f"https://www.linkedin.com/jobs/view/{job_id}/"
 
         title_el = card.find("h3", class_="base-search-card__title")
+        if not title_el or not title_el.get_text(strip=True):
+            continue
         company_el = card.find("h4", class_="base-search-card__subtitle")
         location_el = card.find("span", class_="job-search-card__location")
         time_el = card.find("time")
 
         jobs.append(
             {
-                "id": int(job_id) if job_id.isdigit() else job_id,
+                "id": int(job_id),
                 "title": title_el.get_text(strip=True) if title_el else None,
                 "company": company_el.get_text(strip=True) if company_el else None,
                 "location": location_el.get_text(strip=True) if location_el else None,
@@ -160,13 +167,26 @@ async def fetch_text(session, sem, url, params=None):
                 async with session.get(url, params=params) as resp:
                     if resp.status == 200:
                         return await resp.text()
-                    if resp.status not in (429, 500, 502, 503, 504, 999):
+                    if resp.status not in (429, 500, 502, 503, 504):
                         return None
                     retry_after = resp.headers.get("Retry-After")
         except (aiohttp.ClientError, asyncio.TimeoutError):
             retry_after = None
 
-        delay = float(retry_after) if retry_after and retry_after.isdigit() else 2**attempt
+        delay = 2**attempt
+        if retry_after:
+            try:
+                if retry_after.isascii() and retry_after.isdecimal():
+                    delay = float(retry_after)
+                else:
+                    retry_at = parsedate_to_datetime(retry_after)
+                    if retry_at.tzinfo is None:
+                        retry_at = retry_at.replace(tzinfo=timezone.utc)
+                    delay = max(0, (retry_at - datetime.now(timezone.utc)).total_seconds())
+            except (ValueError, TypeError, OverflowError):
+                break
+        if attempt + 1 == MAX_RETRIES or delay > REQUEST_TIMEOUT:
+            break
         await asyncio.sleep(delay)
 
     return None
@@ -178,6 +198,7 @@ async def search_keyword(
 ):
     """Read the result pages of one keyword into the shared `found` dict."""
     added = 0
+    seen_pages = set()
     for page in range(max_pages):
         if target_jobs and len(found) >= target_jobs:
             break
@@ -197,12 +218,19 @@ async def search_keyword(
             params["sortBy"] = sort_by
 
         html = await fetch_text(session, sem, SEARCH_API, params)
+        if html is None:
+            return "linkedin_search_unavailable"
         jobs = parse_search_page(html) if html else []
         if not jobs:
             break
+        signature = frozenset(job["id"] for job in jobs)
+        if signature in seen_pages:
+            break
+        seen_pages.add(signature)
 
         for job in jobs:
-            if job["datetime"] and job["datetime"] < cutoff:
+            posted = parse_dt(job["datetime"])
+            if posted and posted.date() < cutoff:
                 continue  # older than max_age_days
             if job["id"] not in found:
                 found[job["id"]] = job
@@ -235,7 +263,7 @@ async def run(
     """Scrape and return {id: job}, newest first. Reusable by a gRPC handler."""
     keywords = keywords or KEYWORDS
     known = {str(i) for i in (known_ids or ())}
-    cutoff = (date.today() - timedelta(days=max_age_days)).isoformat()
+    cutoff = date.today() - timedelta(days=max_age_days)
 
     sem = asyncio.Semaphore(MAX_CONCURRENCY)
     timeout = aiohttp.ClientTimeout(total=REQUEST_TIMEOUT)
@@ -245,7 +273,7 @@ async def run(
     async with aiohttp.ClientSession(
         headers=HEADERS, timeout=timeout, connector=connector
     ) as session:
-        await asyncio.gather(
+        statuses = await asyncio.gather(
             *(
                 search_keyword(
                     session, sem, kw, found, cutoff, max_age_days,
@@ -254,9 +282,11 @@ async def run(
                 for kw in keywords
             )
         )
+        if statuses and all(statuses) and not found:
+            raise SourceCollectionError("linkedin_search_unavailable")
 
         # Newest first; ISO dates compare chronologically, missing dates go last.
-        key = lambda j: j["datetime"] or ""
+        key = lambda j: parsed.timestamp() if (parsed := parse_dt(j["datetime"])) else float("-inf")
         if target_jobs:
             ordered = heapq.nlargest(target_jobs, found.values(), key=key)
         else:
@@ -270,7 +300,10 @@ async def run(
         )
 
     # gather keeps order, so the result stays newest-first.
-    return {str(job["id"]): dict(sorted(job.items())) for job in detailed}
+    data = SourceRecords({str(job["id"]): dict(sorted(job.items())) for job in detailed})
+    if any(statuses):
+        data.issue = "linkedin_search_partial"
+    return data
 
 
 NAME = "linkedin"
@@ -279,4 +312,4 @@ NAME = "linkedin"
 async def fetch(**options):
     """Package entry point. Options are the keyword arguments of run()."""
     data = await run(**options)
-    return [Job.from_dict(NAME, j) for j in data.values()]
+    return SourceJobs([Job.from_dict(NAME, j) for j in data.values()], issue=data.issue)

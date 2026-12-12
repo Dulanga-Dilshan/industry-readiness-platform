@@ -11,6 +11,8 @@ x-backend-env: &backend-env
   MINIO_ACCESS_KEY: ${MINIO_ROOT_USER:-readiness}
   MINIO_SECRET_KEY: ${MINIO_ROOT_PASSWORD:-readiness-minio-dev-password}
   SCRAPER_URL: scraper:50051
+  SCRAPER_JOB_INDEX_ENABLED: "${SCRAPER_JOB_INDEX_ENABLED:-false}"
+  SCRAPER_JOB_INDEX_SECRET: "${SCRAPER_JOB_INDEX_SECRET:-}"
   ADVISOR_URL: advisor:50052
   MARKET_GRPC_BIND: 0.0.0.0:50053
   # Same two values the advisor receives. Required, so they can never silently differ.

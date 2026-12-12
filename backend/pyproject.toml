@@ -44,7 +44,7 @@ build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
 packages = [
-    "src/api", "src/backend", "src/core", "src/db", "src/models",
+    "src/api", "src/backend", "src/core", "src/db", "src/irp_taxonomy", "src/models",
     "src/proto", "src/schemas", "src/services", "src/utils", "src/workers",
 ]
 

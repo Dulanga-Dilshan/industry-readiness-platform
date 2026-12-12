@@ -12,6 +12,8 @@ REST_PORT = int(os.getenv("REST_PORT", "9000"))
 
 # Company logo lookup for new jobs (extra web requests). 0 turns it off.
 ENABLE_LOGOS = os.getenv("ENABLE_LOGOS", "1") == "1"
+JOB_INDEX_TARGET = os.getenv("JOB_INDEX_TARGET", "")
+JOB_INDEX_SECRET = os.getenv("SCRAPER_JOB_INDEX_SECRET", "")
 
 # Per-source options for the 24-hour run: it only needs recent postings.
 # For a one-off backfill, pass larger values through scrape_latest(options=...).

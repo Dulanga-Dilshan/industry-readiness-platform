@@ -13,6 +13,8 @@ services:
       - "127.0.0.1:${SCRAPER_REST_PORT:-8002}:8000" # REST test API (localhost only; 8000 is the backend)
     environment:
       GRPC_PORT: "50051"
+      JOB_INDEX_TARGET: "${JOB_INDEX_TARGET:-backend:50053}"
+      SCRAPER_JOB_INDEX_SECRET: "${SCRAPER_JOB_INDEX_SECRET:-}"
       # REST on/off switch: ENABLE_REST=0 docker compose --env-file secrets.txt up -d
       # (or put ENABLE_REST=0 in secrets.txt)
       ENABLE_REST: "${ENABLE_REST:-1}"

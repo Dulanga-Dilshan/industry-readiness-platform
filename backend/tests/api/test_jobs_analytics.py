@@ -75,6 +75,14 @@ async def test_students_can_read_the_same_routes(client, seeded, student):
     assert (await client.get("/api/v1/analytics/cluster-demand", headers=h)).status_code == 200
 
 
+async def test_job_filter_resolves_alias_without_matching_related_skills(client, seeded):
+    match = await client.get("/api/v1/jobs", params={"skills": "React.js"})
+    related = await client.get("/api/v1/jobs", params={"skills": "ReactNative"})
+    assert match.status_code == related.status_code == 200
+    assert [job["skills"] for job in match.json()["items"]] == [["Python", "React"]]
+    assert related.json()["items"] == []
+
+
 async def test_compare_cv_sends_posting_and_optional_profile_over_grpc(client, seeded, student, advisor):
     _, headers = student
     url = "/api/v1/advisor/compare-cv"
@@ -142,6 +150,9 @@ async def test_market_grpc_requires_secret_and_returns_market_data(seeded, sessi
             assert exc.value.code() == grpc.StatusCode.UNAUTHENTICATED
             result = await stub.Read(request, metadata=(("x-service-secret", "secret"),))
             assert '"title":"Backend Engineer"' in result.data_json
+            alias_filter = pb.MarketDataRequest(tool="search_jobs", skills="React.js")
+            result = await stub.Read(alias_filter, metadata=(("x-service-secret", "secret"),))
+            assert '"skills":["Python","React"]' in result.data_json
     finally:
         await server.stop(None)
 

@@ -4,6 +4,8 @@ The backend is the main application API for the Industry Readiness Platform (IRP
 
 FastAPI serves the browser-facing REST API. PostgreSQL stores durable records, Redis supports cache and short-lived state, Celery runs scheduled ingestion, MinIO stores CV PDFs, and gRPC connects the backend to the Scraper and Advisor containers.
 
+Job and market skill filters resolve aliases through the [IRP taxonomy owned by Scraper](../ml-services/Scraper/src/classifier/taxonomy/skills.json). The database and API retain stored display labels. See the [Phase 01 implementation report](../ml-services/Scraper/docs/implementation/PHASE_01_IMPLEMENTATION_REPORT.md) for generation, versioning, and compatibility details.
+
 ## Table of contents
 
 - [Responsibilities](#responsibilities)

@@ -15,6 +15,7 @@ class ScraperServicer(pb_grpc.ScraperServiceServicer):
                 sources=list(request.sources) or None,
                 limit=request.limit or None,
                 max_age_days=request.max_age_days or None,
+                use_job_index=request.use_job_index,
             )
         except ValueError as exc:  # unknown source name
             await context.abort(grpc.StatusCode.INVALID_ARGUMENT, str(exc))
@@ -35,6 +36,7 @@ class ClassifierServicer(pb_grpc.ClassifierServiceServicer):
                     cluster=c.cluster,
                     confidence=c.confidence,
                     skills=list(c.skills),
+                    evidence=converters.processing_evidence(c),
                 )
                 for key, c in results
             ]

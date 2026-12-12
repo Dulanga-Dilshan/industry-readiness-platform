@@ -4,6 +4,7 @@ from __future__ import annotations
 from typing import Awaitable, Callable
 
 from advisor.tools.envelope import ToolResult
+from irp_taxonomy import active, key
 
 from .loader import Curriculum
 from .validator import CurriculumState
@@ -46,6 +47,20 @@ class CurriculumTools:
         upcoming = [(s.id, m) for s in cur.semesters[idx + 1:] for m in s.modules]
         return completed, current, upcoming
 
+    @staticmethod
+    def _skill_key(label: str) -> str:
+        skill = active().resolve(label)
+        return skill.id if skill else f"label:{key(label)}"
+
+    def _module_skill_keys(self, module) -> set[str]:
+        declared = {self._skill_key(label) for label in module.skills}
+        # Use the reviewed local mapping only where the specific label is in this module's handbook.
+        for label in module.handbook_skills or ():
+            target = self.state.curriculum.skill_aliases.get(label.casefold())
+            if target and self._skill_key(target) in declared:
+                declared.add(self._skill_key(label))
+        return declared
+
     def get_curriculum_progress(self, semester: str | None) -> ToolResult:
         bad = self._check(semester)
         if bad:
@@ -72,14 +87,14 @@ class CurriculumTools:
         completed, current, upcoming = self._split(semester)
         covered_map: dict[str, list[str]] = {}
         for m in completed + current:
-            for sk in m.skills:
-                covered_map.setdefault(sk.lower(), []).append(m.code)
+            for skill_id in self._module_skill_keys(m):
+                covered_map.setdefault(skill_id, []).append(m.code)
         coming: dict[str, str] = {}
         in_curriculum = set(covered_map)
         for sid, m in upcoming:
-            for sk in m.skills:
-                coming.setdefault(sk.lower(), sid)
-                in_curriculum.add(sk.lower())
+            for skill_id in self._module_skill_keys(m):
+                coming.setdefault(skill_id, sid)
+                in_curriculum.add(skill_id)
         demand = await top_skills_fn(cluster, window, limit)
         base = {"semester": semester, "cluster": cluster, "window": window}
         if not demand.usable or not (demand.data or {}).get("items"):
@@ -91,12 +106,12 @@ class CurriculumTools:
         covered, gaps, missing = [], [], []
         for it in demand.data["items"]:
             sk, count = it["skill"], it.get("count")
-            key = self.state.curriculum.skill_aliases.get(sk.casefold(), sk).casefold()
-            if key in covered_map:
-                covered.append({"skill": sk, "demand_count": count, "modules": covered_map[key]})
+            skill_id = self._skill_key(sk)
+            if skill_id in covered_map:
+                covered.append({"skill": sk, "demand_count": count, "modules": covered_map[skill_id]})
             else:
-                gaps.append({"skill": sk, "demand_count": count, "coming_in": coming.get(key)})
-                if key not in in_curriculum:
+                gaps.append({"skill": sk, "demand_count": count, "coming_in": coming.get(skill_id)})
+                if skill_id not in in_curriculum:
                     missing.append(sk)
         return ToolResult(status=demand.status, reason=demand.reason, as_of=demand.as_of,
                           data={**base, "demand_status": demand.status, "as_of": demand.as_of, "covered": covered,

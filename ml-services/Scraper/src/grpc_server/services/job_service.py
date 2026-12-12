@@ -2,6 +2,7 @@
 functions, so nothing is written twice. scrape_latest() needs both the scraper
 and the classifier, which is why it lives here and not inside either package."""
 import asyncio
+import logging
 from dataclasses import dataclass, field
 
 from classifier import Classification, classify_many
@@ -9,6 +10,9 @@ from scraper import Job, scrape_all
 from scraper.logos import find_logos
 
 from .. import config
+from ..job_index import candidate_hints, current_index
+
+log = logging.getLogger(__name__)
 
 
 @dataclass
@@ -16,6 +20,7 @@ class ClassifiedJob:
     job: Job
     is_new: bool                                  # False = already stored by the backend
     classification: Classification | None = None  # only set for new jobs
+    duplicate_candidate_keys: tuple[str, ...] = ()
 
 
 @dataclass
@@ -23,6 +28,8 @@ class LatestResult:
     jobs: list[ClassifiedJob]                     # newest first
     counts: dict[str, int] = field(default_factory=dict)
     errors: dict[str, str] = field(default_factory=dict)
+    job_index_status: str = "disabled"
+    diagnostics: dict = field(default_factory=dict)
 
     @property
     def new_count(self) -> int:
@@ -36,6 +43,7 @@ async def scrape_latest(
     options=None,
     limit=None,
     max_age_days=None,
+    use_job_index=False,
 ):
     """Scrape recent postings, classify the new ones, return everything.
 
@@ -51,8 +59,8 @@ async def scrape_latest(
     max_age_days         shortcut for the LinkedIn age limit
 
     Jobs the backend already has come back with is_new=False and no
-    classification (their description is not fetched again, so the backend only
-    needs to update last_seen). New jobs are classified and get a company logo
+    classification. The known-key optimization remains active during advisory
+    matching. New jobs are classified and get a company logo
     URL when one is found.
     """
     keys = set(known_keys or ())
@@ -67,9 +75,23 @@ async def scrape_latest(
 
     result = await scrape_all(sources=sources, options=merged, limit=limit, known_keys=keys)
 
+    status, hints = "disabled", {}
+    if use_job_index:
+        try:
+            index, status = await current_index()
+            hints = candidate_hints(result.jobs, index)
+        except Exception as exc:
+            log.warning("Advisory matching failed: %s", type(exc).__name__)
+            status = "degraded"
+        if status != "complete":
+            log.warning("Post-collection job index status: %s", status)
     new_jobs = [j for j in result.jobs if j.key not in keys]
-    if config.ENABLE_LOGOS:
-        logos = await find_logos([j.company for j in new_jobs])
+    if config.ENABLE_LOGOS and new_jobs:
+        try:
+            logos = await asyncio.wait_for(find_logos([j.company for j in new_jobs]), timeout=20)
+        except Exception as exc:
+            log.warning("Logo enrichment skipped: %s", type(exc).__name__)
+            logos = {}
         for j in new_jobs:
             j.company_logo_url = logos.get(j.company)
 
@@ -78,8 +100,8 @@ async def scrape_latest(
     )
     by_key = {j.key: c for j, c in zip(new_jobs, classifications)}
 
-    jobs = [ClassifiedJob(j, j.key not in keys, by_key.get(j.key)) for j in result.jobs]
-    return LatestResult(jobs, result.counts, result.errors)
+    jobs = [ClassifiedJob(j, j.key not in keys, by_key.get(j.key), hints.get(j.key, ())) for j in result.jobs]
+    return LatestResult(jobs, result.counts, result.errors, status, result.diagnostics)
 
 
 async def classify_items(items):

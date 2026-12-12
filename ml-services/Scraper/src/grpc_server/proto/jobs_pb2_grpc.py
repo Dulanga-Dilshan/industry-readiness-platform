@@ -26,7 +26,7 @@ if _version_not_supported:
 
 
 class ScraperServiceStub:
-    """Called by the backend. The backend is always the client.
+    """Collection is initiated by the backend.
     """
 
     def __init__(self, channel):
@@ -43,7 +43,7 @@ class ScraperServiceStub:
 
 
 class ScraperServiceServicer:
-    """Called by the backend. The backend is always the client.
+    """Collection is initiated by the backend.
     """
 
     def ScrapeLatest(self, request, context):
@@ -71,7 +71,7 @@ def add_ScraperServiceServicer_to_server(servicer, server):
 
  # This class is part of an EXPERIMENTAL API.
 class ScraperService:
-    """Called by the backend. The backend is always the client.
+    """Collection is initiated by the backend.
     """
 
     @staticmethod
@@ -164,6 +164,81 @@ class ClassifierService:
             '/scraper.v1.ClassifierService/Classify',
             grpc__server_dot_proto_dot_jobs__pb2.ClassifyRequest.SerializeToString,
             grpc__server_dot_proto_dot_jobs__pb2.ClassifyResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+
+class JobIndexServiceStub:
+    """Read-only reverse RPC on the backend's existing listener.
+    """
+
+    def __init__(self, channel):
+        """Constructor.
+
+        Args:
+            channel: A grpc.Channel.
+        """
+        self.ListJobIndex = channel.unary_unary(
+                '/scraper.v1.JobIndexService/ListJobIndex',
+                request_serializer=grpc__server_dot_proto_dot_jobs__pb2.JobIndexRequest.SerializeToString,
+                response_deserializer=grpc__server_dot_proto_dot_jobs__pb2.JobIndexPage.FromString,
+                _registered_method=True)
+
+
+class JobIndexServiceServicer:
+    """Read-only reverse RPC on the backend's existing listener.
+    """
+
+    def ListJobIndex(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+
+def add_JobIndexServiceServicer_to_server(servicer, server):
+    rpc_method_handlers = {
+            'ListJobIndex': grpc.unary_unary_rpc_method_handler(
+                    servicer.ListJobIndex,
+                    request_deserializer=grpc__server_dot_proto_dot_jobs__pb2.JobIndexRequest.FromString,
+                    response_serializer=grpc__server_dot_proto_dot_jobs__pb2.JobIndexPage.SerializeToString,
+            ),
+    }
+    generic_handler = grpc.method_handlers_generic_handler(
+            'scraper.v1.JobIndexService', rpc_method_handlers)
+    server.add_generic_rpc_handlers((generic_handler,))
+    server.add_registered_method_handlers('scraper.v1.JobIndexService', rpc_method_handlers)
+
+
+ # This class is part of an EXPERIMENTAL API.
+class JobIndexService:
+    """Read-only reverse RPC on the backend's existing listener.
+    """
+
+    @staticmethod
+    def ListJobIndex(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/scraper.v1.JobIndexService/ListJobIndex',
+            grpc__server_dot_proto_dot_jobs__pb2.JobIndexRequest.SerializeToString,
+            grpc__server_dot_proto_dot_jobs__pb2.JobIndexPage.FromString,
             options,
             channel_credentials,
             insecure,

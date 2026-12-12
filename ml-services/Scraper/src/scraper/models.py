@@ -1,6 +1,51 @@
 """Shared data model. Every scraper returns list[Job]."""
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
+from urllib.parse import urljoin, urlsplit, urlunsplit
+
+
+def text_value(value):
+    return value if isinstance(value, str) and value.strip() else None
+
+
+def source_id(value):
+    if type(value) not in (int, str):
+        return None
+    text = str(value).strip()
+    return text if text and len(text) <= 150 and not any(ord(char) < 32 for char in text) else None
+
+
+def public_link(value, base="", hosts=()):
+    if (not isinstance(value, str) or not value.strip() or len(value) > 1000
+            or any(ord(c) <= 32 or c == "\\" for c in value.strip())):
+        return None
+    try:
+        url = urlsplit(urljoin(base, value.strip()))
+        if (url.scheme not in {"http", "https"} or not url.hostname or url.username is not None or url.password is not None
+                or url.port not in (None, 443 if url.scheme == "https" else 80)
+                or (hosts and url.hostname not in hosts)):
+            return None
+    except ValueError:
+        return None
+    return urlunsplit(url._replace(fragment=""))
+
+
+class SourceCollectionError(Exception):
+    """An adapter-controlled failure with a safe category and no request details."""
+
+
+class SourceJobs(list):
+    def __init__(self, jobs, *, issue="", invalid=0):
+        super().__init__(jobs)
+        self.issue = issue
+        self.invalid = invalid
+
+
+class SourceRecords(dict):
+    """Adapter's existing dictionary result with collection diagnostics attached."""
+
+    issue = ""
+    invalid = 0
 
 
 def utcnow() -> datetime:
@@ -25,7 +70,10 @@ def parse_dt(value):
             return None
     if dt.tzinfo is None:
         return dt.replace(tzinfo=timezone.utc)
-    return dt.astimezone(timezone.utc)
+    try:
+        return dt.astimezone(timezone.utc)
+    except (OverflowError, ValueError):
+        return None
 
 
 def posted_ago(dt, now=None):
@@ -71,11 +119,11 @@ class Job:
         return cls(
             source=source,
             source_id=str(d["id"]),
-            title=d.get("title"),
-            company=d.get("company"),
-            location=d.get("location"),
-            link=d.get("link"),
-            description=d.get("description"),
+            title=text_value(d.get("title")),
+            company=text_value(d.get("company")),
+            location=text_value(d.get("location")),
+            link=public_link(d.get("link")),
+            description=text_value(d.get("description")),
             posted_at=parse_dt(d.get("datetime")),
         )
 

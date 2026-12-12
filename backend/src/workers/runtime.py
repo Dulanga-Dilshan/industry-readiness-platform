@@ -30,7 +30,7 @@ async def worker_context() -> AsyncIterator[WorkerContext]:
     cfg = get_settings()
     engine = create_engine(null_pool=True)
     redis = create_redis()
-    scraper = ScraperClient(cfg.scraper_url)
+    scraper = ScraperClient(cfg.scraper_url, use_job_index=cfg.scraper_job_index_enabled)
     advisor = AdvisorClient(cfg.advisor_url, cfg.advisor_service_secret, cfg.advisor_admin_key)
     sf = create_session_factory(engine)
     try:

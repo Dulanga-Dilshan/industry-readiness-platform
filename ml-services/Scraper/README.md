@@ -81,6 +81,8 @@ The scraper and classifier packages do not know about gRPC.
 
 ## Runtime flow
 
+Phase 02 adds an optional job-index read after external collection. It supplies advisory key/title matches while preserving the existing known-key optimization and persistence rules. The reverse call is off by default. See the [implementation report](docs/implementation/PHASE_02_IMPLEMENTATION_REPORT.md) and [backend handover](docs/implementation/PHASE_02_BACKEND_HANDOVER.md) for activation and limitations.
+
 ### 1. Receive a scrape request
 
 The gRPC request can contain:
@@ -252,6 +254,8 @@ Behavior:
 - Accepts `known_ids` for interface uniformity but does not need to skip a detail request.
 
 ## Classification
+
+The [versioned IRP taxonomy](src/classifier/taxonomy/skills.json) supplies exact aliases and cluster weights. Run `python scripts/export_taxonomy.py --check` in this service directory to check generated consumers across the checkout. See the [Phase 01 implementation report](docs/implementation/PHASE_01_IMPLEMENTATION_REPORT.md) for the release and the [job processing specification](docs/implementation/JOB_PROCESSING_SPECIFICATION.md) for the planned ingestion changes.
 
 Classification is a deterministic, explainable baseline under `src/classifier/`.
 

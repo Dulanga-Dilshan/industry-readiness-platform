@@ -4,7 +4,7 @@ package scraper.v1;
 
 import "google/protobuf/timestamp.proto";
 
-// Called by the backend. The backend is always the client.
+// Collection is initiated by the backend.
 service ScraperService {
   // Scrape new postings, classify the new ones and stream the results back.
   // The backend runs this every 24 hours. The last event is always a summary.
@@ -21,6 +21,7 @@ message ScrapeLatestRequest {
   repeated string known_keys = 2;   // "source:id" keys already stored in the database
   int32 limit = 3;                  // 0 = no limit
   int32 max_age_days = 4;           // 0 = default (3 days for LinkedIn)
+  bool use_job_index = 5;           // optional post-collection advisory matching
 }
 
 message ScrapeEvent {
@@ -46,6 +47,8 @@ message ClassifiedJob {
   float confidence = 13;
   repeated string skills = 14;
   string company_logo_url = 15;     // empty if not found, and for known jobs
+  repeated string duplicate_candidate_keys = 16;
+  ProcessingEvidence evidence = 17;
 }
 
 message ScrapeSummary {
@@ -53,6 +56,64 @@ message ScrapeSummary {
   int32 new_jobs = 2;
   map<string, int32> counts = 3;    // jobs returned per source
   map<string, string> errors = 4;   // source -> error, for sources that failed
+  string job_index_status = 5;      // disabled, complete, truncated or degraded
+  map<string, SourceDiagnostics> diagnostics = 6;
+  string taxonomy_version = 7;
+  string taxonomy_fingerprint = 8;
+  string classifier_version = 9;
+  string extraction_version = 10;
+}
+
+message SourceDiagnostics {
+  string status = 1;
+  uint32 records_observed = 2;
+  uint32 valid_records = 3;
+  uint32 duplicate_records = 4;
+  uint32 missing_descriptions = 5;
+  uint32 elapsed_ms = 6;
+  string error_category = 7;
+  uint32 invalid_records = 8;
+}
+
+message SkillEvidence {
+  string skill_id = 1;
+  string name = 2;
+  string context = 3;
+  repeated string broader_skill_ids = 4;
+}
+
+message ProcessingEvidence {
+  string relevance = 1;
+  string rationale = 2;
+  string secondary_cluster = 3;
+  map<string, float> scores = 4;
+  repeated string title_clusters = 5;
+  repeated SkillEvidence skills = 6;
+  string description_status = 7;
+  string description_fingerprint = 8;
+  string normalized_title = 9;
+  string normalized_company = 10;
+  string normalized_location = 11;
+}
+
+// Read-only reverse RPC on the backend's existing listener.
+service JobIndexService {
+  rpc ListJobIndex(JobIndexRequest) returns (JobIndexPage);
+}
+
+message JobIndexRequest {
+  string after_key = 1;
+  uint32 page_size = 2;
+}
+
+message JobIndexEntry {
+  string key = 1;
+  string title = 2;
+}
+
+message JobIndexPage {
+  repeated JobIndexEntry entries = 1;
+  string next_after_key = 2;
 }
 
 message ClassifyRequest {
@@ -74,4 +135,5 @@ message ClassifyResult {
   string cluster = 2;
   float confidence = 3;
   repeated string skills = 4;
+  ProcessingEvidence evidence = 5;
 }

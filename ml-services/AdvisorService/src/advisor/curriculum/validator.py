@@ -7,6 +7,7 @@ import re
 from dataclasses import dataclass
 
 from advisor.config.settings import CLUSTERS
+from irp_taxonomy import active, key as normalize_label
 
 from .loader import Curriculum, build_curriculum, find_curriculum_file, read_raw
 
@@ -32,6 +33,11 @@ def load_glossary(path: str) -> list[str]:
         return []
     with open(path, "r", encoding="utf-8") as f:
         return [ln.strip() for ln in f if ln.strip() and not ln.strip().startswith("#")]
+
+
+def _canonical_key(label: str) -> str:
+    skill = active().resolve(label)
+    return normalize_label(skill.name if skill else label)
 
 
 def _suggest(value: str, options: list[str]) -> str:
@@ -62,7 +68,7 @@ def validate_curriculum_data(data: dict, lines: dict, glossary: list[str], file:
     if not isinstance(sems, list) or not sems:
         err(("semesters",), "semesters must be a non-empty list")
         return issues
-    gloss_lower = {g.casefold() for g in glossary}
+    gloss_lower = {_canonical_key(g) for g in glossary}
     mapping_status = data.get("competency_mapping_status", "")
     if mapping_status not in ("", "provisional", "academically_validated"):
         err(("competency_mapping_status",), "competency_mapping_status must be provisional or academically_validated")
@@ -73,12 +79,12 @@ def validate_curriculum_data(data: dict, lines: dict, glossary: list[str], file:
     else:
         for alias, target in aliases.items():
             if (not isinstance(alias, str) or not alias.strip() or not isinstance(target, str)
-                    or not target.strip() or (glossary and target.casefold() not in gloss_lower)):
+                    or not target.strip() or (glossary and _canonical_key(target) not in gloss_lower)):
                 err(("skill_aliases", alias), "skill aliases require a nonempty label and a canonical target")
-            elif alias.casefold() in canonical_aliases:
+            elif normalize_label(alias) in canonical_aliases:
                 err(("skill_aliases", alias), f"duplicate skill alias '{alias}'")
             else:
-                canonical_aliases[alias.casefold()] = target.casefold()
+                canonical_aliases[normalize_label(alias)] = target
     seen_codes: dict[str, str] = {}
     seen_sems: set[str] = set()
     for si, sem in enumerate(sems):
@@ -113,19 +119,20 @@ def validate_curriculum_data(data: dict, lines: dict, glossary: list[str], file:
                 if not isinstance(m.get(key, []), list):
                     err(mp + (key,), f"module {code}: {key} must be a list")
             for j, sk in enumerate(m.get("skills") or []):
-                if glossary and str(sk).casefold() not in gloss_lower:
+                if glossary and _canonical_key(str(sk)) not in gloss_lower:
                     err(mp + ("skills", j), f"module {code}: unknown skill '{sk}'.{_suggest(str(sk), glossary)}")
             if mapping_status or "handbook_skills" in m:
                 labels = m.get("handbook_skills", [])
                 if not isinstance(labels, list) or any(not isinstance(label, str) or not label.strip() for label in labels):
                     err(mp + ("handbook_skills",), f"module {code}: handbook_skills must be a list of nonempty labels")
                 elif glossary and isinstance(m.get("skills", []), list):
-                    mapped = {canonical_aliases.get(label.casefold(), label.casefold()) for label in labels}
+                    mapped = {_canonical_key(canonical_aliases.get(normalize_label(label), label)) for label in labels}
                     expected = mapped & gloss_lower
-                    skills = [str(skill).casefold() for skill in m.get("skills", [])]
+                    skills = [_canonical_key(str(skill)) for skill in m.get("skills", [])]
                     if len(set(skills)) != len(skills):
                         err(mp + ("skills",), f"module {code}: duplicate canonical skill")
-                    if set(skills) != expected:
+                    # New taxonomy vocabulary can recognize a label without expanding reviewed coverage.
+                    if not set(skills) <= expected:
                         err(mp + ("skills",), f"module {code}: skills must match the canonical handbook mapping")
             for j, cl in enumerate(m.get("clusters") or []):
                 if cl not in CLUSTERS:

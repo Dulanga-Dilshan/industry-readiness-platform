@@ -46,7 +46,8 @@ def test_failing_source_does_not_stop_others():
     with patch.dict(service.SCRAPERS, {"a": src_a, "x": boom}, clear=True):
         res = run(sources=["a", "x"])
     assert len(res.jobs) == 2
-    assert "RuntimeError: blocked" in res.errors["x"] and "x" not in res.counts
+    assert res.errors["x"] == "RuntimeError" and "x" not in res.counts
+    assert res.diagnostics["x"]["status"] == "failed"
 
 
 def test_same_id_on_different_sources_does_not_collide():
